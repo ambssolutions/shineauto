@@ -433,5 +433,5 @@ header .lm-gear{animation:gear-in 1.8s cubic-bezier(.2,.7,.25,1) .3s backwards}
 html .foot .brand__w b,html footer .brand__w b,html:not([data-theme="dark"]) .foot .brand__w b,html:not([data-theme="dark"]) footer .brand__w b{color:#6074c9!important}
 html .foot .brand__w small,html footer .brand__w small,html:not([data-theme="dark"]) .foot .brand__w small,html:not([data-theme="dark"]) footer .brand__w small{color:#ff4b45!important}
 footer,.foot{background:#0b1433!important}
-@keyframes gear-in{from{transform:rotate(-300deg)}to{transform:rotate(0deg)}}
+@keyframes gear-in{from{transform:rotate(300deg)}to{transform:rotate(0deg)}}
 header .lm-gear{animation:gear-in 2.4s cubic-bezier(.35,.15,.3,1) .3s backwards}

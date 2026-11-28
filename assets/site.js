@@ -381,6 +381,6 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  [].slice.call(document.querySelectorAll("#lights,#services,#inspect,#slips,#reviews,#visit")).forEach(function(s){off.observe(s)});
 })();
 (function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var g=[].slice.call(document.querySelectorAll(".head .lm-gear"));if(!g.length)return;
- var cur=scrollY*.3,raf=0;function set(){var a="rotate("+cur.toFixed(1)+"deg)";g.forEach(function(x){x.style.transform=a})}
- function step(){var t=scrollY*.3,d=t-cur;if(Math.abs(d)<.2){cur=t;set();raf=0;return}cur+=Math.max(-6,Math.min(6,d*.2));set();raf=requestAnimationFrame(step)}
+ var cur=-scrollY*.3,raf=0;function set(){var a="rotate("+cur.toFixed(1)+"deg)";g.forEach(function(x){x.style.transform=a})}
+ function step(){var t=-scrollY*.3,d=t-cur;if(Math.abs(d)<.2){cur=t;set();raf=0;return}cur+=Math.max(-6,Math.min(6,d*.2));set();raf=requestAnimationFrame(step)}
  addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(step)},{passive:true});set()})();
