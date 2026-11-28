@@ -915,10 +915,10 @@ body .ac-av svg{display:none}
 /* SUV chat button: taller and shorter so the badge sits well; wheels spin while it drives in */
 body .ac-launch{width:170px;height:80px;background-image:url(/assets/chat-suv.svg?v=r3)}
 body .ac-launch .ac-dot{width:28px;height:28px;left:calc(55% - 14px);top:calc(56% - 14px);background-size:24px}
-html.drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r3)}
+html.drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r4)}
 @media (max-width:760px){body .ac-launch{width:112px;height:53px}body .ac-launch .ac-dot{width:20px;height:20px;left:calc(55% - 10px);top:calc(56% - 10px);background-size:17px}}
 html[data-theme="dark"] body .ac-launch{background:url(/assets/chat-suv.svg?v=r3) center bottom/contain no-repeat}
-html[data-theme="dark"].drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r3)}
+html[data-theme="dark"].drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r4)}
 
 /* Phone menu: opens with a soft drop and the links slide in one after another */
 @media (max-width:1060px){
@@ -1090,7 +1090,7 @@ body .ac-launch .ac-dot{width:24px;height:24px;left:calc(34% - 12px);top:calc(57
 /* Phones: a shorter SUV, and the drive-in into the garage before it parks by the buttons */
 @media (max-width:760px){
   body .ac-launch,body.ac-qbar-on .ac-launch{width:86px;height:54px;background-image:url(/assets/chat-suv-short.svg?v=r3)!important}
-  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r3)!important;animation:suv-in-m 5s linear 1.5s both!important}
+  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r4)!important;animation:suv-in-m 5s linear 1.5s both!important}
   body .ac-launch .ac-dot{left:18%!important;width:52%!important;top:36%!important;height:28%!important}
 }
 @keyframes suv-in-m{
@@ -1124,7 +1124,7 @@ html:not(.drive) body:not(.ac-on) .ac-launch{animation:chat-glow 3.2s ease-in-ou
   .qbar .btn .ic{width:17px;height:17px}
   .qbar .q-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   body .ac-launch,body.ac-qbar-on .ac-launch{left:calc(50% + 4px)!important;right:auto!important;bottom:calc(6px + var(--tk) + env(safe-area-inset-bottom,0px))!important;width:86px;height:54px;padding:0;border-radius:0;background:url(/assets/chat-suv-short.svg?v=r3) center bottom/contain no-repeat!important;box-shadow:none!important}
-  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r3)!important;animation:suv-in-m 5s linear 1.5s both!important}
+  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r4)!important;animation:suv-in-m 5s linear 1.5s both!important}
   body .ac-launch::before,body .ac-launch::after{content:none!important}
   body .ac-launch span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);left:auto;top:auto;padding:0;background:none;box-shadow:none}
   body .ac-launch .ac-dot{display:flex!important;align-items:center;justify-content:center;position:absolute;left:22%!important;width:46%!important;top:45%!important;height:14%!important;background:none;border-radius:0;box-shadow:none}
