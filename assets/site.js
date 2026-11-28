@@ -353,3 +353,11 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
 (function(){var M="https://www.google.com/maps/search/?api=1&query=Shine+Auto+Repairs+Warwick+Farm&query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI";
  function fix(n){if(!n.querySelectorAll)return;[].forEach.call(n.querySelectorAll(".ac-note"),function(d){if(d.dataset.map||d.textContent.indexOf("\uD83D\uDCCD")!==0)return;d.dataset.map=1;var t=d.textContent.replace(/^\uD83D\uDCCD\s*/,"");d.textContent="\uD83D\uDCCD ";var a=document.createElement("a");a.href=M;a.target="_blank";a.rel="noopener";a.textContent=t;a.style.color="inherit";a.style.textDecoration="underline";d.appendChild(a)})}
  new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,fix)})}).observe(document.body,{childList:true,subtree:true})})();
+(function(){var root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var tb=document.querySelector(".theme-btn");if(tb)tb.addEventListener("click",function(){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},800)},true);
+ if(reduce||!matchMedia("(pointer: fine)").matches)return;
+ var s=document.createElement("script");s.src="assets/vendor/lenis.min.js";s.async=true;s.onload=function(){if(!window.Lenis)return;
+  var lenis=new Lenis({lerp:.09,smoothWheel:true,prevent:function(n){return n.closest&&n.closest(".ac-panel,.ac-log,.nav__links,.sc-track,.rv-run,textarea,select")}});
+  root.classList.add("smooth");(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute("href").length<2)return;var t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();setTimeout(function(){var h=document.querySelector(".head");lenis.scrollTo(t,{offset:-(h?h.offsetHeight:0)-16,duration:1.3});if(history.replaceState)history.replaceState(null,"",a.getAttribute("href"))},0)},true)};
+ document.head.appendChild(s)})();
