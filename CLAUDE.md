@@ -11,13 +11,15 @@ Built by AMBS Solutions. Follow the **ambs-website-design** skill (and **website
 - Everything fits the screen: 390×844 phones and 1280×720 / 1366×768 / 1440×900 / 1536×864 laptops. No overlapping text, and the hero fits the first screen.
 - Centre-align section headings, intros, the hero, the footer and menus. Keep tick lists, FAQs, timelines and forms left-aligned.
 - One type scale across all pages, with calm, readable fonts.
-- Real logo (vector), and all accent colours taken from the logo. The logo is Shine's own embossed car mark (red roofline swoosh, navy gear and spanner) in `assets/logo-mark.svg` (light), `logo-mark-dark.svg` (dark backgrounds), `favicon.svg`, `logo-lockup.svg`; drawn by AMBS from the owner's reference, not the stock image they sent (that was a watermarked stock preview). No glow, haloes, highlighter bands or white outer shadows.
+- Real logo (vector), and all accent colours taken from the logo. The logo is exactly the owner's image (red car swoosh, navy spanner and gear), traced to vector with an embossed finish: `assets/logo-mark.svg`, `logo-mark-dark.svg` (same colours on a light plate for dark backgrounds), `favicon.svg`, `logo-lockup.svg`. Never redraw or restyle it. The source image is a watermarked stock preview, so Shine needs to buy the licence (see CONTENT-NEEDED.md). No glow, haloes, highlighter bands or white outer shadows.
 - Native motion only: CSS sticky stacking cards (opaque, heading pinned, each card's number and title showing), slow smooth opens (~1.4s), no scroll-jacking or JS pinning, no count-ups, tilt or zoom. Respect reduced motion.
 - Declutter: one headline and one main action in the hero; few cards, chips and arrows.
 - Doesn't look AI-generated: plain Australian English (this client is in NSW), no em dashes, no exclamation marks, no hype words, no "X. One Y." headings, no eyebrow on every section.
 - Real, sharp, uncropped photos (WebP with srcset). Smooth on phones: no live backdrop-blur.
 - Header stays visible while scrolling. On phones and tablets, Call / Directions and the Chat button sit together at the bottom; they appear as soon as the drive-in car parks (owner asked for this, overriding the old "hide while the hero shows").
 - Dark mode (if offered) built properly, including menus and overlays. It never switches by time of day.
+- Never show pink or blue slip prices (owner asked): say "Call us for the price". Never name staff (no "Balli"); the mobile 0433 597 181 is shown as "Mobile".
+- Works from phones to 4K TVs: at 2200px+ the page zooms (1.33/1.75/2) and viewport units go through `--vh`/`--vw` so full-screen sections still fit; JS that reads rects divides by the zoom.
 - Forms really send. Contact details live in one place. Never invent facts: hide what the client hasn't supplied (`CONTENT-NEEDED.md`).
 - Footer credit: "Proudly designed by AMBS Solutions".
 

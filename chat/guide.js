@@ -2,9 +2,9 @@
    It asks what the visitor needs, one follow-up question, then suggests: book it, not needed yet, or check with our expert.
    Facts only from the website. Booking is by phone. */
 (function () {
-  var TEL = "tel:+61287985715", BALLI = "tel:+61433597181";
+  var TEL = "tel:+61287985715", MOBILE = "tel:+61433597181";
   var BOOK = { t: "Call to book (02) 8798 5715", h: TEL };
-  var EXPERT = { t: "Talk to Balli 0433 597 181", h: BALLI };
+  var EXPERT = { t: "Talk to our team (02) 8798 5715", h: TEL };
   var FLOW = {
     start: { q: "What's going on with your car?", o: [
       ["Warning light on", "light"], ["Strange noise", "noise"], ["Brakes feel wrong", "brakes"], ["Won't start", "battery"],
@@ -17,11 +17,11 @@
     hot: { q: "Is the temperature light on, or the gauge high?", o: [["Yes", "hotYes"], ["No, it just smells or steams", "hotYes"], ["Not sure", "hotYes"]] },
     hotYes: { a: "Engine temperature is a red light: stop as soon as it's safe and switch off. Let the engine cool, and never open the radiator cap while it's hot. Call before driving on.", r: "expert", l: [{ t: "Call the workshop now", h: TEL }, { t: "What's that light?", h: "/#lights" }] },
     pink: { q: "Is the car registered in NSW and more than five years old?", o: [["Yes", "pinkYes"], ["No", "pinkNo"], ["Not sure", "pinkUnsure"]] },
-    pinkYes: { a: "Then it needs a pink slip to renew its rego. We do pink slips for petrol, diesel and LPG cars. The most a station can charge for a light vehicle is $52.", r: "book", l: [BOOK, { t: "What gets checked", h: "/#inspect" }] },
+    pinkYes: { a: "Then it needs a pink slip to renew its rego. We do pink slips for petrol, diesel and LPG cars.", r: "book", l: [BOOK, { t: "What gets checked", h: "/#inspect" }] },
     pinkNo: { a: "Cars five years old or newer usually don't need a pink slip to renew rego. Your renewal notice will say if an inspection is needed.", r: "none", l: [{ t: "Check your rego with Service NSW", h: "https://service.nsw.gov.au/transaction/check-vehicle-registration" }] },
-    pinkUnsure: { a: "Your rego renewal notice says whether you need an inspection. If you'd rather check with us, give Balli a call.", r: "expert", l: [EXPERT, { t: "Check your rego with Service NSW", h: "https://service.nsw.gov.au/transaction/check-vehicle-registration" }] },
+    pinkUnsure: { a: "Your rego renewal notice says whether you need an inspection. If you'd rather check with us, give us a call.", r: "expert", l: [EXPERT, { t: "Check your rego with Service NSW", h: "https://service.nsw.gov.au/transaction/check-vehicle-registration" }] },
     blue: { q: "Which of these fits your car?", o: [["Rego expired over 3 months ago", "blueYes"], ["From interstate or overseas", "blueYes"], ["Written-off, approved for rego", "blueYes"], ["None of these", "blueNo"]] },
-    blueYes: { a: "That needs a blue slip: a safety and identity check to register it in NSW. The most a station can charge for a light vehicle is $82.", r: "book", l: [BOOK, { t: "Pink slip or blue slip?", h: "/#slips" }] },
+    blueYes: { a: "That needs a blue slip: a safety and identity check to register it in NSW.", r: "book", l: [BOOK, { t: "Pink slip or blue slip?", h: "/#slips" }] },
     blueNo: { a: "You may only need a pink slip, or no inspection at all. Our team can tell you which.", r: "expert", l: [EXPERT] },
     logbook: { q: "Is the service due? Check the date or kilometres in your logbook or on the windscreen sticker.", o: [["Yes, it's due", "logYes"], ["Not yet", "logNo"], ["Not sure", "logUnsure"]] },
     logYes: { a: "We service to the schedule in your car's logbook. Bring the logbook so the service can be recorded.", r: "book", l: [BOOK] },

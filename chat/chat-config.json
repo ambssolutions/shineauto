@@ -19,7 +19,7 @@
   "exclude": [],
   "greeting": "G'day, I'm the Shine Auto Repairs assistant. Tell me what your car is doing, or ask about pink slips, servicing and repairs.",
   "suggestions": [],
-  "not_found": "I couldn't find a precise answer to that on our website. The workshop can tell you properly: call (02) 8798 5715, or Balli on 0433 597 181.",
+  "not_found": "I couldn't find a precise answer to that on our website. The workshop can tell you properly: call (02) 8798 5715, or our mobile 0433 597 181.",
   "nudge": {
     "enabled": true,
     "delay": 15,
@@ -30,7 +30,7 @@
     "offtopic": "I couldn't find that on our website. The workshop is happy to help: call (02) 8798 5715.",
     "how_are_you": "Going well, thanks. How can I help with your car?",
     "who": "I'm the {name}. I answer questions using our website, any time of day. For anything I can't answer, call the workshop on (02) 8798 5715.",
-    "human": "I'm an automated assistant, not a person. To talk to someone, call the workshop on (02) 8798 5715 or Balli on 0433 597 181.",
+    "human": "I'm an automated assistant, not a person. To talk to someone, call the workshop on (02) 8798 5715 or our mobile on 0433 597 181.",
     "thanks": "You're welcome. Anything else I can help with?",
     "ok": "Good. Anything else I can help with?",
     "bye": "Thanks for stopping by. Drive safe.",
@@ -87,7 +87,7 @@
       "id": "pink_price",
       "q": "How much is a pink slip?",
       "also": "pink slip cost, price, fee, how much, rego check price, safety check cost, e-safety, esafety, pnk slip, pink slp, prise, pinkslip, how much pinkslip",
-      "a": "The NSW Government sets the most any station can charge for a car: $52 for a pink slip, from 1 July 2026. If it doesn't pass and is fixed and checked again here within 14 days, there's no second inspection fee.",
+      "a": "Call the workshop on (02) 8798 5715 for the price.",
       "link": "#slips",
       "link_label": "Pink and blue slips"
     },
@@ -95,7 +95,7 @@
       "id": "blue_price",
       "q": "How much is a blue slip?",
       "also": "blue slip cost, price, fee, AUVIS, identity check cost",
-      "a": "The most a station can charge for a blue slip on a car is $82, set by the NSW Government from 1 July 2026.",
+      "a": "Call the workshop on (02) 8798 5715 for the price.",
       "link": "#slips",
       "link_label": "Pink and blue slips"
     },
@@ -174,8 +174,8 @@
     {
       "id": "contact",
       "q": "How do I book or contact you?",
-      "also": "book, booking, appointment, phone, call, number, contact, mobile, balli, email",
-      "a": "Call the workshop on (02) 8798 5715, or Balli on his mobile, 0433 597 181. Tell us the make and model and what the car is doing, and we'll find a time.",
+      "also": "book, booking, appointment, phone, call, number, contact, mobile, email",
+      "a": "Call the workshop on (02) 8798 5715, or our mobile, 0433 597 181. Tell us the make and model and what the car is doing, and we'll find a time.",
       "link": "tel:+61287985715",
       "link_label": "Call (02) 8798 5715"
     },
@@ -279,7 +279,7 @@
       "id": "book_online",
       "q": "Can I book online?",
       "also": "book online, online booking, booking form, book on the website, appointment online",
-      "a": "Only by phone for now: call the workshop on (02) 8798 5715, or Balli on 0433 597 181.",
+      "a": "Only by phone for now: call the workshop on (02) 8798 5715, or our mobile 0433 597 181.",
       "link": "tel:+61287985715",
       "link_label": "Call (02) 8798 5715"
     },
@@ -335,7 +335,7 @@
       "id": "expensive",
       "q": "Is a pink slip expensive?",
       "also": "expensive, cheap, cheapest, dear, cost a lot, worth it, rip off",
-      "a": "The price is not set by us: the NSW Government caps a pink slip for a car at $52, from 1 July 2026. If it doesn't pass and is fixed and checked again here within 14 days, there's no second inspection fee.",
+      "a": "Call the workshop on (02) 8798 5715 for the price.",
       "link": "#slips",
       "link_label": "Pink and blue slips"
     },
