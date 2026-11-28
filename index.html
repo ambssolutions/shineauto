@@ -853,12 +853,12 @@ html[data-theme="dark"] .hours li.today{background:#2a1316}
 html[data-theme="dark"] .today-tag{background:#d4141c;color:#ffffff}
 html[data-theme="dark"] .fbar,html[data-theme="dark"] .tbar__track{background:var(--line)}
 html[data-theme="dark"] .pm{background:rgba(255,255,255,.12)}
-html[data-theme="dark"] body .ac-launch{background:url(/assets/chat-suv.svg?v=r2) center bottom/contain no-repeat;color:#fff}
+html[data-theme="dark"] body .ac-launch{background:url(/assets/chat-suv.svg?v=r3) center bottom/contain no-repeat;color:#fff}
 html[data-theme="dark"] body .ac-panel,html[data-theme="dark"] body .ac-nudge{--ac-bg:#16191e;--ac-head:#1a1d23;--ac-ink:#eef0f3;--ac-muted:#a6adb8;--ac-soft:#0e1013;--ac-bot:#22262d;--ac-card:#2a2e36;--ac-chip:#1d2026;--ac-link:#ff7a7f}
 html[data-theme="dark"] body .ac-links a:hover,html[data-theme="dark"] body .ac-chip:hover{border-color:#d4141c;color:#ff7a7f}
 @media (prefers-reduced-motion:no-preference){body,.card,.sc,.rv-c,.head__in{transition:background-color .6s,color .6s}}
-/* Ask Shine: a realistic Shine-orange SUV (assets/chat-suv.svg?v=r2). The Shine badge sits on the front door; "Chat with us" is a speech bubble above it. On phones: a smaller SUV with a "..." bubble. */
-body .ac-launch{overflow:visible;width:184px;height:77px;padding:0;gap:0;border-radius:0;background:url(/assets/chat-suv.svg?v=r2) center bottom/contain no-repeat;box-shadow:none;color:#fff}
+/* Ask Shine: a realistic Shine-orange SUV (assets/chat-suv.svg?v=r3). The Shine badge sits on the front door; "Chat with us" is a speech bubble above it. On phones: a smaller SUV with a "..." bubble. */
+body .ac-launch{overflow:visible;width:184px;height:77px;padding:0;gap:0;border-radius:0;background:url(/assets/chat-suv.svg?v=r3) center bottom/contain no-repeat;box-shadow:none;color:#fff}
 body .ac-launch::before{content:none}
 body .ac-launch::after{content:none;animation:none}
 body .ac-launch .ac-dot{position:absolute;left:calc(55% - 11px);top:calc(57% - 11px);width:22px;height:22px;margin:0;border-radius:50%;background:#fff url(/assets/logo-mark.svg?v=5) center/19px no-repeat;box-shadow:0 0 0 1.5px rgba(0,0,0,.18);animation:none}
@@ -913,12 +913,12 @@ body .ac-av svg{display:none}
 @media (max-width:760px){.door__unit{font-size:.8rem;letter-spacing:.1em;max-width:calc(70 * var(--vw))}}
 
 /* SUV chat button: taller and shorter so the badge sits well; wheels spin while it drives in */
-body .ac-launch{width:170px;height:80px;background-image:url(/assets/chat-suv.svg?v=r2)}
+body .ac-launch{width:170px;height:80px;background-image:url(/assets/chat-suv.svg?v=r3)}
 body .ac-launch .ac-dot{width:28px;height:28px;left:calc(55% - 14px);top:calc(56% - 14px);background-size:24px}
-html.drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r2)}
+html.drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r3)}
 @media (max-width:760px){body .ac-launch{width:112px;height:53px}body .ac-launch .ac-dot{width:20px;height:20px;left:calc(55% - 10px);top:calc(56% - 10px);background-size:17px}}
-html[data-theme="dark"] body .ac-launch{background:url(/assets/chat-suv.svg?v=r2) center bottom/contain no-repeat}
-html[data-theme="dark"].drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r2)}
+html[data-theme="dark"] body .ac-launch{background:url(/assets/chat-suv.svg?v=r3) center bottom/contain no-repeat}
+html[data-theme="dark"].drive body .ac-launch{background-image:url(/assets/chat-suv-moving.svg?v=r3)}
 
 /* Phone menu: opens with a soft drop and the links slide in one after another */
 @media (max-width:1060px){
@@ -1071,7 +1071,7 @@ body .ac-launch .ac-dot{width:24px;height:24px;left:calc(34% - 12px);top:calc(57
 }
 @media (max-width:760px){
   body .ac-launch,body.ac-qbar-on .ac-launch{left:calc(50% + 4px)!important;right:auto!important;bottom:calc(10px + var(--tk) + env(safe-area-inset-bottom,0px))!important;width:118px;height:44px;border-radius:999px;
-    background:var(--card) url(/assets/chat-suv.svg?v=r2) 8px 55%/62px auto no-repeat!important;box-shadow:0 0 0 1px rgba(21,23,28,.06),0 16px 34px -14px rgba(21,23,28,.45)!important}
+    background:var(--card) url(/assets/chat-suv.svg?v=r3) 8px 55%/62px auto no-repeat!important;box-shadow:0 0 0 1px rgba(21,23,28,.06),0 16px 34px -14px rgba(21,23,28,.45)!important}
   html[data-theme="dark"] body .ac-launch{box-shadow:0 0 0 1px var(--line),0 16px 30px -16px rgba(0,0,0,.8)!important}
   body .ac-launch::before,body .ac-launch::after{content:none!important}
   body .ac-launch .ac-dot{left:auto!important;right:12px;top:0!important;width:auto!important;height:100%!important}
@@ -1081,7 +1081,7 @@ body .ac-launch .ac-dot{width:24px;height:24px;left:calc(34% - 12px);top:calc(57
 
 /* Phones: just the SUV next to the Call / Directions pill, "Chat" on its door */
 @media (max-width:760px){
-  body .ac-launch,body.ac-qbar-on .ac-launch{width:112px;height:53px;border-radius:0;background:url(/assets/chat-suv.svg?v=r2) center bottom/contain no-repeat!important;box-shadow:none!important;bottom:calc(6px + var(--tk) + env(safe-area-inset-bottom,0px))!important}
+  body .ac-launch,body.ac-qbar-on .ac-launch{width:112px;height:53px;border-radius:0;background:url(/assets/chat-suv.svg?v=r3) center bottom/contain no-repeat!important;box-shadow:none!important;bottom:calc(6px + var(--tk) + env(safe-area-inset-bottom,0px))!important}
   html[data-theme="dark"] body .ac-launch{box-shadow:none!important}
   body .ac-launch .ac-dot{left:22%!important;right:auto;width:42%!important;top:34%!important;height:30%!important}
   body .ac-launch .ac-dot::after{color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.35)!important;font-size:12px!important}
@@ -1089,8 +1089,8 @@ body .ac-launch .ac-dot{width:24px;height:24px;left:calc(34% - 12px);top:calc(57
 
 /* Phones: a shorter SUV, and the drive-in into the garage before it parks by the buttons */
 @media (max-width:760px){
-  body .ac-launch,body.ac-qbar-on .ac-launch{width:86px;height:54px;background-image:url(/assets/chat-suv-short.svg?v=r2)!important}
-  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r2)!important;animation:suv-in-m 5s linear 1.5s both!important}
+  body .ac-launch,body.ac-qbar-on .ac-launch{width:86px;height:54px;background-image:url(/assets/chat-suv-short.svg?v=r3)!important}
+  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r3)!important;animation:suv-in-m 5s linear 1.5s both!important}
   body .ac-launch .ac-dot{left:18%!important;width:52%!important;top:36%!important;height:28%!important}
 }
 @keyframes suv-in-m{
@@ -1123,8 +1123,8 @@ html:not(.drive) body:not(.ac-on) .ac-launch{animation:chat-glow 3.2s ease-in-ou
   .qbar .btn{width:53px;min-height:38px;padding:0;border-radius:999px;gap:0}
   .qbar .btn .ic{width:17px;height:17px}
   .qbar .q-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  body .ac-launch,body.ac-qbar-on .ac-launch{left:calc(50% + 4px)!important;right:auto!important;bottom:calc(6px + var(--tk) + env(safe-area-inset-bottom,0px))!important;width:86px;height:54px;padding:0;border-radius:0;background:url(/assets/chat-suv-short.svg?v=r2) center bottom/contain no-repeat!important;box-shadow:none!important}
-  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r2)!important;animation:suv-in-m 5s linear 1.5s both!important}
+  body .ac-launch,body.ac-qbar-on .ac-launch{left:calc(50% + 4px)!important;right:auto!important;bottom:calc(6px + var(--tk) + env(safe-area-inset-bottom,0px))!important;width:86px;height:54px;padding:0;border-radius:0;background:url(/assets/chat-suv-short.svg?v=r3) center bottom/contain no-repeat!important;box-shadow:none!important}
+  html.drive body .ac-launch{background-image:url(/assets/chat-suv-short-moving.svg?v=r3)!important;animation:suv-in-m 5s linear 1.5s both!important}
   body .ac-launch::before,body .ac-launch::after{content:none!important}
   body .ac-launch span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);left:auto;top:auto;padding:0;background:none;box-shadow:none}
   body .ac-launch .ac-dot{display:flex!important;align-items:center;justify-content:center;position:absolute;left:22%!important;width:46%!important;top:45%!important;height:14%!important;background:none;border-radius:0;box-shadow:none}
@@ -1582,8 +1582,8 @@ html.js:not(.lit) .head .brand__w b,html[data-theme="dark"] .brand__w b,footer .
 html.js:not(.lit) .head .brand__w small,html[data-theme="dark"] .brand__w small,footer .brand__w small{color:#eceee8!important}
 @media (max-width:480px){.brand__w b{font-size:1.12rem}.brand__w small{font-size:.58rem!important}}
 /* Drive-in car the same height as the buttons */
-html.drive body .ac-launch{width:104px!important;height:48px!important}
-@media (max-width:1060px){html.drive body .ac-launch,html.drive body.ac-qbar-on .ac-launch{width:70px!important;height:44px!important}}
+html.drive body .ac-launch{width:150px!important;height:44px!important;background-position:center!important}
+@media (max-width:1060px){html.drive body .ac-launch,html.drive body.ac-qbar-on .ac-launch{width:118px!important;height:44px!important;background-position:center!important}}
 
 /* Live photos: small native motions drawn over each service photo */
 .sc__img .live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -1618,6 +1618,7 @@ html.drive body .ac-launch{width:104px!important;height:48px!important}
 .live .lv-volt{animation:lv-flow 1s linear infinite;stroke-dashoffset:0}
 .sc:not(.on) .live *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.live{display:none}}
+html.drive body .ac-launch .ac-dot,html.drive body .ac-launch::before,html.drive body .ac-launch::after,html.drive body .ac-launch>*{display:none!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if the car fails its inspection?", "acceptedAnswer": {"@type": "Answer", "text": "We tell you what failed. Have it fixed and checked again here within 14 days and there's no second inspection fee."}}, {"@type": "Question", "name": "How do I know if my car needs an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "Your rego renewal notice says whether you need one. You can check when your rego is due with Service NSW."}}, {"@type": "Question", "name": "How much is a pink slip?", "acceptedAnswer": {"@type": "Answer", "text": "Call us on (02) 8798 5715 for the price."}}, {"@type": "Question", "name": "How much is a blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Call us on (02) 8798 5715 for the price."}}, {"@type": "Question", "name": "How long is a pink slip valid?", "acceptedAnswer": {"@type": "Answer", "text": "A pink slip report is valid for 6 months. A blue slip is valid for 42 days."}}, {"@type": "Question", "name": "Do you do pink slips for LPG and diesel cars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do pink slips for petrol, diesel and LPG vehicles."}}, {"@type": "Question", "name": "Do I need a pink slip or a blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Most light vehicles over five years old need a pink slip to renew rego. You need a blue slip if the rego expired more than three months ago, the car is from interstate or overseas, it has no plates, or it's a written-off vehicle approved for re-registration."}}, {"@type": "Question", "name": "What are your opening hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Friday 9am to 5pm, and Saturday 9am to 2pm. We're closed on Sunday."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Call the workshop on (02) 8798 5715, or our mobile 0433 597 181, and tell us the car and what it needs."}}, {"@type": "Question", "name": "Do you service all makes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service all makes. We're an independent workshop, not linked to any car maker."}}, {"@type": "Question", "name": "Will a logbook service here keep my new car warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Australian Consumer Law, a new car warranty can't be voided just because an independent workshop did the servicing, as long as it's done to the maker's specifications. Bring your logbook so the service can be recorded."}}, {"@type": "Question", "name": "Do you regas air con?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do air con regas and repairs, for air con that blows warm or doesn't cool like it used to."}}]}</script>
 </head>
