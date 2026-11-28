@@ -380,3 +380,6 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  var off=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("zz",!e.isIntersecting)})},{rootMargin:"120px 0px"});
  [].slice.call(document.querySelectorAll("#lights,#services,#inspect,#slips,#reviews,#visit")).forEach(function(s){off.observe(s)});
 })();
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var g=[].slice.call(document.querySelectorAll(".head .lm-gear"));if(!g.length)return;var raf=0;
+ function turn(){raf=0;var a="rotate("+(scrollY*.45).toFixed(1)+"deg)";g.forEach(function(x){x.style.transform=a})}
+ addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(turn)},{passive:true});turn()})();
