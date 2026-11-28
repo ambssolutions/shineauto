@@ -2,7 +2,7 @@
 :root{
   --bg:#f6f5f2; --card:#fff; --ink:#15171c; --ink-2:#4f5560; --ink-3:#656b76; --line:#e6e5e1; --line-2:#d9d8d3;
   --night:#0f1013;
-  --orange:#f39a36; --orange-hi:#f8ae58; --orange-lo:#e88a22; --orange-d:#9a5208; --orange-soft:#fff3e4; --on-orange:#1a1209;
+  --orange:#e3262d; --orange-hi:#ef3a40; --orange-lo:#c5121a; --orange-d:#a00f16; --orange-soft:#fdecec; --on-orange:#ffffff;
   --g:clamp(16px,4vw,48px);
   --head:60px; --head-top:12px;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -33,8 +33,8 @@ p{margin:0}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:0 1.4rem;border:0;border-radius:999px;
-  background:#e8740c;color:#1a1209;font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;
-  box-shadow:0 8px 18px -12px rgba(60,30,0,.5);transition:transform .5s var(--slow)}
+  background:#d4141c;color:#ffffff;font:600 1rem/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;
+  box-shadow:0 8px 18px -12px rgba(70,6,10,.5);transition:transform .5s var(--slow)}
 .btn:hover{transform:translateY(-1px);background:#d96200}
 .btn--ghost{background:linear-gradient(180deg,#fff,#f3f2ef);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2),inset 0 1px 0 #fff,0 4px 10px -6px rgba(21,23,28,.2)}
 
@@ -212,7 +212,7 @@ body .ac-av{background:url(/assets/logo-mark.svg?v=2) center/cover no-repeat;bor
 body .ac-av svg{display:none}
 
 /* Light and dark mode (same as the home page): follows the device; the header button switches and remembers. */
-html[data-theme="dark"]{color-scheme:dark;--bg:#0e1013;--card:#1a1d23;--ink:#eef0f3;--ink-2:#b6bcc6;--ink-3:#959ca7;--line:#2a2e36;--line-2:#363b45;--orange-d:#f6ab5f;--orange-soft:#2b1f12}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0e1013;--card:#1a1d23;--ink:#eef0f3;--ink-2:#b6bcc6;--ink-3:#959ca7;--line:#2a2e36;--line-2:#363b45;--orange-d:#ff7a7f;--orange-soft:#2a1316}
 html[data-theme="dark"] body{background:linear-gradient(180deg,#0e1013 0,#12151a 40%,#0e1013 100%)}
 .theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:999px;cursor:pointer;background:rgba(21,23,28,.06);color:var(--ink);flex:none}
 .theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -223,14 +223,14 @@ html[data-theme="dark"] .theme-btn .i-moon{display:none}
 html[data-theme="dark"] .theme-btn{background:rgba(255,255,255,.08)}
 html[data-theme="dark"] [style*="#faf9f7"],html[data-theme="dark"] .btn--ghost{background:#22262d;color:var(--ink)}
 html[data-theme="dark"] body .ac-launch{background:url(/assets/chat-suv.svg) center bottom/contain no-repeat;color:#fff}
-html[data-theme="dark"] body .ac-panel,html[data-theme="dark"] body .ac-nudge{--ac-bg:#16191e;--ac-head:#1a1d23;--ac-ink:#eef0f3;--ac-muted:#a6adb8;--ac-soft:#0e1013;--ac-bot:#22262d;--ac-card:#2a2e36;--ac-chip:#1d2026;--ac-link:#f6ab5f}
+html[data-theme="dark"] body .ac-panel,html[data-theme="dark"] body .ac-nudge{--ac-bg:#16191e;--ac-head:#1a1d23;--ac-ink:#eef0f3;--ac-muted:#a6adb8;--ac-soft:#0e1013;--ac-bot:#22262d;--ac-card:#2a2e36;--ac-chip:#1d2026;--ac-link:#ff7a7f}
 html[data-theme="dark"]{--soft:#15181d;--soft2:#15181d}
 
 body .ac-launch{width:170px;height:80px}
 body .ac-launch .ac-dot{width:28px;height:28px;left:calc(55% - 14px);top:calc(56% - 14px);background-size:24px}
 @media (max-width:760px){body .ac-launch{width:112px;height:53px}body .ac-launch .ac-dot{width:20px;height:20px;left:calc(55% - 10px);top:calc(56% - 10px);background-size:17px}}
 @media (max-width:760px){body .ac-launch{width:80px;height:38px;right:calc(env(safe-area-inset-right,0px) + 10px)}body .ac-launch .ac-dot{display:none}body .ac-launch::before{right:4px;top:-11px;width:17px;height:15px}}
-body .ac-launch::after{content:"";position:absolute;inset:auto 6% -6px 6%;height:16px;border-radius:50%;border:2px solid rgba(232,116,12,.75);background:none;opacity:0;pointer-events:none;animation:suv-halo 2.8s ease-out 1s infinite}
+body .ac-launch::after{content:"";position:absolute;inset:auto 6% -6px 6%;height:16px;border-radius:50%;border:2px solid rgba(212,20,28,.75);background:none;opacity:0;pointer-events:none;animation:suv-halo 2.8s ease-out 1s infinite}
 @keyframes suv-halo{0%{opacity:.85;transform:scale(.7)}70%{opacity:0;transform:scale(1.25)}100%{opacity:0;transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){body .ac-launch::after{animation:none;opacity:.6;transform:none}}
 body .ac-launch{width:164px;height:84px}
@@ -276,22 +276,22 @@ body .ac-launch .ac-dot{width:24px;height:24px;left:calc(34% - 12px);top:calc(57
 /* "Chat" as signwriting on the door panel, below the windows */
 @media (max-width:760px){
   body .ac-launch .ac-dot{left:22%!important;width:46%!important;top:45%!important;height:14%!important}
-  body .ac-launch .ac-dot::after{font:700 9.5px/1 var(--sans,system-ui)!important;letter-spacing:.08em!important;text-transform:uppercase;color:rgba(255,255,255,.92)!important;text-shadow:0 .5px 0 rgba(120,50,0,.45)!important}
+  body .ac-launch .ac-dot::after{font:700 9.5px/1 var(--sans,system-ui)!important;letter-spacing:.08em!important;text-transform:uppercase;color:rgba(255,255,255,.92)!important;text-shadow:0 .5px 0 rgba(90,8,12,.45)!important}
 }
 
 /* Chat SUV highlight: a soft orange glow pulses around the car's outline once it has parked */
-@keyframes chat-glow{0%,55%,100%{filter:drop-shadow(0 0 0 rgba(232,116,12,0))}70%{filter:drop-shadow(0 0 7px rgba(232,116,12,.95)) drop-shadow(0 0 14px rgba(243,154,54,.55))}}
+@keyframes chat-glow{0%,55%,100%{filter:drop-shadow(0 0 0 rgba(212,20,28,0))}70%{filter:drop-shadow(0 0 7px rgba(212,20,28,.95)) drop-shadow(0 0 14px rgba(227,38,45,.55))}}
 body:not(.ac-on) .ac-launch{animation:chat-glow 3.2s ease-in-out 1s infinite}
-@media (prefers-reduced-motion:reduce){body .ac-launch{animation:none;filter:drop-shadow(0 0 5px rgba(232,116,12,.7))}}
+@media (prefers-reduced-motion:reduce){body .ac-launch{animation:none;filter:drop-shadow(0 0 5px rgba(212,20,28,.7))}}
 
 /* After the drive-in the SUV becomes a real chat button (pages with no drive-in show the button straight away) */
 html:not(.drive) body .ac-launch{width:auto!important;height:48px!important;padding:0 20px 0 15px!important;gap:8px!important;border-radius:999px!important;
-  background:#e8740c!important;color:#1a1209!important;box-shadow:0 12px 26px -12px rgba(120,50,0,.7)!important;display:flex!important;align-items:center!important}
+  background:#d4141c!important;color:#ffffff!important;box-shadow:0 12px 26px -12px rgba(90,8,12,.7)!important;display:flex!important;align-items:center!important}
 html:not(.drive) body .ac-launch::before,html:not(.drive) body .ac-launch::after{content:none!important}
 html:not(.drive) body .ac-launch .ac-dot{display:none!important}
 html:not(.drive) body .ac-launch svg{display:block!important;width:20px!important;height:20px!important;flex:none}
 html:not(.drive) body .ac-launch span:last-child{position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;
-  color:#1a1209!important;font:700 15px/1 var(--sans,system-ui)!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap}
+  color:#ffffff!important;font:700 15px/1 var(--sans,system-ui)!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap}
 html:not(.drive) body .ac-launch span:last-child::after{content:none!important}
 html:not(.drive) body .ac-launch:hover{background:#d96200!important}
 @media (max-width:1060px){
@@ -300,10 +300,10 @@ html:not(.drive) body .ac-launch:hover{background:#d96200!important}
 }
 
 /* Chat window in Shine's colours; on phones a shorter bottom sheet sized to the conversation */
-body .ac-head::after{background:#e8740c!important;opacity:1!important;height:2px!important}
-body .ac-panel{--ac-link:#9a5208;--ac-brand:#e8740c}
-html[data-theme="dark"] body .ac-panel{--ac-link:#f6ab5f}
-body .ac-chip:hover,body .ac-links a:hover{border-color:#e8740c!important;color:var(--ac-ink)!important}
+body .ac-head::after{background:#d4141c!important;opacity:1!important;height:2px!important}
+body .ac-panel{--ac-link:#a00f16;--ac-brand:#d4141c}
+html[data-theme="dark"] body .ac-panel{--ac-link:#ff7a7f}
+body .ac-chip:hover,body .ac-links a:hover{border-color:#d4141c!important;color:var(--ac-ink)!important}
 @media (max-width:640px){body .ac-panel{height:min(62dvh,560px)!important}}
 /* Laptop drive-in: the smaller car shows just the Shine badge, centred on the rear door */
 @media (min-width:1061px){
@@ -336,7 +336,7 @@ html:not(.drive) body .ac-launch{padding-left:16px!important}
   html[data-theme="dark"]:not(.drive) body .ac-launch{box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line),0 16px 30px -16px rgba(0,0,0,.8)!important}
   html:not(.drive) body .ac-launch span:last-child{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
   html:not(.drive) body .ac-launch svg{width:18px!important;height:18px!important}
-  html:not(.drive) body .ac-launch::after{position:absolute!important;inset:7px auto auto 13px!important;width:7px!important;height:7px!important;margin:0!important;box-shadow:0 0 0 1.5px #e8740c,0 0 5px rgba(47,209,90,.9)!important}
+  html:not(.drive) body .ac-launch::after{position:absolute!important;inset:7px auto auto 13px!important;width:7px!important;height:7px!important;margin:0!important;box-shadow:0 0 0 1.5px #d4141c,0 0 5px rgba(47,209,90,.9)!important}
 }
 @media (max-width:1060px){
   html.js .qbar{right:calc(50% - 25px)!important}
@@ -347,7 +347,7 @@ html:not(.drive) body .ac-launch{padding-left:16px!important}
   html:not(.drive) body .ac-launch{justify-content:flex-end!important;padding-right:14px!important}
   html:not(.drive) body .ac-launch::after{inset:50% auto auto 9px!important;margin-top:-4px!important;width:8px!important;height:8px!important;animation:led2 1.2s ease-in-out infinite!important}
 }
-@keyframes led2{0%,100%{opacity:1;box-shadow:0 0 0 1.5px #e8740c,0 0 7px rgba(47,209,90,.95)}50%{opacity:.2;box-shadow:0 0 0 1.5px #e8740c}}
+@keyframes led2{0%,100%{opacity:1;box-shadow:0 0 0 1.5px #d4141c,0 0 7px rgba(47,209,90,.95)}50%{opacity:.2;box-shadow:0 0 0 1.5px #d4141c}}
 
 /* Reading experience */
 :root{--read:66ch}
@@ -363,7 +363,7 @@ html:not(.drive) body .ac-launch{padding-left:16px!important}
 .toc ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .toc a{color:var(--ink);text-decoration:none;font-weight:500}.toc a:hover{color:var(--orange-d);text-decoration:underline}
 .toc li::marker{color:var(--orange-d);font-weight:700}
-.readbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:200;background:#e8740c;transform-origin:left;transform:scaleX(0);pointer-events:none}
+.readbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:200;background:#d4141c;transform-origin:left;transform:scaleX(0);pointer-events:none}
 @media (max-width:760px){.prose{font-size:1.0625rem;line-height:1.72}.toc{padding:14px 16px}}
 /* Phones: Call, Directions and Chat as one centred group, like the home page */
 @media (max-width:1060px){
@@ -377,3 +377,14 @@ html:not(.drive) body .ac-launch{padding-left:16px!important}
 
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto;font-synthesis-weight:none}
 .credit{white-space:nowrap}
+
+/* Brand: red and navy, embossed car mark */
+.brand img.lm{width:62px;height:29px;border-radius:0}
+.brand .lm-d{display:none}
+html[data-theme="dark"] .brand .lm-l,footer .brand .lm-l{display:none}
+html[data-theme="dark"] .brand .lm-d,footer .brand .lm-d{display:block}
+.brand__w b{color:#0f2167}
+.brand__w small{color:#d4141c}
+html[data-theme="dark"] .brand__w b,footer .brand__w b{color:#fff}
+html[data-theme="dark"] .brand__w small,footer .brand__w small{color:#ff7a7f}
+html:not([data-theme="dark"]) h1,html:not([data-theme="dark"]) .prose h2{color:#0f2167}

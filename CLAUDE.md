@@ -11,7 +11,7 @@ Built by AMBS Solutions. Follow the **ambs-website-design** skill (and **website
 - Everything fits the screen: 390×844 phones and 1280×720 / 1366×768 / 1440×900 / 1536×864 laptops. No overlapping text, and the hero fits the first screen.
 - Centre-align section headings, intros, the hero, the footer and menus. Keep tick lists, FAQs, timelines and forms left-aligned.
 - One type scale across all pages, with calm, readable fonts.
-- Real logo (vector), and all accent colours taken from the logo. No glow, haloes, highlighter bands or white outer shadows.
+- Real logo (vector), and all accent colours taken from the logo. The logo is Shine's own embossed car mark (red roofline swoosh, navy gear and spanner) in `assets/logo-mark.svg` (light), `logo-mark-dark.svg` (dark backgrounds), `favicon.svg`, `logo-lockup.svg`; drawn by AMBS from the owner's reference, not the stock image they sent (that was a watermarked stock preview). No glow, haloes, highlighter bands or white outer shadows.
 - Native motion only: CSS sticky stacking cards (opaque, heading pinned, each card's number and title showing), slow smooth opens (~1.4s), no scroll-jacking or JS pinning, no count-ups, tilt or zoom. Respect reduced motion.
 - Declutter: one headline and one main action in the hero; few cards, chips and arrows.
 - Doesn't look AI-generated: plain Australian English (this client is in NSW), no em dashes, no exclamation marks, no hype words, no "X. One Y." headings, no eyebrow on every section.
@@ -22,7 +22,7 @@ Built by AMBS Solutions. Follow the **ambs-website-design** skill (and **website
 - Footer credit: "Proudly designed by AMBS Solutions".
 
 ## This site
-- Design: "Your Mix", modernised. The client picked sections from a five-concept gallery, then asked for a modern, interactive feel like the AMBS site. Dark cinematic roller-door hero with the rego plate lookup; everything below is light and airy: Inter Tight + Inter, white rounded cards, soft shadows, pill buttons, Shine orange #f39a36 (deeper #c4700f/#9a5208 for text on light), red only for warning lights.
+- Design: "Your Mix", modernised. The client picked sections from a five-concept gallery, then asked for a modern, interactive feel like the AMBS site. Dark cinematic roller-door hero with the rego plate lookup; everything below is light and airy: Inter Tight + Inter, white rounded cards, soft shadows, pill buttons. Brand (from 28 Nov 2026): Shine red #d4141c (text on light #b0101a/#a00f16, on dark #ff6b70) and navy #0f2167 (headings, SHINE wordmark, dark surfaces #0b1433). Amber warning lights stay amber (--amber #f39a36); the mechanic's hi-vis vest stays orange.
 - Signature pieces: roller door intro with the SUV drive-in that turns into the chat button, rego plate lookup, warning-lights panel (ring timer), Delta-style live pink slip diagram (SVG in index.html, steps in `assets/site.js`; real clips can be added, see FILMING.md), Google reviews carousel, Ask Shine assistant (`chat/`) with a guided "Help me choose" flow in `chat/guide.js` (add-on; `chat.js` stays the shared engine; facts in guide.js must match the site). Page script lives in `assets/site.js` (bump `?v=`).
 - Photos are AI illustrations, labelled on the page. Swap for real photos when supplied.
 - NSW fees and rules are sourced from nsw.gov.au and dated. Re-check every 1 July.

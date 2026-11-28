@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 100" role="img" aria-label="Shine SUV">
 <defs>
     <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffa64d"/>
-      <stop offset=".35" stop-color="#f08326"/>
-      <stop offset=".7" stop-color="#e8740c"/>
-      <stop offset="1" stop-color="#b85806"/>
+      <stop offset="0" stop-color="#f04a50"/>
+      <stop offset=".35" stop-color="#ef3a40"/>
+      <stop offset=".7" stop-color="#d4141c"/>
+      <stop offset="1" stop-color="#8a0b12"/>
     </linearGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3a4250"/>
@@ -65,7 +65,7 @@
   <rect x="88" y="45.18" width="9" height="2.4" rx="1.2" fill="#1d2025" opacity=".7"/>
   <rect x="136" y="45.18" width="9" height="2.4" rx="1.2" fill="#1d2025" opacity=".7"/>
   <!-- mirror -->
-  <path d="M 160 30 L 170 31 Q 172 32 171 35 L 163 36 Q 159 35 160 30 Z" fill="#e8740c" stroke="#7a3a02" stroke-opacity=".5" stroke-width=".8"/>
+  <path d="M 160 30 L 170 31 Q 172 32 171 35 L 163 36 Q 159 35 160 30 Z" fill="#d4141c" stroke="#7a3a02" stroke-opacity=".5" stroke-width=".8"/>
   <!-- headlight, grille, tail light -->
   <path d="M 216 48.24 L 231 54.35 Q 233 55.88 232 58.94 L 218 57.41 Q 214 55.88 216 48.24 Z" fill="#fff6d8" stroke="#3a3d43" stroke-width=".8"/>
   <path d="M 226 64 L 235 64 L 235 71 L 227 71 Z" fill="#1d2025"/>
