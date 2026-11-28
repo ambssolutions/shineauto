@@ -80,8 +80,8 @@
     var n=cards.length,head=cards[n-1].cloneNode(true),tail=cards[0].cloneNode(true);
     [head,tail].forEach(function(c){c.removeAttribute("id");c.classList.add("sc-clone");c.classList.remove("on");c.setAttribute("aria-hidden","true");c.setAttribute("inert","");c.querySelectorAll("[id]").forEach(function(x){x.removeAttribute("id")})});
     tr.insertBefore(head,cards[0]);tr.appendChild(tail);
-    cards.forEach(function(c,i){var r=document.createElement("span");r.className="sc-ring";r.setAttribute("aria-hidden","true");
-      r.innerHTML="<i></i>";c.appendChild(r);
+    cards.forEach(function(c,i){var r=document.createElementNS("http://www.w3.org/2000/svg","svg");r.setAttribute("class","sc-ring");r.setAttribute("aria-hidden","true");
+      r.innerHTML='<rect width="100%" height="100%" rx="26" ry="26" pathLength="100"/>';c.appendChild(r);
       r.firstChild.addEventListener("animationend",function(){if(i===cur&&!car.classList.contains("still"))show(cur+1)})});
     function centreOf(el){var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,c=el.getBoundingClientRect(),t=tr.getBoundingClientRect();return Math.round(tr.scrollLeft+(c.left-t.left)/z-(tr.clientWidth-c.width/z)/2)}
     function centre(i){return centreOf(cards[i])}

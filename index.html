@@ -1731,10 +1731,6 @@ html .foot .brand__w small,html footer .brand__w small,html:not([data-theme="dar
 #reviews,#faq,.callcard{content-visibility:auto;contain-intrinsic-size:auto 900px}
 html.js .rv{will-change:auto}
 /* Timers on the graphics chip: services line, rotating arcs for the light and check rings */
-.sc .sc-ring{position:absolute;left:0;right:0;top:0;bottom:auto;width:auto;height:4px;z-index:4;pointer-events:none;overflow:hidden;border-radius:26px 26px 0 0}
-.sc .sc-ring i{display:block;width:100%;height:100%;background:#d4141c;transform:scaleX(0);transform-origin:left}
-.sc.on .sc-ring i{animation:scfill var(--dur) linear forwards}
-.scar.hold .sc.on .sc-ring i{animation-play-state:paused}
 @keyframes arc-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .lights.hold .lbtn[aria-pressed="true"] .ib::after{animation-play-state:paused!important}
 /* Refinement pass: calmer cards, tighter rhythm */
@@ -2372,7 +2368,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=1fba3a60"></script>
+<script src="assets/site.js?v=66f40b0f"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=08a3efd1" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>
