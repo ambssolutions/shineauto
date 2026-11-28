@@ -372,14 +372,6 @@
       "link_label": ""
     },
     {
-      "id": "puncture",
-      "q": "Do you fix flat tyres or punctures?",
-      "also": "puncture, flat tyre, tyre repair, patch, plug tyre, slow leak, nail in tyre",
-      "a": "No, we don't do puncture repairs. We do replace worn or damaged tyres: have your tyre size handy when you call (02) 8798 5715.",
-      "link": "#services",
-      "link_label": "Tyres"
-    },
-    {
       "id": "defect",
       "q": "Do you do defect clearances?",
       "also": "defect notice, defect clearance, canary, yellow sticker, defected, clear defect, police defect, rms defect",
