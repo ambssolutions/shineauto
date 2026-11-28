@@ -206,7 +206,7 @@
     {
       "id": "tyres",
       "q": "Do you sell tyres?",
-      "also": "tyres, tires, new tyres, tread",
+      "also": "tyres, tires, new tyres, tread, fix tyres, tyre replacement, replace tyres, change tyres, tyre shop, worn tyres, bald tyres",
       "a": "We do tyres, for when yours are worn or damaged.",
       "link": "#services",
       "link_label": "Tyres"
