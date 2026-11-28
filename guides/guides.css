@@ -397,3 +397,16 @@ html:not([data-theme="dark"]) h1,html:not([data-theme="dark"]) .prose h2{color:#
 .brand__w b{font-size:1.24rem;letter-spacing:.04em}
 .brand__w small{font-size:.64rem;letter-spacing:.14em}
 html[data-theme="dark"] .brand__w b,footer .brand__w b,html[data-theme="dark"] .brand__w small,footer .brand__w small{color:#eceee8}
+.brand .lm-roll{position:relative;display:inline-block;width:84px;height:28px;flex:none}
+.brand .lm-roll img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;max-width:none}
+.brand__w b,.brand__w small{font-family:var(--display,"Inter Tight",sans-serif)!important;text-shadow:none!important;-webkit-font-smoothing:antialiased}
+.brand__w b{font-weight:800;font-size:1.2rem;letter-spacing:.06em;line-height:1;color:#041a68}
+.brand__w small{font-weight:700;font-size:.58rem;letter-spacing:.24em;line-height:1;color:#d30201}
+html[data-theme="dark"] .brand__w b,footer .brand__w b{color:#eceee8}
+html[data-theme="dark"] .brand__w small,footer .brand__w small{color:#ff4b45}
+.brand .lm-roll.lm-d{display:none}
+html[data-theme="dark"] .brand .lm-roll.lm-l,footer .brand .lm-roll.lm-l{display:none}
+html[data-theme="dark"] .brand .lm-roll.lm-d,footer .brand .lm-roll.lm-d{display:inline-block}
+footer .brand__w small,html[data-theme="dark"] .brand__w small{color:#ff4b45!important}
+footer .brand__w b{color:#eceee8!important}
+.brand{gap:10px}
