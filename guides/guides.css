@@ -421,3 +421,8 @@ html[data-theme="dark"] .foot .brand,html[data-theme="dark"] footer .brand{backg
 .foot .brand__w,footer .brand__w{text-align:left;justify-items:start}
 html[data-theme="dark"] .foot .brand__w small,html[data-theme="dark"] footer .brand__w small{color:#ff4b45!important}
 html[data-theme="dark"] .foot .brand__w b,html[data-theme="dark"] footer .brand__w b{color:#6074c9!important}
+.brand .lm-roll .lm-gear{transform-origin:85.1% 70%}
+/* Gear rolls in on page load */
+@keyframes gear-in{from{transform:rotate(-720deg)}to{transform:rotate(0deg)}}
+header .lm-gear{animation:gear-in 1.8s cubic-bezier(.2,.7,.25,1) .3s backwards}
+@media (prefers-reduced-motion:reduce){header .lm-gear{animation:none}}
