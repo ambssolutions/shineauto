@@ -270,7 +270,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  function restart(){var i=bar.firstChild;i.style.animation="none";void i.offsetWidth;i.style.animation=""}
  function cur(){return btns.findIndex(function(b){return b.getAttribute("aria-pressed")==="true"})}
  function next(){var i=(cur()+1)%btns.length;btns[i].dataset.auto="1";btns[i].click();delete btns[i].dataset.auto;restart()}
- bar.firstChild.addEventListener("animationend",function(){if(auto&&vis&&Date.now()>holdUntil&&!document.hidden)next();else restart()});
+ bar.firstChild.addEventListener("animationend",function(){if(auto&&vis&&Date.now()>holdUntil&&!document.hidden&&!sec.dataset.paused)next();else restart()});
  btns.forEach(function(b){b.addEventListener("click",function(){if(!b.dataset.auto){holdUntil=Date.now()+15000;sec.classList.add("hold");setTimeout(function(){sec.classList.remove("hold");restart()},15000)}})});
  function set(){auto=mq.matches;sec.classList.toggle("auto",auto&&vis);if(auto&&vis)restart()}
  if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;set()},{threshold:.5}).observe(sec.querySelector(".duo")||sec);
@@ -296,7 +296,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  function step(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:run.clientWidth}
  function go(d){var max=run.scrollWidth-run.clientWidth,x=run.scrollLeft+d*step();if(d>0&&run.scrollLeft>=max-4)x=0;if(d<0&&run.scrollLeft<=4)x=max;run.scrollTo({left:x,behavior:reduce?"auto":"smooth"})}
  [].forEach.call(document.querySelectorAll(".rv-b"),function(b){b.addEventListener("click",function(){go(+b.dataset.d);last=Date.now()})});
- run.addEventListener("focusin",function(){hold=true});run.addEventListener("focusout",function(){hold=false});
+ run.addEventListener("focusin",function(){hold=true});run.addEventListener("focusout",function(){hold=false});run.addEventListener("mouseenter",function(){hold=true});run.addEventListener("mouseleave",function(){hold=false});
  run.addEventListener("touchstart",function(){last=Date.now()},{passive:true});
  var tm=0;function tick(){clearTimeout(tm);if(reduce)return;tm=setTimeout(function(){if(vis&&!hold&&!document.hidden&&Date.now()-last>6000)go(1);tick()},3500)}
  if("IntersectionObserver" in window)new IntersectionObserver(function(es){var was=vis;vis=es[0].isIntersecting;if(vis&&!was&&!reduce){clearTimeout(tm);tm=setTimeout(function(){go(1);tick()},1000)}},{threshold:.25}).observe(run);
@@ -390,3 +390,10 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  var cur=-scrollY*.3,raf=0;function set(){var a="rotate("+cur.toFixed(1)+"deg)";g.forEach(function(x){x.style.transform=a})}
  function step(){var t=-scrollY*.3,d=t-cur;if(Math.abs(d)<.2){cur=t;set();raf=0;return}cur+=Math.max(-6,Math.min(6,d*.2));set();raf=requestAnimationFrame(step)}
  addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(step)},{passive:true});set()})();
+(function(){var sec=document.querySelector(".lights");if(!sec)return;var on=false;
+ function set(v){on=v;sec.classList.toggle("hold",v);sec.dataset.paused=v?"1":""}
+ sec.addEventListener("focusin",function(){set(true)});sec.addEventListener("focusout",function(e){if(!sec.contains(e.relatedTarget))set(false)});
+ sec.addEventListener("mouseenter",function(){set(true)});sec.addEventListener("mouseleave",function(){set(false)})})();
+(function(){var t=document.querySelector(".ticker");if(!t)return;var b=document.createElement("button");b.type="button";b.className="tk-pause";b.setAttribute("aria-pressed","false");b.textContent="Pause the moving brand logos";
+ function flip(){var p=!t.classList.contains("paused");t.classList.toggle("paused",p);b.setAttribute("aria-pressed",String(p));b.textContent=p?"Play the moving brand logos":"Pause the moving brand logos"}
+ b.addEventListener("click",function(e){e.stopPropagation();flip()});t.addEventListener("click",flip);t.insertBefore(b,t.firstChild)})();

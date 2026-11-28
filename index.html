@@ -1759,6 +1759,11 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
 }
 @media (max-width:760px){.lights .lp dd{font-size:.95rem!important;line-height:1.5!important}}
 .sc-clone .sc-ring{display:none}
+/* Pause controls for moving parts (WCAG 2.2.2) */
+.ticker.paused .tk{animation-play-state:paused!important}
+.ticker{cursor:pointer}
+.tk-pause{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+.tk-pause:focus-visible{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:auto;height:auto;clip:auto;margin:0;z-index:5;padding:6px 12px;border-radius:999px;background:#fff;color:#0f2167;font:600 .8rem/1 var(--sans);outline:2px solid #d4141c;outline-offset:2px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if the car fails its inspection?", "acceptedAnswer": {"@type": "Answer", "text": "We tell you what failed. Have it fixed and checked again here within 14 days and there's no second inspection fee."}}, {"@type": "Question", "name": "How do I know if my car needs an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "Your rego renewal notice says whether you need one. You can check when your rego is due with Service NSW."}}, {"@type": "Question", "name": "How much is a pink or blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Call us on (02) 8798 5715 for the price."}}, {"@type": "Question", "name": "How long is a pink slip valid?", "acceptedAnswer": {"@type": "Answer", "text": "A pink slip report is valid for 6 months. A blue slip is valid for 42 days."}}, {"@type": "Question", "name": "Do you do pink slips for LPG and diesel cars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do pink slips for petrol, diesel and LPG vehicles."}}, {"@type": "Question", "name": "Do I need a pink slip or a blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Most light vehicles over five years old need a pink slip to renew rego. You need a blue slip if the rego expired more than three months ago, the car is from interstate or overseas, it has no plates, or it's a written-off vehicle approved for re-registration."}}, {"@type": "Question", "name": "What are your opening hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Friday 9am to 5pm, and Saturday 9am to 2pm. We're closed on Sunday."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Call the workshop on (02) 8798 5715, or our mobile 0433 597 181, and tell us the car and what it needs."}}, {"@type": "Question", "name": "Do you service all makes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service all makes. We're an independent workshop, not linked to any car maker."}}, {"@type": "Question", "name": "Will a logbook service here keep my new car warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Australian Consumer Law, a new car warranty can't be voided just because an independent workshop did the servicing, as long as it's done to the maker's specifications. Bring your logbook so the service can be recorded."}}, {"@type": "Question", "name": "Do you regas air con?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do air con regas and repairs, for air con that blows warm or doesn't cool like it used to."}}]}</script>
 </head>
@@ -1793,7 +1798,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
 
 <header class="head">
   <div class="head__in">
-    <a class="brand" href="#top" aria-label="Shine Auto Repairs, back to top"><span class="lm lm-l lm-roll"><img src="assets/logo-emb-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-emb-gear.svg?v=3" width="96" height="32" alt=""></span><span class="lm lm-d lm-roll"><img src="assets/logo-dark-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-dark-gear.svg?v=3" width="96" height="32" alt=""></span><span class="brand__w" aria-hidden="true"><b>SHINE</b><small>AUTO REPAIRS</small></span></a>
+    <a class="brand" href="#top" aria-label="Shine Auto Repairs"><span class="lm lm-l lm-roll"><img src="assets/logo-emb-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-emb-gear.svg?v=3" width="96" height="32" alt=""></span><span class="lm lm-d lm-roll"><img src="assets/logo-dark-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-dark-gear.svg?v=3" width="96" height="32" alt=""></span><span class="brand__w" aria-hidden="true"><b>SHINE</b> <small>AUTO REPAIRS</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav__links" id="menu">
         <li><a href="#lights">Warning lights</a></li>
@@ -2338,7 +2343,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
 <footer class="foot">
   <div class="wrap">
     <div class="foot__top">
-      <a class="brand" href="#top" aria-label="Shine Auto Repairs, back to top"><span class="lm lm-l lm-roll"><img src="assets/logo-emb-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-emb-gear.svg?v=3" width="96" height="32" alt=""></span><span class="lm lm-d lm-roll"><img src="assets/logo-dark-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-dark-gear.svg?v=3" width="96" height="32" alt=""></span><span class="brand__w" aria-hidden="true"><b>SHINE</b><small>AUTO REPAIRS</small></span></a>
+      <a class="brand" href="#top" aria-label="Shine Auto Repairs"><span class="lm lm-l lm-roll"><img src="assets/logo-emb-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-emb-gear.svg?v=3" width="96" height="32" alt=""></span><span class="lm lm-d lm-roll"><img src="assets/logo-dark-body.svg?v=3" width="96" height="32" alt=""><img class="lm-gear" src="assets/logo-dark-gear.svg?v=3" width="96" height="32" alt=""></span><span class="brand__w" aria-hidden="true"><b>SHINE</b> <small>AUTO REPAIRS</small></span></a>
       <p class="foot__tag">Independent mechanic and pink slip station in Warwick Farm, near Liverpool NSW. Quality work guaranteed.</p>
     </div>
     <div class="foot__cols">
@@ -2368,7 +2373,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=66f40b0f"></script>
+<script src="assets/site.js?v=23fa1947"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=08a3efd1" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>
