@@ -26,7 +26,7 @@ Preview: `python3 -m http.server` in the repo root, then open http://localhost:8
 The concept gallery (Roller Door, Number Plate, Job Card, Dashboard, Pressed Metal), the section picker and the earlier pressed-metal site are in git history (branch `concept-gallery`).
 
 ## Things to finish before launch
-- Everything in `CONTENT-NEEDED.md`: confirm hours, diesel pink slips and defect clearances, mobile pink slips, the makes list, inspection station number and prices; logo; an email for messages (the assistant's "Leave a message")
+- Everything in `CONTENT-NEEDED.md`: confirm hours, diesel pink slips, mobile pink slips, the makes list, inspection station number and prices; logo; an email for messages (the assistant's "Leave a message")
 - Domain, then add canonical, og:url and sitemap.xml; remove `noindex` (meta tag, `X-Robots-Tag` in `vercel.json`, `robots.txt`)
 - Set up the form/message endpoint and send a real test enquiry
 - Share image and favicon from the real logo

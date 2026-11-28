@@ -206,8 +206,8 @@
     {
       "id": "tyres",
       "q": "Do you sell tyres?",
-      "also": "tyres, tires, new tyres, flat tyre, tread",
-      "a": "We do tyres, for when yours are worn, damaged or keep losing air.",
+      "also": "tyres, tires, new tyres, tread",
+      "a": "We do tyres, for when yours are worn or damaged.",
       "link": "#services",
       "link_label": "Tyres"
     },
@@ -370,6 +370,22 @@
       "a": "Electric vehicle servicing is not listed on our website. Call the workshop to check before you book.",
       "link": "",
       "link_label": ""
+    },
+    {
+      "id": "puncture",
+      "q": "Do you fix flat tyres or punctures?",
+      "also": "puncture, flat tyre, tyre repair, patch, plug tyre, slow leak, nail in tyre",
+      "a": "No, we don't do puncture repairs. We do replace worn or damaged tyres: have your tyre size handy when you call (02) 8798 5715.",
+      "link": "#services",
+      "link_label": "Tyres"
+    },
+    {
+      "id": "defect",
+      "q": "Do you do defect clearances?",
+      "also": "defect notice, defect clearance, canary, yellow sticker, defected, clear defect, police defect, rms defect",
+      "a": "We do defect clearances. Bring in the defect notice: we fix the items on it and clear it. Call (02) 8798 5715 to book.",
+      "link": "#s-defect",
+      "link_label": "Defect clearances"
     }
   ],
   "translations": {},
