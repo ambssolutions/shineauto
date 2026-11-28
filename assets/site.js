@@ -25,7 +25,7 @@
     h.classList.add("split");seen(h,addIn,0)})}
   // Header: dark while over the hero, light over the page
   var hero=$(".hero"),tick=false;
-  function hdr(){tick=false;root.classList.toggle("lit",hero.getBoundingClientRect().bottom/(parseFloat(getComputedStyle(root).zoom)||1)<90)}
+  function hdr(){tick=false;root.classList.add("lit")}
   addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(hdr)}},{passive:true});hdr();
 
   // Menu
