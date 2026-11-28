@@ -361,3 +361,22 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
   root.classList.add("smooth");(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute("href").length<2)return;var t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();setTimeout(function(){var h=document.querySelector(".head");lenis.scrollTo(t,{offset:-(h?h.offsetHeight:0)-16,duration:1.3});if(history.replaceState)history.replaceState(null,"",a.getAttribute("href"))},0)},true)};
  document.head.appendChild(s)})();
+(function(){var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,io="IntersectionObserver" in window;
+ function words(el){if(!el||el.dataset.tx)return;el.dataset.tx="1";var n=0;
+  [].slice.call(el.childNodes).forEach(function(c){
+   if(c.nodeType===3){var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+    parts.forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var s=document.createElement("span");s.className="tw";s.style.setProperty("--i",n++);s.textContent=t;f.appendChild(s)});
+    el.replaceChild(f,c)}
+   else if(c.nodeType===1){c.classList.add("tw");c.style.setProperty("--i",n++)}});
+  el.classList.add("tx")}
+ if(!reduce&&io){
+  var once=[].slice.call(document.querySelectorAll(".sec__head > p,.hero__lede,.slip h3,#visit h3,.faq h3,.callcard p"));
+  once.forEach(words);
+  var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  once.forEach(function(el){ob.observe(el)});
+  [].slice.call(document.querySelectorAll(".sc__body h3,.lp-dash h3")).forEach(function(h){words(h);h.classList.add("tx-re")});
+ }
+ if(!io)return;
+ var off=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("zz",!e.isIntersecting)})},{rootMargin:"120px 0px"});
+ [].slice.call(document.querySelectorAll("#lights,#services,#inspect,#slips,#reviews,#visit")).forEach(function(s){off.observe(s)});
+})();
