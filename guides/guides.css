@@ -410,3 +410,4 @@ html[data-theme="dark"] .brand .lm-roll.lm-d,footer .brand .lm-roll.lm-d{display
 footer .brand__w small,html[data-theme="dark"] .brand__w small{color:#ff4b45!important}
 footer .brand__w b{color:#eceee8!important}
 .brand{gap:10px}
+html[data-theme="dark"] .brand__w b,footer .brand__w b{color:#6074c9!important}
