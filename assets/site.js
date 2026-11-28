@@ -77,8 +77,8 @@
       b.addEventListener("click",function(){show(i,true)});bw.appendChild(b);bars.push(b);
       b.querySelector("i").addEventListener("animationend",function(){if(i===cur)show((cur+1)%cards.length)});});
     car.insertBefore(bw,tr);
-    cards.forEach(function(c,i){var r=document.createElementNS("http://www.w3.org/2000/svg","svg");r.setAttribute("class","sc-ring");r.setAttribute("aria-hidden","true");
-      r.innerHTML='<rect width="100%" height="100%" rx="26" ry="26" pathLength="100"/>';c.appendChild(r);
+    cards.forEach(function(c,i){var r=document.createElement("span");r.className="sc-ring";r.setAttribute("aria-hidden","true");
+      r.innerHTML="<i></i>";c.appendChild(r);
       r.firstChild.addEventListener("animationend",function(){if(i===cur&&!car.classList.contains("still"))show((cur+1)%cards.length)})});
     function centre(i){var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,c=cards[i].getBoundingClientRect(),t=tr.getBoundingClientRect();return Math.round(tr.scrollLeft+(c.left-t.left)/z-(tr.clientWidth-c.width/z)/2)}
     function paint(){cards.forEach(function(c,k){if(k===cur){c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}else c.classList.remove("on")});
