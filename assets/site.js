@@ -85,8 +85,9 @@
       r.firstChild.addEventListener("animationend",function(){if(i===cur&&!car.classList.contains("still"))show(cur+1)})});
     function centreOf(el){var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,c=el.getBoundingClientRect(),t=tr.getBoundingClientRect();return Math.round(tr.scrollLeft+(c.left-t.left)/z-(tr.clientWidth-c.width/z)/2)}
     function centre(i){return centreOf(cards[i])}
-    function paint(){cards.forEach(function(c,k){if(k===cur){c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}else c.classList.remove("on")});
-      bars.forEach(function(b,k){b.classList.toggle("done",k<cur);var was=b.classList.contains("on");b.classList.remove("on");if(k===cur){void b.offsetWidth;b.classList.add("on")}b.setAttribute("aria-current",String(k===cur))});
+    function paint(){var c0=cards[cur],b0=bars[cur];cards.forEach(function(c){c.classList.remove("on")});
+      bars.forEach(function(b,k){b.classList.toggle("done",k<cur);b.classList.remove("on");b.setAttribute("aria-current",String(k===cur))});
+      requestAnimationFrame(function(){requestAnimationFrame(function(){if(c0!==cards[cur])return;c0.classList.add("on");b0.classList.add("on")})});
       cnt.textContent=cur+1}
     /* a slow eased glide between services (snap is paused while it runs) */
     function glide(x,done){if(reduce){tr.scrollLeft=x;if(done)done();return}cancelAnimationFrame(glide.r);var s0=tr.scrollLeft,d=x-s0,t0=0;tr.style.scrollSnapType="none";
@@ -209,9 +210,12 @@
   var NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   function fmt(m){var h=Math.floor(m/60),mm=m%60,s=h>=12?"pm":"am",h12=h%12||12;return h12+(mm?":"+String(mm).padStart(2,"0"):"")+s}
   function sydney(){
-    var p=(sydney.f||(sydney.f=new Intl.DateTimeFormat("en-US",{timeZone:"Australia/Sydney",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}))).formatToParts(new Date());
-    var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value};
-    return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),m:(+g("hour")%24)*60+(+g("minute"))};
+    /* Sydney time without Intl (slow on phones): AEST +10, AEDT +11 from the first Sunday in October 2am to the first Sunday in April 3am */
+    var now=Date.now(),y=new Date(now).getUTCFullYear();
+    function firstSun(m){var d=new Date(Date.UTC(y,m,1));return 1+(7-d.getUTCDay())%7}
+    var dstEnd=Date.UTC(y,3,firstSun(3)-1,16),dstStart=Date.UTC(y,9,firstSun(9)-1,16);
+    var off=(now<dstEnd||now>=dstStart)?11:10,t=new Date(now+off*3600000);
+    return {d:t.getUTCDay(),m:t.getUTCHours()*60+t.getUTCMinutes()};
   }
   function update(){
     var n;try{n=sydney()}catch(e){return}
