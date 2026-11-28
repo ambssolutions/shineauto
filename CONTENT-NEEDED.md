@@ -14,7 +14,7 @@
 | Vector logo, or permission to redraw the card's logo | Header, footer, favicon |
 | Email address for enquiries (form stays hidden until set) | `assets/content.js` email |
 | Form service (Web3Forms key), so messages arrive without opening the visitor's email | `assets/content.js` formEndpoint, web3formsKey |
-| Confirm diesel pink slips and defect clearances (from Google's summary, not the card) | Services showcase, slip helper, FAQ |
+| Confirm diesel pink slips (from Google's summary, not the card). Defect clearances confirmed by Shine, 30 Nov 2026 | Services showcase, slip helper, FAQ |
 | Authorised Inspection Station number, to show beside the slip prices | Pink and blue slips section |
 | Confirm they charge the regulated maximum ($52 / $82), or their own lower price | Fees panel, FAQ |
 | MTA NSW membership, if any | Trust line under the services |
