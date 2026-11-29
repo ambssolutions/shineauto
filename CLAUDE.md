@@ -38,6 +38,6 @@ Built by AMBS Solutions. Follow the **ambs-website-design** skill (and **website
 - Warning-light wording was safety-reviewed: change it only with care, in the page and in `chat/chat-config.json` together.
 - Stack: static HTML (one self-contained `index.html`), no build step. Preview with `python3 -m http.server` in the repo root.
 - Facts live in `index.html` (hours appear in the hero status script, the hours card, the FAQ and the JSON-LD; rating is Google 4.7 from 64, 59 of them five-star (92%), as at 16 Nov 2026, from the owner, in the hero badge (Google G, 4.7 stars, "Over 90% 5-star"), the reviews section, guides and chat) and in `chat/chat-config.json` for the assistant: change both together, then rebuild the chat index.
-- Rego lookup: `api/rego.mjs`, switched on by Vercel env vars (see README).
+- Rego lookup (owner, 29 Nov 2026): free mode. "Check my rego" opens Service NSW's free check in a new tab and copies the plate (NSW plates only; other states are told to check with their own state). The paid lookup `api/rego.mjs` stays in place: set `FREE=false` in the rego block of `assets/site.js` and the Vercel env vars (see README) to switch it on.
 - Languages: English (Australia), `lang="en-AU"`. Phones shown as (02) 8798 5715, linked as tel:+61287985715.
 - Things to finish before launch: see README.md

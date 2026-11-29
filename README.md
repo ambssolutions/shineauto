@@ -14,13 +14,15 @@ Preview: `python3 -m http.server` in the repo root, then open http://localhost:8
 - `assets/logo-mark.svg`: the Spanner S logo (also the favicon); `assets/logo-lockup.svg` for documents
 - `assets/brands/`: official brand logo SVGs for the makes carousel (confirm logo use with Shine)
 - `assets/img/`: AI illustrations as WebP (labelled on the page). Replace with real photos when supplied.
-- `api/rego.mjs`: Vercel function for the plate lookup (switched off until a provider key is set; the page says "coming soon" meanwhile)
+- `api/rego.mjs`: Vercel function for the plate lookup (not used while the page is in free Service NSW mode)
 - `chat/`: the Ask Shine assistant (`chat.js`, `chat-index.json`). Edit answers in `chat/chat-config.json` (not published, see `.vercelignore`), then rebuild the index with the website-chat-bot skill's `build_chat_index.py --site <folder with index.html> --config chat/chat-config.json --out chat --base /chat/` and update the `?v=` on the script tag in `index.html`.
 - `vercel.json`: main-only deploys, clean URLs, security headers, noindex until launch, and redirects from the old gallery links to `/`.
 
-## Rego lookup (built, switched off)
+## Rego lookup (free Service NSW mode)
+
+- Now: "Check my rego" opens the free Service NSW check in a new tab and copies the plate for pasting. NSW plates only.
 - Recommended provider: Infinite Loop Reg Check (carregistrationapi.com.au), AUD 0.30 a lookup in blocks of 100, 10 free lookups to test. Confirm their terms allow a public website form.
-- To switch on: in Vercel set `REGO_PROVIDER` (`regcheck` or `carsxe`), its key (`REGCHECK_USERNAME` or `CARSXE_KEY`) and `REGO_ALLOWED_ORIGINS` (the site's addresses). No code change needed.
+- To switch on the paid lookup later: set `FREE=false` in the rego block of `assets/site.js`, then in Vercel set `REGO_PROVIDER` (`regcheck` or `carsxe`), its key (`REGCHECK_USERNAME` or `CARSXE_KEY`) and `REGO_ALLOWED_ORIGINS` (the site's addresses).
 
 ## History
 The concept gallery (Roller Door, Number Plate, Job Card, Dashboard, Pressed Metal), the section picker and the earlier pressed-metal site are in git history (branch `concept-gallery`).

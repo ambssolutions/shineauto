@@ -189,10 +189,18 @@
     html+='<a class="btn btn--ink" href="#slips">See what\'s checked and the fees</a>';
     out.innerHTML='<div class="rres">'+html+'</div>';
   }
+  /* Free mode (owner, 29 Nov 2026): send NSW plates to Service NSW's free check. Set FREE=false once a paid lookup provider is switched on in Vercel. */
+  var FREE=true,SNSW="https://service.nsw.gov.au/transaction/check-vehicle-registration";
   form.addEventListener("submit",function(e){
     e.preventDefault();
     var plate=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,""),state=st.value;
     if(plate.length<2){say("Type the letters and numbers on your plate.");inp.focus();return}
+    if(FREE){
+      if(state!=="NSW"){say("Service NSW only checks NSW plates. For a "+esc(state)+" plate, check with that state's rego office, or call us on "+TEL+".");return}
+      var w=window.open(SNSW,"_blank");if(w)try{w.opener=null}catch(x){}
+      var done=function(copied){say((w?"Service NSW's free rego check is open in a new tab. ":'<a href="'+SNSW+'" target="_blank" rel="noopener">Open the free Service NSW rego check</a>. ')+(copied?"Your plate <b>"+esc(plate)+"</b> is copied: paste it there to see the expiry date and CTP.":"Type in your plate <b>"+esc(plate)+"</b> to see the expiry date and CTP."))};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(plate).then(function(){done(true)},function(){done(false)});else done(false);
+      return}
     go.disabled=true;var lbl=go.textContent;go.textContent="Looking up your car…";say("Looking up your car…");
     fetch("/api/rego?plate="+encodeURIComponent(plate)+"&state="+encodeURIComponent(state),{headers:{Accept:"application/json"}})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(b){return {s:r.status,b:b||{}}})})
