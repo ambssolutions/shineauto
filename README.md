@@ -20,7 +20,7 @@ Preview: `python3 -m http.server` in the repo root, then open http://localhost:8
 
 ## Rego lookup (free Service NSW mode)
 
-- Now: "Check my rego" opens the free Service NSW check in a new tab and copies the plate for pasting. NSW plates only.
+- Now: "Check my rego" opens the free government rego check for the chosen state (all 8 states and territories) in a new tab and copies the plate for pasting.
 - Recommended provider: Infinite Loop Reg Check (carregistrationapi.com.au), AUD 0.30 a lookup in blocks of 100, 10 free lookups to test. Confirm their terms allow a public website form.
 - To switch on the paid lookup later: set `FREE=false` in the rego block of `assets/site.js`, then in Vercel set `REGO_PROVIDER` (`regcheck` or `carsxe`), its key (`REGCHECK_USERNAME` or `CARSXE_KEY`) and `REGO_ALLOWED_ORIGINS` (the site's addresses).
 
