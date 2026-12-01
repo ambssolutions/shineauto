@@ -166,6 +166,57 @@ html:not(.js) .hero__blur img:first-child{opacity:1}
 .need.ic-glass .need__out .ni,.need.ic-clear .need__out .ni{--ni-bg:url(#niBg);--ni-edge:url(#niEdge);filter:none}
 .need.ic-glass:not(.need--dock):not(.need--pills) .need__b,.need.ic-clear:not(.need--dock):not(.need--pills) .need__b{background:linear-gradient(180deg,#1d3184,#0d1850);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12),0 14px 28px -18px rgba(0,0,0,.8)}
 .need__look+.need__look{margin-top:-4px}
+/* other hero features for comparison: slip checker, workshop board, reviews */
+.need.f-other .need__q,.need.f-other .need__stage,.need.f-other .need__look--i{display:none}
+.hf{width:min(720px,100%);display:grid;gap:12px;justify-items:center;padding:20px clamp(14px,3vw,28px);border-radius:22px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 22px 40px -22px rgba(0,0,0,.85);animation:need-open 1s var(--slow) both}
+.hf[hidden],.hf__step[hidden]{display:none}
+.hf__step{display:grid;gap:10px;justify-items:center;width:100%}
+.hf__h{font:800 clamp(1.15rem,2vw,1.4rem)/1.15 var(--display);color:#0f2167;letter-spacing:-.02em}
+.hf__q{font-weight:600;color:var(--ink-2)}
+.hf__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hf__chips button{border:0;border-radius:999px;padding:10px 16px;background:#eef1fa;color:#0f2167;font:600 .92rem/1.2 var(--display);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(15,33,103,.14);transition:background .3s,transform .35s var(--slow)}
+.hf__chips button:hover{background:#dfe5f7;transform:translateY(-2px)}
+.hf button:focus-visible{outline:3px solid #d4141c;outline-offset:2px}
+.hf__note{font-size:.82rem;color:var(--ink-2)}
+.hf__res p{max-width:50ch;color:var(--ink-2)}
+.hf__verd{display:inline-flex;padding:7px 16px;border-radius:999px;background:var(--vc);color:#fff;font:800 1.05rem var(--display)}
+.hb__st{display:inline-flex;align-items:center;gap:10px;font:800 clamp(1.1rem,2vw,1.35rem)/1.2 var(--display);color:#0f2167}
+.hb__st .dot{width:12px;height:12px;border-radius:50%;background:#9aa0ab;flex:none}
+.hb__st.is-open .dot{background:#22a35a}
+.hb__bar{position:relative;width:100%;height:12px;border-radius:9px;background:#e6e8ef}
+.hb__open{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#0f2167,#2a43a8)}
+.hb__now{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#d4141c}
+.hb__scale{display:flex;justify-content:space-between;width:100%;margin-top:-6px;font-size:.76rem;color:var(--ink-2)}
+.hb__week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%}
+.hb__week li{padding:8px 2px;border-radius:12px;background:#f3f5fa;font-size:.78rem;line-height:1.3;color:var(--ink-2)}
+.hb__week li b{display:block;margin-bottom:2px;color:#0f2167;font:700 .86rem var(--display)}
+.hb__week li.today{background:#0f2167;color:#fff}.hb__week li.today b{color:#fff}
+.hb__addr{font-size:.92rem;color:var(--ink-2)}
+.hr2__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px}
+.hr2__top .hr-gw{width:24px;height:24px}
+.hr2__top b{font:800 1.6rem/1 var(--display);color:#0f2167}
+.hr2__top .hr-st{display:inline-flex;gap:2px}.hr2__top .hr-st svg{width:20px;height:20px}
+.hr2__top span:last-child{width:100%;font-size:.86rem;color:var(--ink-2)}
+.hr2__q{margin:0;min-height:4.4em;display:grid;align-content:center;gap:8px}
+.hr2__q p{font:600 clamp(1.02rem,1.8vw,1.22rem)/1.4 var(--display);color:#0f2167;text-wrap:balance}
+.hr2__q figcaption{font-size:.88rem;color:var(--ink-2)}
+.hr2__q.in{animation:need-in .8s var(--slow) both}
+.hr2__nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.hr2__nav .btn{min-height:42px;margin-left:6px}
+.hr2__nav button{width:40px;height:40px;border:0;border-radius:50%;background:#eef1fa;color:#0f2167;font-size:1.1rem;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(15,33,103,.14)}
+.need__look--f{margin-top:6px}
+html[data-theme="dark"] .hf{background:#1a2656;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 34px -20px rgba(0,0,0,.9)}
+html[data-theme="dark"] .hf__h,html[data-theme="dark"] .hb__st,html[data-theme="dark"] .hr2__top b,html[data-theme="dark"] .hr2__q p,html[data-theme="dark"] .hb__week li b{color:#fff}
+html[data-theme="dark"] .hf__q,html[data-theme="dark"] .hf__note,html[data-theme="dark"] .hf__res p,html[data-theme="dark"] .hb__scale,html[data-theme="dark"] .hb__addr,html[data-theme="dark"] .hr2__top span:last-child,html[data-theme="dark"] .hr2__q figcaption,html[data-theme="dark"] .hb__week li{color:#d6d9e2}
+html[data-theme="dark"] .hf__chips button,html[data-theme="dark"] .hr2__nav button{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html[data-theme="dark"] .hf__chips button:hover{background:rgba(255,255,255,.15)}
+html[data-theme="dark"] .hb__week li{background:rgba(255,255,255,.07)}
+html[data-theme="dark"] .hb__week li.today{background:#6074c9}
+html[data-theme="dark"] .hb__bar{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .hb__open{background:linear-gradient(90deg,#6074c9,#93a4ff)}
+html[data-theme="dark"] .hf button:focus-visible{outline-color:#ff6b70}
+@media (max-width:760px){.hf{padding:16px 12px;gap:10px}.hf__chips{gap:6px}.hf__chips button{padding:9px 12px;font-size:.86rem}.hb__week{gap:4px}.hb__week li{font-size:.68rem;padding:7px 1px}.hb__week li b{font-size:.76rem}.hr2__q{min-height:6.6em}.hr2__nav .btn{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.hf,.hr2__q.in{animation:none}}
+@media (max-width:760px){.hero__body:has(.need.f-other) .hero__more{display:none}}
 /* b: dock, one navy bar with the icons standing on it */
 .need--dock .need__grid{gap:4px;padding:10px;border-radius:28px;background:#0b1433;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -24px rgba(0,0,0,.95)}
 .need--dock .need__b{min-height:118px;background:transparent;color:#fff;box-shadow:none;border-radius:20px}
@@ -2434,7 +2485,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=9f87d7cb"></script>
+<script src="assets/site.js?v=4b299b97"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=27659212" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>

@@ -224,6 +224,7 @@
   // Open now, in Sydney time. Hours: Mon to Fri 9 to 5, Sat 9 to 2, Sun closed. Shared by the hero and the hours card.
   var H={0:null,1:[540,1020],2:[540,1020],3:[540,1020],4:[540,1020],5:[540,1020],6:[540,840]};
   var NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  window.SHINE_HOURS=function(){return {H:H,now:sydney(),fmt:fmt}};
   function fmt(m){var h=Math.floor(m/60),mm=m%60,s=h>=12?"pm":"am",h12=h%12||12;return h12+(mm?":"+String(mm).padStart(2,"0"):"")+s}
   function sydney(){
     /* Sydney time without Intl (slow on phones): AEST +10, AEDT +11 from the first Sunday in October 2am to the first Sunday in April 3am */
@@ -304,12 +305,69 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  function setIcon(k){ICONS.forEach(function(c){box.classList.remove("ic-"+c)});if(k!=="navy")box.classList.add("ic-"+k);ic=k;
   [].forEach.call(box.querySelectorAll(".need__look [data-c]"),function(x){x.setAttribute("aria-pressed",x.dataset.c===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("icon",k);history.replaceState(null,"",u)}catch(e){}}
- if(/[?&]options/.test(location.search)){var bar=document.createElement("div");bar.className="need__look";bar.setAttribute("role","group");bar.setAttribute("aria-label","Choose a look");
+ if(/[?&]options/.test(location.search)){var bar=document.createElement("div");bar.className="need__look need__look--i";bar.setAttribute("role","group");bar.setAttribute("aria-label","Choose a look");
   bar.innerHTML='<span>Choose a look:</span><button type="button" data-l="a">A Cards</button><button type="button" data-l="b">B Dock</button><button type="button" data-l="c">C Pills</button>';
-  var bar2=document.createElement("div");bar2.className="need__look";bar2.setAttribute("role","group");bar2.setAttribute("aria-label","Icon colour");
+  var bar2=document.createElement("div");bar2.className="need__look need__look--i";bar2.setAttribute("role","group");bar2.setAttribute("aria-label","Icon colour");
   bar2.innerHTML='<span>Icon colour:</span><button type="button" data-c="navy">Navy</button><button type="button" data-c="red">Red</button><button type="button" data-c="black">Black</button><button type="button" data-c="glass">Glass</button><button type="button" data-c="clear">Clear</button>';
   box.appendChild(bar);box.appendChild(bar2);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)});bar2.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setIcon(t.dataset.c)})}
  setLook(cur);setIcon(ic);
+ /* Other hero features to compare (?feature=icons|slip|board|reviews) */
+ var CALLB=CALL,MAPS="https://www.google.com/maps/search/?api=1&query=Shine+Auto+Repairs+Warwick+Farm&query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI";
+ var FEATS=["icons","slip","board","reviews"],ft=(location.search.match(/[?&]feature=([a-z]+)/)||[])[1],panels={};if(FEATS.indexOf(ft)<0)ft="icons";
+ function el(c,html){var d=document.createElement("div");d.className="hf "+c;d.innerHTML=html;return d}
+ function chips(list,g){return list.map(function(c){return '<button type="button" data-'+g+'="'+c[0]+'">'+c[1]+'</button>'}).join("")}
+ var build={
+  slip:function(){
+   var d=el("hf--slip",'<h2 class="hf__h">Which slip does my car need?</h2>'+
+    '<div class="hf__step" data-s="1"><p class="hf__q">Where is the rego at?</p><div class="hf__chips" role="group" aria-label="Rego">'+chips([["cur","Current NSW rego"],["u3","Ran out under 3 months ago"],["o3","Ran out over 3 months ago"],["int","From interstate or overseas"],["wo","No plates or written-off"]],"r")+'</div></div>'+
+    '<div class="hf__step" data-s="2" hidden><p class="hf__q">How old is the car?</p><div class="hf__chips" role="group" aria-label="Age of the car">'+chips([["n","Five years old or less"],["o","Over five years old"]],"a")+'</div><button type="button" class="need__back" data-back>Back</button></div>'+
+    '<div class="hf__step hf__res" data-s="3" hidden></div><p class="hf__note">A guide only. Your rego renewal notice says whether you need one.</p>');
+   var R={pink:["#b8325a","Pink slip","Your car needs a pink slip to renew its rego. A pink slip report is valid for 6 months."],none:["#23804a","No inspection needed","No inspection needed to renew. A logbook service is still worth booking."],blue:["#2f5fc9","Blue slip","You'll need a blue slip to register it in NSW. A blue slip report is valid for 42 days."]};
+   function step(n){[].forEach.call(d.querySelectorAll(".hf__step"),function(x){x.hidden=x.dataset.s!==String(n)});var f=d.querySelector('.hf__step[data-s="'+n+'"] button');if(f&&n>1)f.focus({preventScroll:true})}
+   function result(k){var r=R[k];d.querySelector(".hf__res").innerHTML='<span class="hf__verd" style="--vc:'+r[0]+'">'+r[1]+'</span><p>'+r[2]+'</p><div class="need__acts">'+CALLB+'<a class="btn btn--ghost" href="#slips">Pink or blue slip?</a></div><button type="button" class="need__back" data-again>Start again</button>';step(3);
+    d.querySelector("[data-again]").addEventListener("click",function(){step(1);d.querySelector("[data-r]").focus({preventScroll:true})})}
+   d.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+    if(t.dataset.r){if(/o3|int|wo/.test(t.dataset.r))result("blue");else step(2)}
+    else if(t.dataset.a)result(t.dataset.a==="o"?"pink":"none");
+    else if(t.hasAttribute("data-back"))step(1)});
+   return d},
+  board:function(){
+   var hs=document.querySelector(".hero__status"),txt=hs?hs.querySelector("[data-status-text]").textContent:"";
+   var d=el("hf--board",'<p class="hb__st'+(hs&&hs.classList.contains("is-open")?" is-open":"")+'" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>'+txt+'</span></p>'+
+    '<div class="hb__bar" aria-hidden="true"><i class="hb__open"></i><i class="hb__now"></i></div><div class="hb__scale" aria-hidden="true"><span>7am</span><span>1pm</span><span>7pm</span></div>'+
+    '<ul class="hb__week" aria-label="Opening hours"></ul><p class="hb__addr">Unit 4B, 4 Homepride Avenue, Warwick Farm NSW 2170</p>'+
+    '<div class="need__acts">'+CALLB+'<a class="btn btn--ghost" href="'+MAPS+'" target="_blank" rel="noopener">Directions</a></div>');
+   function paint(){var o;try{o=window.SHINE_HOURS()}catch(e){return}var H=o.H,n=o.now,S=420,E=1140,pc=function(m){return Math.max(0,Math.min(1,(m-S)/(E-S)))*100},t=H[n.d];
+    var op=d.querySelector(".hb__open");if(t){op.style.left=pc(t[0])+"%";op.style.width=(pc(t[1])-pc(t[0]))+"%"}else op.style.width="0";
+    var nw=d.querySelector(".hb__now");nw.style.left=pc(n.m)+"%";nw.style.opacity=(n.m<S||n.m>E)?0:1;
+    var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],order=[1,2,3,4,5,6,0];
+    d.querySelector(".hb__week").innerHTML=order.map(function(i){var h=H[i];return '<li'+(i===n.d?' class="today" aria-current="date"':'')+'><b>'+D[i]+'</b>'+(h?o.fmt(h[0])+'<br>'+o.fmt(h[1]):'Closed')+'</li>'}).join("")}
+   paint();setInterval(function(){if(!document.hidden&&!d.hidden)paint()},60000);return d},
+  reviews:function(){
+   var rs=[].map.call(document.querySelectorAll(".rv-c:not(.rv-clone)"),function(c){var q=c.querySelector("blockquote p"),n=c.querySelector(".rv-n");return q&&n?[q.textContent,n.firstChild.textContent.trim()]:null}).filter(Boolean);
+   var seen={};rs=rs.filter(function(r){if(seen[r[0]])return false;return seen[r[0]]=1});
+   var rate=document.querySelector(".hero__rate"),g=rate?rate.querySelector(".hr-gw").outerHTML:"",st=rate?rate.querySelector(".hr-st").cloneNode(true):null;if(st)[].forEach.call(st.querySelectorAll("defs"),function(x){x.remove()});
+   var d=el("hf--rev",'<div class="hr2__top">'+g+'<b>4.7</b>'+(st?st.outerHTML:"")+'<span>64 Google reviews, over 90% 5-star</span></div>'+
+    '<figure class="hr2__q" aria-live="polite"><blockquote><p></p></blockquote><figcaption></figcaption></figure>'+
+    '<div class="hr2__nav"><button type="button" data-v="-1" aria-label="Previous review">&#8249;</button><button type="button" data-v="p" aria-label="Pause reviews">&#10074;&#10074;</button><button type="button" data-v="1" aria-label="Next review">&#8250;</button>'+
+    '<a class="btn btn--ghost" href="'+(rate?rate.href:"#reviews")+'" target="_blank" rel="noopener">Read our Google reviews</a></div>');
+   var i=0,paused=still,hold=false,q=d.querySelector(".hr2__q");
+   function show(k){i=(k+rs.length)%rs.length;q.classList.remove("in");void q.offsetWidth;q.querySelector("p").textContent=rs[i][0];q.querySelector("figcaption").textContent=rs[i][1]+", Google review";q.classList.add("in")}
+   var pb=d.querySelector('[data-v="p"]');function setP(v){paused=v;pb.innerHTML=v?"&#9654;":"&#10074;&#10074;";pb.setAttribute("aria-label",v?"Play reviews":"Pause reviews")}setP(paused);
+   d.addEventListener("click",function(e){var t=e.target.closest("[data-v]");if(!t)return;if(t.dataset.v==="p")setP(!paused);else show(i+(+t.dataset.v))});
+   d.addEventListener("mouseenter",function(){hold=true});d.addEventListener("mouseleave",function(){hold=false});d.addEventListener("focusin",function(){hold=true});d.addEventListener("focusout",function(){hold=false});
+   setInterval(function(){if(!paused&&!hold&&!d.hidden&&!document.hidden)show(i+1)},6500);if(rs.length)show(0);return d}
+ };
+ function setFeat(k){ft=k;if(box.classList.contains("is-out")){box.classList.remove("is-out");out.hidden=true;out.innerHTML="";tiles.forEach(function(t){t.setAttribute("aria-expanded","false")})}
+  if(window.heroScene)window.heroScene(null);
+  if(k!=="icons"&&!panels[k]){panels[k]=build[k]();box.insertBefore(panels[k],box.querySelector(".need__look"))}
+  Object.keys(panels).forEach(function(f){panels[f].hidden=f!==k});box.classList.toggle("f-other",k!=="icons");
+  [].forEach.call(box.querySelectorAll(".need__look [data-f]"),function(x){x.setAttribute("aria-pressed",x.dataset.f===k?"true":"false")});
+  if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("feature",k);history.replaceState(null,"",u)}catch(e){}}
+ if(/[?&]options/.test(location.search)){var bar3=document.createElement("div");bar3.className="need__look need__look--f";bar3.setAttribute("role","group");bar3.setAttribute("aria-label","Hero feature");
+  bar3.innerHTML='<span>Hero feature:</span><button type="button" data-f="icons">Service icons</button><button type="button" data-f="slip">Slip checker</button><button type="button" data-f="board">Workshop board</button><button type="button" data-f="reviews">Reviews</button>';
+  box.insertBefore(bar3,box.querySelector(".need__look"));bar3.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setFeat(t.dataset.f)})}
+ if(ft!=="icons"||box.querySelector(".need__look--f"))setFeat(ft);
  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
  tiles.forEach(function(b,i){b.style.setProperty("--i",i);var l=document.createElement("span");l.className="liq";l.setAttribute("aria-hidden","true");l.innerHTML="<i></i>";b.insertBefore(l,b.firstChild);
   b.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){var r=b.getBoundingClientRect();b.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%")}});
