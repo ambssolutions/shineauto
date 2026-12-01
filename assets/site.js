@@ -305,12 +305,19 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  function setIcon(k){ICONS.forEach(function(c){box.classList.remove("ic-"+c)});if(k!=="navy")box.classList.add("ic-"+k);ic=k;
   [].forEach.call(box.querySelectorAll(".need__look [data-c]"),function(x){x.setAttribute("aria-pressed",x.dataset.c===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("icon",k);history.replaceState(null,"",u)}catch(e){}}
+ var PILLS=["navy","red","blue","black","white"],pc=(location.search.match(/[?&]pill=([a-z]+)/)||[])[1];if(PILLS.indexOf(pc)<0)pc="navy";
+ function setPill(k){PILLS.forEach(function(c){box.classList.remove("pc-"+c)});if(k!=="navy")box.classList.add("pc-"+k);pc=k;
+  [].forEach.call(box.querySelectorAll(".need__look [data-p]"),function(x){x.setAttribute("aria-pressed",x.dataset.p===k?"true":"false")});
+  if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("pill",k);history.replaceState(null,"",u)}catch(e){}}
  if(/[?&]options/.test(location.search)){var bar=document.createElement("div");bar.className="need__look need__look--i";bar.setAttribute("role","group");bar.setAttribute("aria-label","Choose a look");
   bar.innerHTML='<span>Choose a look:</span><button type="button" data-l="a">A Cards</button><button type="button" data-l="b">B Dock</button><button type="button" data-l="c">C Pills</button>';
   var bar2=document.createElement("div");bar2.className="need__look need__look--i";bar2.setAttribute("role","group");bar2.setAttribute("aria-label","Icon colour");
   bar2.innerHTML='<span>Icon colour:</span><button type="button" data-c="navy">Navy</button><button type="button" data-c="red">Red</button><button type="button" data-c="black">Black</button><button type="button" data-c="glass">Glass</button><button type="button" data-c="clear">Clear</button>';
-  box.appendChild(bar);box.appendChild(bar2);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)});bar2.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setIcon(t.dataset.c)})}
- setLook(cur);setIcon(ic);
+  var bar4=document.createElement("div");bar4.className="need__look need__look--i need__look--p";bar4.setAttribute("role","group");bar4.setAttribute("aria-label","Pill colour");
+  bar4.innerHTML='<span>Pill colour:</span><button type="button" data-p="navy">Navy</button><button type="button" data-p="red">Red</button><button type="button" data-p="blue">Blue</button><button type="button" data-p="black">Black</button><button type="button" data-p="white">White</button>';
+  bar4.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setPill(t.dataset.p)});
+  box.appendChild(bar);box.appendChild(bar4);box.appendChild(bar2);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)});bar2.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setIcon(t.dataset.c)})}
+ setLook(cur);setIcon(ic);setPill(pc);
  /* Other hero features to compare (?feature=icons|slip|board|reviews) */
  var CALLB=CALL,MAPS="https://www.google.com/maps/search/?api=1&query=Shine+Auto+Repairs+Warwick+Farm&query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI";
  var FEATS=["icons","slip","board","reviews"],ft=(location.search.match(/[?&]feature=([a-z]+)/)||[])[1],panels={};if(FEATS.indexOf(ft)<0)ft="icons";
