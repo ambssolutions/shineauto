@@ -228,6 +228,65 @@ html[data-theme="dark"] .hf button:focus-visible{outline-color:#ff6b70}
 .need.need--pills.pc-red .liq i::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2214%22%20viewBox%3D%220%200%20120%2014%22%3E%3Cpath%20d%3D%22M0%207Q15%201%2030%207T60%207T90%207T120%207V14H0Z%22%20fill%3D%22%231a2c7a%22/%3E%3C/svg%3E") repeat-x 0 0/120px 14px,linear-gradient(180deg,#1a2c7a,#0a1446) no-repeat 0 13px/100% 100%}
 .need.need--pills.pc-red .liq i::after{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2214%22%20viewBox%3D%220%200%20120%2014%22%3E%3Cpath%20d%3D%22M0%207Q15%201%2030%207T60%207T90%207T120%207V14H0Z%22%20fill%3D%22%236074c9%22/%3E%3C/svg%3E") repeat-x 0 0/120px 14px}
 .need:not(.need--pills) .need__look--p{display:none}
+/* Services: other layouts to compare */
+.scar[hidden],.svx[hidden]{display:none}
+.svx-look{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 18px;padding:5px;border-radius:999px;background:#eef1fa;box-shadow:inset 0 0 0 1px rgba(15,33,103,.12)}
+.svx-look span{align-self:center;padding:0 6px 0 10px;color:var(--ink-2);font-size:.85rem}
+.svx-look button{border:0;border-radius:999px;padding:7px 14px;background:transparent;color:#0f2167;font:600 .85rem var(--display);cursor:pointer}
+.svx-look button[aria-pressed="true"]{background:#0f2167;color:#fff}
+.svx-look button:focus-visible,.svx button:focus-visible{outline:3px solid #d4141c;outline-offset:2px}
+.svx{list-style:none;margin:0;padding:0}
+.svx .ni{width:46px;height:46px;flex:none}
+.svx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svx-card{display:grid;grid-template-rows:auto 1fr;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 18px 36px -24px rgba(15,33,103,.35)}
+.svx-card figure{position:relative;margin:0;aspect-ratio:3/2}
+.svx-card figure img{width:100%;height:100%;object-fit:cover;display:block}
+.svx-card .ai{position:absolute;top:10px;right:10px}
+.svx-card .b{display:grid;gap:8px;justify-items:center;align-content:start;padding:0 16px 18px;text-align:center}
+.svx-card .b .ni{margin-top:-23px;position:relative}
+.svx-card h3{font-size:1.08rem;color:#0f2167;letter-spacing:-.01em}
+.svx-card p{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+.svx-tabs{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.svx-list{display:grid;gap:6px}
+.svx-list button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px;border:0;border-radius:16px;background:var(--card);color:#0f2167;font:700 .98rem var(--display);text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:background .3s,transform .35s var(--slow)}
+.svx-list .ni{width:40px;height:40px}
+.svx-list button:hover{transform:translateX(3px)}
+.svx-list button[aria-selected="true"]{background:#0f2167;color:#fff;box-shadow:inset 0 -3px 0 #d4141c}
+.svx-panel{border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 24px 44px -28px rgba(15,33,103,.4)}
+.svx-panel.in{animation:need-open .9s var(--slow) both}
+.svx-fig{position:relative;margin:0;aspect-ratio:16/9}
+.svx-fig img{width:100%;height:100%;object-fit:cover;display:block}
+.svx-fig .ai{position:absolute;top:12px;right:12px;z-index:2}
+.svx-fig .live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.svx-pb{display:grid;gap:10px;justify-items:center;padding:20px 24px 24px;text-align:center}
+.svx-pb h3{font-size:clamp(1.3rem,2vw,1.6rem);color:#0f2167;letter-spacing:-.02em}
+.svx-pb p{margin:0;max-width:52ch;color:var(--ink-2)}
+.svx-stack{display:grid;gap:24px;padding-bottom:10px}
+.svx .svx-st{position:sticky;top:calc(92px + var(--i) * 32px);height:clamp(300px,calc(calc(100 * var(--vh)) - 260px),440px);border-radius:26px;overflow:hidden;background:#15171c;box-shadow:0 22px 50px -28px rgba(21,23,28,.6)}
+.svx-sth{position:absolute;z-index:2;top:0;left:0;right:0;height:32px;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:0 16px;background:linear-gradient(180deg,rgba(11,20,51,.92),rgba(11,20,51,.7));color:#fff;font:700 .8rem/1 var(--display);letter-spacing:.01em}
+.svx-sth b{color:#ff8a8e;font-variant-numeric:tabular-nums}
+.svx-sti .ai{top:42px!important}
+.svx-sti{position:absolute;inset:0;margin:0}.svx-sti img{width:100%;height:100%;object-fit:cover;display:block}
+.svx-sti::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,16,0) 22%,rgba(12,13,16,.6) 52%,rgba(12,13,16,.94))}
+.svx-sti .ai{position:absolute;top:12px;right:12px;z-index:1}
+.svx-stb{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;gap:8px;justify-items:center;padding:0 clamp(18px,3vw,32px) clamp(20px,3vw,28px);text-align:center}
+.svx-top{display:flex;align-items:center;gap:12px;margin:0}
+.svx-no{font:600 .8rem/1 var(--sans);letter-spacing:.08em;color:rgba(255,255,255,.82)}
+.svx-stb h3{font-size:clamp(1.35rem,calc(2.2 * var(--vw)),1.75rem);letter-spacing:-.02em;color:#fff}
+.svx-stb p{margin:0;max-width:46ch;color:rgba(255,255,255,.92);line-height:1.5;text-wrap:pretty}
+.svx-st .ni{width:44px;height:44px}
+html[data-theme="dark"] .svx-look{background:#1a2656;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] .svx-look span{color:#d6d9e2}
+html[data-theme="dark"] .svx-look button{color:#fff}
+html[data-theme="dark"] .svx-look button[aria-pressed="true"]{background:#fff;color:#0f2167}
+html[data-theme="dark"] .svx-card h3,html[data-theme="dark"] .svx-pb h3{color:#fff}
+html[data-theme="dark"] .svx-list button{color:#fff}
+html[data-theme="dark"] .svx-list button[aria-selected="true"]{background:#2b3f9c}
+@media (max-width:1060px){.svx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svx-tabs{grid-template-columns:240px minmax(0,1fr)}}
+@media (max-width:760px){.svx-grid{grid-template-columns:1fr;gap:12px}.svx-card{grid-template-rows:none;grid-template-columns:38% 1fr}.svx-card figure{aspect-ratio:auto;height:100%}.svx-card .b{justify-items:start;text-align:left;padding:14px 14px 14px 12px;gap:6px}.svx-card .b .ni{margin:0;width:38px;height:38px}.svx-card h3{font-size:1rem}.svx-card p{font-size:.86rem}
+ .svx-tabs{grid-template-columns:1fr;gap:12px}.svx-list{display:flex;overflow-x:auto;gap:6px;padding:2px 2px 6px;scrollbar-width:none}.svx-list::-webkit-scrollbar{display:none}.svx-list button{flex:none;width:auto;padding:6px 14px 6px 6px;font-size:.88rem;border-radius:999px}.svx-list .ni{width:32px;height:32px}.svx-pb{padding:16px 14px 18px}
+ .svx .svx-st{top:calc(78px + var(--i) * 32px)}}
+@media (prefers-reduced-motion:reduce){.svx-panel.in{animation:none}}
 /* b: dock, one navy bar with the icons standing on it */
 .need--dock .need__grid{gap:4px;padding:10px;border-radius:28px;background:#0b1433;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -24px rgba(0,0,0,.95)}
 .need--dock .need__b{min-height:118px;background:transparent;color:#fff;box-shadow:none;border-radius:20px}
@@ -2496,7 +2555,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=c3a1a573"></script>
+<script src="assets/site.js?v=340bd4e9"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=27659212" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>
