@@ -136,6 +136,7 @@
   else root.classList.add("past-hero");
 
   // Rego lookup: plate and state in, the car and a slip guide out
+  if($("#rego"))(function(){
   var form=$("#rego"),inp=$("#rego-plate"),st=$("#rego-state"),badge=$("#rego-badge"),go=$("#rego-go"),out=$("#rego-out");
   var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
   var TEL='<a href="tel:+61287985715">(02) 8798 5715</a>';
@@ -219,6 +220,7 @@
       .then(function(){go.disabled=false;go.textContent=lbl});
   });
 
+  })();
   // Open now, in Sydney time. Hours: Mon to Fri 9 to 5, Sat 9 to 2, Sun closed. Shared by the hero and the hours card.
   var H={0:null,1:[540,1020],2:[540,1020],3:[540,1020],4:[540,1020],5:[540,1020],6:[540,840]};
   var NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -271,13 +273,38 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||imgs.length<2)return;
  function load(im){if(im&&im.dataset.src){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute("data-src");}}
  function ready(im){return !im||(im.complete&&im.naturalWidth)}
- var cur=0,timer=null,vis=true;
- function go(){var nx=(cur+1)%imgs.length,im=imgs[nx],bi=bl[nx];load(im);load(bi);load(imgs[(nx+1)%imgs.length]);load(bl[(nx+1)%imgs.length]);
+ var cur=0,timer=null,vis=true,held=false;
+ function go(to){var nx=to==null?(cur+1)%imgs.length:to;if(nx===cur)return;var im=imgs[nx],bi=bl[nx];load(im);load(bi);load(imgs[(nx+1)%imgs.length]);load(bl[(nx+1)%imgs.length]);
   var done=false,show=function(){if(done||!ready(im)||!ready(bi))return;done=true;imgs[cur].classList.remove("on");im.classList.add("on");if(bl[cur])bl[cur].classList.remove("on");if(bi)bi.classList.add("on");dots.forEach(function(d,k){d.classList.toggle("on",k===nx);if(k===nx){d.style.animation="none";void d.offsetWidth;d.style.animation="";}});cur=nx;};
   show();if(!done){im.addEventListener("load",show,{once:true});if(bi)bi.addEventListener("load",show,{once:true});}}
- function start(){if(!timer)timer=setInterval(function(){if(vis&&!document.hidden)go();},6000);}
+ function start(){if(!timer)timer=setInterval(function(){if(vis&&!document.hidden&&!held)go();},6000);}
+ window.heroScene=function(i){held=i!=null;if(i!=null)go(i);};
  addEventListener("load",function(){setTimeout(function(){load(imgs[1]);load(bl[1]);start();},2600);});
  if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.15}).observe(box);
+})();
+
+/* Hero: what does your car need? A tap swaps the tiles for the answer and the next step; the scene behind changes to match */
+(function(){var box=document.getElementById("need");if(!box)return;
+ var out=document.getElementById("need-out"),tiles=[].slice.call(box.querySelectorAll(".need__b")),last=null;
+ var CALL='<a class="btn btn--ink" href="tel:+61287985715"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="lg">Call (02) 8798 5715</span><span class="sm">Call us</span></a>';
+ var A={
+  pink:[2,"Pink slip","The safety check most light vehicles over five years old need to renew rego. We inspect petrol, diesel and LPG vehicles, and the result goes to Transport for NSW electronically.","#inspect","See what's checked"],
+  blue:[2,"Blue slip","A safety and identity check to register a vehicle in NSW. You need one when rego expired more than three months ago, for a car from interstate or overseas, or a written-off vehicle approved for re-registration.","#slips","Pink or blue slip?"],
+  service:[1,"Logbook service","Servicing to the schedule set by your car's maker. Bring your logbook so the service can be recorded in it.","#services","See our services"],
+  repair:[3,"Repairs on all makes","Engine, brakes, steering and suspension work on all makes. Tell us what the car is doing when you call and we'll take it from there.","#services","See our services"],
+  light:[3,"A light on the dash","Tap your light in the next section to see what it means and whether to keep driving.","#lights","Check your light"],
+  defect:[1,"Defect notice","Bring the defect notice in. We fix the items on it and clear it, so you can get back on the road.","#services","See our services"]};
+ tiles.forEach(function(b,i){b.style.setProperty("--i",i);b.addEventListener("click",function(){pick(b)})});
+ function pick(b){var k=b.dataset.k,a=A[k];if(!a)return;last=b;
+  var ic=b.querySelector(".need__ic").innerHTML;
+  out.innerHTML='<div class="need__top"><span class="need__ic">'+ic+'</span><h2 tabindex="-1">'+a[1]+'</h2></div><p>'+a[2]+'</p><div class="need__acts">'+CALL+'<a class="btn btn--ghost" href="'+a[3]+'">'+a[4]+'</a></div><button type="button" class="need__back">Something else</button>';
+  out.hidden=false;box.classList.add("is-out");tiles.forEach(function(t){t.setAttribute("aria-expanded",t===b?"true":"false")});
+  out.querySelector("h2").focus({preventScroll:true});
+  out.querySelector(".need__back").addEventListener("click",back);
+  if(window.heroScene)window.heroScene(a[0]);
+ }
+ function back(){box.classList.remove("is-out");out.hidden=true;out.innerHTML="";tiles.forEach(function(t){t.setAttribute("aria-expanded","false")});if(window.heroScene)window.heroScene(null);if(last)last.focus({preventScroll:true})}
+ box.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("is-out"))back()});
 })();
 
 /* Warning lights: step to the next light every 7s (phones and laptops) while the panel is on screen; a tap holds it for 15s */
