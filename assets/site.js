@@ -288,13 +288,22 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  var out=document.getElementById("need-out"),tiles=[].slice.call(box.querySelectorAll(".need__b")),last=null;
  var CALL='<a class="btn btn--ink" href="tel:+61287985715"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="lg">Call (02) 8798 5715</span><span class="sm">Call us</span></a>';
  var A={
-  pink:[2,"Pink slip","The safety check most light vehicles over five years old need to renew rego. We inspect petrol, diesel and LPG vehicles, and the result goes to Transport for NSW electronically.","#inspect","See what's checked"],
-  blue:[2,"Blue slip","A safety and identity check to register a vehicle in NSW. You need one when rego expired more than three months ago, for a car from interstate or overseas, or a written-off vehicle approved for re-registration.","#slips","Pink or blue slip?"],
-  service:[1,"Logbook service","Servicing to the schedule set by your car's maker. Bring your logbook so the service can be recorded in it.","#services","See our services"],
-  repair:[3,"Repairs on all makes","Engine, brakes, steering and suspension work on all makes. Tell us what the car is doing when you call and we'll take it from there.","#services","See our services"],
-  light:[3,"A light on the dash","Tap your light in the next section to see what it means and whether to keep driving.","#lights","Check your light"],
-  defect:[1,"Defect notice","Bring the defect notice in. We fix the items on it and clear it, so you can get back on the road.","#services","See our services"]};
- var look={b:"need--dock",c:"need--pills"}[(location.search.match(/[?&]hero=([abc])/)||[])[1]];if(look)box.classList.add(look);
+  repair:[3,"Mechanical repairs","Engine, brakes, steering and suspension work on all makes. Tell us what the car is doing when you call.","#lights","Warning light on?"],
+  defect:[1,"Defect clearances","Got a defect notice? Bring it in. We fix the items on the notice and clear it, so you can get back on the road.","#services","See all services"],
+  pink:[2,"Pink slips","The safety check most light vehicles over five years old need to renew rego. We inspect petrol, diesel and LPG vehicles, and the result goes to Transport for NSW electronically.","#inspect","See what's checked"],
+  blue:[2,"Blue slips","A safety and identity check to register a vehicle in NSW. You need one when rego expired more than three months ago, for a car from interstate or overseas, or a written-off vehicle approved for re-registration.","#slips","Pink or blue slip?"],
+  service:[1,"Logbook servicing","Servicing to the schedule set by your car's maker. Bring your logbook so the service can be recorded in it.","#services","See all services"],
+  aircon:[3,"Air con regas and repairs","Regas and repairs for air con that blows warm or doesn't cool like it used to. A slow gas leak or a faulty part such as the compressor are common causes.","#services","See all services"],
+  tyres:[1,"Tyres","Worn or damaged? Have your tyre size handy when you call. It's printed on the side of the tyre.","#services","See all services"],
+  battery:[3,"Batteries","Slow to start, or the battery light is on? We look at the battery and the charging system, and replace the battery if it needs it.","#services","See all services"]};
+ var LOOKS={a:"",b:"need--dock",c:"need--pills"},cur=(location.search.match(/[?&]hero=([abc])/)||[])[1]||"a";
+ function setLook(k){box.classList.remove("need--dock","need--pills");if(LOOKS[k])box.classList.add(LOOKS[k]);cur=k;
+  [].forEach.call(box.querySelectorAll(".need__look button"),function(x){x.setAttribute("aria-pressed",x.dataset.l===k?"true":"false")});
+  if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("hero",k);history.replaceState(null,"",u)}catch(e){}}
+ if(/[?&]options/.test(location.search)){var bar=document.createElement("div");bar.className="need__look";bar.setAttribute("role","group");bar.setAttribute("aria-label","Choose a look");
+  bar.innerHTML='<span>Choose a look:</span><button type="button" data-l="a">A Cards</button><button type="button" data-l="b">B Dock</button><button type="button" data-l="c">C Pills</button>';
+  box.appendChild(bar);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)})}
+ setLook(cur);
  tiles.forEach(function(b,i){b.style.setProperty("--i",i);b.addEventListener("click",function(){pick(b)})});
  function pick(b){var k=b.dataset.k,a=A[k];if(!a)return;last=b;
   var ic=b.querySelector(".ni").outerHTML;
