@@ -124,17 +124,16 @@ html:not(.js) .hero__blur img:first-child{opacity:1}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin:0 -.02em -.1em}
 .w > span{display:inline-block}
 .nw{white-space:nowrap}
-/* Hero: what does your car need? Pick one, get the answer and the next step */
-.need{width:min(760px,100%);display:grid;gap:12px;justify-items:center}
+/* Hero: what does your car need? Pick one, get the answer and the next step. Three looks: cards (a), dock (b), pills (c) */
+.need{width:min(780px,100%);display:grid;gap:12px;justify-items:center}
 .need__q{font:700 clamp(1rem,1.6vw,1.12rem)/1.2 var(--display);color:#fff;letter-spacing:-.01em}
 .need__stage{display:grid;width:100%}
 .need__stage>*{grid-area:1/1}
 .need__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;transition:opacity .45s var(--slow),transform .6s var(--slow)}
-.need__b{display:grid;justify-items:center;align-content:center;gap:9px;min-height:104px;padding:14px 8px 12px;border:0;border-radius:18px;background:#fff;color:var(--navy,#0f2167);cursor:pointer;font:700 .9rem/1.15 var(--display);letter-spacing:-.005em;text-align:center;box-shadow:inset 0 -2px 0 rgba(15,33,103,.12),0 14px 28px -18px rgba(0,0,0,.8);transition:transform .35s var(--slow),box-shadow .35s var(--slow)}
-.need__ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#0f2167;color:#fff;transition:transform .5s var(--slow),background .35s}
-.need__ic .ic{width:24px;height:24px}
+.need__b{position:relative;display:grid;justify-items:center;align-content:center;gap:10px;min-height:112px;padding:14px 8px 12px;border:0;border-radius:20px;background:#fff;color:#0f2167;cursor:pointer;font:700 .9rem/1.15 var(--display);letter-spacing:-.005em;text-align:center;box-shadow:inset 0 -2px 0 rgba(15,33,103,.1),0 14px 28px -18px rgba(0,0,0,.8);transition:transform .35s var(--slow),box-shadow .35s var(--slow),background .35s}
+.ni{display:block;width:52px;height:52px;flex:none;filter:none;transition:transform .55s var(--slow)}
 .need__b:hover{transform:translateY(-3px);box-shadow:inset 0 -3px 0 #d4141c,0 18px 30px -18px rgba(0,0,0,.85)}
-.need__b:hover .need__ic{background:#d4141c;transform:rotate(-8deg)}
+.need__b:hover .ni{transform:translateY(-2px) rotate(-6deg)}
 .need__b:active{transform:translateY(0) scale(.97)}
 .need__b:focus-visible{outline:3px solid #ff6b70;outline-offset:3px}
 .need__b{animation:need-in .9s var(--slow) both;animation-delay:calc(1.6s + var(--i,0) * 70ms)}
@@ -144,22 +143,37 @@ html:not(.js) .hero__blur img:first-child{opacity:1}
 .need__out[hidden]{display:none}
 .need.is-out .need__out{animation:need-open 1s var(--slow) both}
 @keyframes need-open{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.need__top{display:flex;align-items:center;justify-content:center;gap:10px}
-.need__top .need__ic{width:40px;height:40px;background:#d4141c}
+.need__top{display:flex;align-items:center;justify-content:center;gap:12px}
+.need__top .ni{width:46px;height:46px}
 .need__out h2{font:800 clamp(1.25rem,2.2vw,1.5rem)/1.15 var(--display);letter-spacing:-.02em;color:#0f2167;outline:none}
 .need__out p{max-width:52ch;color:var(--ink-2);font-size:1rem;line-height:1.5;text-wrap:pretty}
 .need__acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:2px}
 .need__back{justify-self:center;border:0;background:none;padding:6px 10px;border-radius:999px;color:#0f2167;font:600 .9rem var(--sans,inherit);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .need__back:focus-visible{outline:3px solid #d4141c;outline-offset:2px}
-html[data-theme="dark"] .need__b,html[data-theme="dark"] .need__out{background:#131c42;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 34px -20px rgba(0,0,0,.9)}
-html[data-theme="dark"] .need__ic{background:#2b3f9c}
+/* b: dock, one navy bar with the icons standing on it */
+.need--dock .need__grid{gap:4px;padding:10px;border-radius:28px;background:#0b1433;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -24px rgba(0,0,0,.95)}
+.need--dock .need__b{min-height:118px;background:transparent;color:#fff;box-shadow:none;border-radius:20px}
+.need--dock .ni{width:60px;height:60px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.need--dock .need__b:hover{background:rgba(255,255,255,.07);box-shadow:none}
+.need--dock .need__b:hover .ni{transform:translateY(-5px) scale(1.04)}
+/* c: pills, icon and label side by side */
+.need--pills .need__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.need--pills .need__b{grid-auto-flow:column;justify-content:start;align-items:center;min-height:0;padding:8px 18px 8px 8px;border-radius:999px;gap:12px;font-size:.98rem;text-align:left}
+.need--pills .ni{width:44px;height:44px}
+html[data-theme="dark"] .need__b,html[data-theme="dark"] .need__out{background:#1a2656;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 34px -20px rgba(0,0,0,.9)}
+html[data-theme="dark"] .need--dock .need__b{background:transparent;box-shadow:none}
+html[data-theme="dark"] .need--dock .need__grid{background:#08102b}
 html[data-theme="dark"] .need__b:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -3px 0 #ff6b70}
+html[data-theme="dark"] .need--dock .need__b:hover{background:rgba(255,255,255,.07);box-shadow:none}
 html[data-theme="dark"] .need__out h2{color:#fff}
 html[data-theme="dark"] .need__out p{color:#d6d9e2}
 html[data-theme="dark"] .need__back{color:#c7d0ff}
-@media (max-width:760px){.need__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.need__b{min-height:84px;padding:11px 6px 10px;gap:7px;font-size:.84rem;border-radius:16px}.need__ic{width:38px;height:38px;border-radius:11px}.need__ic .ic{width:21px;height:21px}.need__out{padding:16px 14px 18px;gap:10px}.need__out p{font-size:.95rem}.need__acts{flex-wrap:nowrap;width:100%;gap:8px}.need__acts .btn{flex:1 1 0;min-height:46px;padding:0 .7rem;font-size:.92rem;white-space:nowrap}.need__acts .lg{display:none}.need__back{padding:2px 10px}.hero__body:has(.need.is-out) .hero__more{display:none}}
+@media (max-width:760px){.need__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.need__b{min-height:90px;padding:11px 6px 10px;gap:7px;font-size:.84rem;border-radius:18px}.ni{width:44px;height:44px}
+ .need--dock .need__grid{padding:8px;gap:2px;border-radius:24px}.need--dock .need__b{min-height:92px}.need--dock .ni{width:48px;height:48px}
+ .need--pills .need__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.need--pills .need__b{padding:6px 12px 6px 6px;gap:9px;font-size:.88rem}.need--pills .ni{width:36px;height:36px}
+ .need__out{padding:16px 14px 18px;gap:10px}.need__out p{font-size:.95rem}.need__acts{flex-wrap:nowrap;width:100%;gap:8px}.need__acts .btn{flex:1 1 0;min-height:46px;padding:0 .7rem;font-size:.92rem;white-space:nowrap}.need__acts .lg{display:none}.need__back{padding:2px 10px}.hero__body:has(.need.is-out) .hero__more{display:none}}
 @media (min-width:761px){.need__acts .sm{display:none}}
-@media (prefers-reduced-motion:reduce){.need__b,.need.is-out .need__out{animation:none}.need__grid,.need__b,.need__ic{transition:none}}
+@media (prefers-reduced-motion:reduce){.need__b,.need.is-out .need__out{animation:none}.need__grid,.need__b,.ni{transition:none}}
 .hero__more{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 22px;font-size:.95rem}
 .hero__more a{color:#fff;text-decoration-color:rgba(227,38,45,.7)}
 .hero__meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px}
@@ -1779,8 +1793,15 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
 <a class="skip" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<defs>
-<symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 4.5h7M11.5 4.5V7M6 7h9l2 2.5h2.5V7.5H21v8h-1.5v-2H17l-2 3H8.2L6 14.5H4.5v2H3v-7h1.5v2H6z"/></symbol>
+<defs><linearGradient id="niBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a43a8"/><stop offset="1" stop-color="#0c1852"/></linearGradient>
+<linearGradient id="niEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="niPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eaf7"/></linearGradient>
+<linearGradient id="niOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd97a"/><stop offset="1" stop-color="#ef8f22"/></linearGradient>
+<linearGradient id="niAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc04d"/><stop offset="1" stop-color="#f08a1c"/></linearGradient>
+<linearGradient id="niSign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f7b500"/></linearGradient>
+<linearGradient id="niSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d1ea"/></linearGradient>
+<mask id="niWm" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><rect x="21" y="2" width="6" height="11" rx="1.2" fill="#000" transform="rotate(45 24 24)"/></mask>
+<symbol id="ni-pink" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#niBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#niEdge)"/><rect x="12.5" y="10" width="21" height="28" rx="3.5" fill="url(#niPaper)"/><rect x="18.5" y="7" width="9" height="6.5" rx="2" fill="#c9d3f5"/><circle cx="23" cy="9.6" r="1.2" fill="#2a43a8"/><rect x="16.5" y="18" width="11" height="2.2" rx="1.1" fill="#b9c3e3"/><rect x="16.5" y="23" width="13" height="2.2" rx="1.1" fill="#b9c3e3"/><rect x="16.5" y="28" width="7" height="2.2" rx="1.1" fill="#b9c3e3"/><circle cx="33" cy="33.5" r="8" fill="#e0497a" stroke="#0e1b5a" stroke-width="2.2"/><path d="M29.4 33.6l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ni-blue" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#niBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#niEdge)"/><rect x="7" y="13" width="32" height="17" rx="3.5" fill="url(#niPaper)"/><rect x="9.2" y="15.2" width="27.6" height="12.6" rx="2.2" fill="none" stroke="#2f62d8" stroke-width="1.5"/><g fill="#1f3a9e"><rect x="12.4" y="19.2" width="4" height="4.8" rx="1"/><rect x="17.6" y="19.2" width="4" height="4.8" rx="1"/><rect x="22.8" y="19.2" width="4" height="4.8" rx="1"/><rect x="29" y="19.2" width="4" height="4.8" rx="1"/></g><circle cx="34" cy="34" r="8" fill="#3b74e6" stroke="#0e1b5a" stroke-width="2.2"/><path d="M30.4 34.1l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ni-service" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#niBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#niEdge)"/><path d="M24 7.5C24 7.5 13.5 19.6 13.5 27.2a10.5 10.5 0 0 0 21 0C34.5 19.6 24 7.5 24 7.5z" fill="url(#niOil)"/><path d="M18.6 27.4a5.6 5.6 0 0 0 3.6 5.2" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/><path d="M24 7.5C24 7.5 13.5 19.6 13.5 27.2a10.5 10.5 0 0 0 21 0C34.5 19.6 24 7.5 24 7.5z" fill="none" stroke="#9a4d06" stroke-opacity=".35"/></symbol><symbol id="ni-repair" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#niBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#niEdge)"/><g mask="url(#niWm)"><g transform="rotate(45 24 24)"><circle cx="24" cy="11.5" r="8.2" fill="url(#niSteel)"/><rect x="20.8" y="15" width="6.4" height="25" rx="3.2" fill="url(#niSteel)"/></g></g><g transform="rotate(45 24 24)"><circle cx="24" cy="35.6" r="1.9" fill="#d4141c"/></g></symbol><symbol id="ni-light" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#niBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#niEdge)"/><path d="M9 21h3.2v-3.4h5v-3.1h3.8v-2.3h7.4v2.3h3.4l3.2 4.4h1.6v-3.3h3.2v13.6h-3.2v-3.3h-1.6l-4.2 5.6H17.4l-3-3.2h-2.2v3.4H9z" fill="url(#niAmber)"/><path d="M9 21h3.2v-3.4h5v-3.1h3.8v-2.3h7.4v2.3h3.4l3.2 4.4h1.6v-3.3h3.2v13.6h-3.2v-3.3h-1.6l-4.2 5.6H17.4l-3-3.2h-2.2v3.4H9z" fill="none" stroke="#8a4300" stroke-opacity=".3"/></symbol><symbol id="ni-defect" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#niBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="12.5" fill="none" stroke="url(#niEdge)"/><path d="M24 9.5 39.5 36.5h-31z" fill="url(#niSign)" stroke="url(#niSign)" stroke-width="3.4" stroke-linejoin="round"/><rect x="22.5" y="18" width="3" height="10.5" rx="1.5" fill="#0e1b5a"/><circle cx="24" cy="32.4" r="1.9" fill="#0e1b5a"/></symbol><symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 4.5h7M11.5 4.5V7M6 7h9l2 2.5h2.5V7.5H21v8h-1.5v-2H17l-2 3H8.2L6 14.5H4.5v2H3v-7h1.5v2H6z"/></symbol>
 <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="1.2"/><path d="M6.5 7.5v-2h3v2M14.5 7.5v-2h3v2M6.5 13.5H10M14 13.5h3.5M15.75 11.75v3.5"/></symbol>
 <symbol id="i-oil" viewBox="0 0 24 24"><path d="M5.5 10h9.5l6-2-6.5 7.5H5.5zM8.5 10V8h3v2M7.5 8h5M5.5 11 2.5 9.8v2.6l3 1.4"/><path d="M20.6 12.2c.7 1 1 1.6 1 2a1 1 0 0 1-2 0c0-.4.3-1 1-2z"/></symbol>
 <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M5.3 5.5a9.6 9.6 0 0 0 0 13M18.7 5.5a9.6 9.6 0 0 1 0 13M12 8.6v4.4M12 15.4v.2"/></symbol>
@@ -1861,7 +1882,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
     <div class="need" id="need">
       <p class="need__q" id="need-q">What does your car need?</p>
       <div class="need__stage">
-        <div class="need__grid" role="group" aria-labelledby="need-q"><button type="button" class="need__b" data-k="pink" aria-expanded="false" aria-controls="need-out"><span class="need__ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="need__t">Pink slip</span></button><button type="button" class="need__b" data-k="blue" aria-expanded="false" aria-controls="need-out"><span class="need__ic"><svg class="ic" aria-hidden="true"><use href="#i-plate"/></svg></span><span class="need__t">Blue slip</span></button><button type="button" class="need__b" data-k="service" aria-expanded="false" aria-controls="need-out"><span class="need__ic"><svg class="ic" aria-hidden="true"><use href="#i-oil"/></svg></span><span class="need__t">Service</span></button><button type="button" class="need__b" data-k="repair" aria-expanded="false" aria-controls="need-out"><span class="need__ic"><svg class="ic" aria-hidden="true"><use href="#i-spanner"/></svg></span><span class="need__t">Repair or noise</span></button><button type="button" class="need__b" data-k="light" aria-expanded="false" aria-controls="need-out"><span class="need__ic"><svg class="ic" aria-hidden="true"><use href="#i-engine"/></svg></span><span class="need__t">Warning light</span></button><button type="button" class="need__b" data-k="defect" aria-expanded="false" aria-controls="need-out"><span class="need__ic"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg></span><span class="need__t">Defect notice</span></button></div>
+        <div class="need__grid" role="group" aria-labelledby="need-q"><button type="button" class="need__b" data-k="pink" aria-expanded="false" aria-controls="need-out"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-pink"/></svg><span class="need__t">Pink slip</span></button><button type="button" class="need__b" data-k="blue" aria-expanded="false" aria-controls="need-out"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-blue"/></svg><span class="need__t">Blue slip</span></button><button type="button" class="need__b" data-k="service" aria-expanded="false" aria-controls="need-out"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-service"/></svg><span class="need__t">Service</span></button><button type="button" class="need__b" data-k="repair" aria-expanded="false" aria-controls="need-out"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-repair"/></svg><span class="need__t">Repair or noise</span></button><button type="button" class="need__b" data-k="light" aria-expanded="false" aria-controls="need-out"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-light"/></svg><span class="need__t">Warning light</span></button><button type="button" class="need__b" data-k="defect" aria-expanded="false" aria-controls="need-out"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-defect"/></svg><span class="need__t">Defect notice</span></button></div>
         <div class="need__out" id="need-out" hidden></div>
       </div>
     </div>
@@ -2378,7 +2399,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=56c5f77f"></script>
+<script src="assets/site.js?v=53db0a32"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=27659212" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>

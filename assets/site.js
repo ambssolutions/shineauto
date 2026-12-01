@@ -294,10 +294,11 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
   repair:[3,"Repairs on all makes","Engine, brakes, steering and suspension work on all makes. Tell us what the car is doing when you call and we'll take it from there.","#services","See our services"],
   light:[3,"A light on the dash","Tap your light in the next section to see what it means and whether to keep driving.","#lights","Check your light"],
   defect:[1,"Defect notice","Bring the defect notice in. We fix the items on it and clear it, so you can get back on the road.","#services","See our services"]};
+ var look={b:"need--dock",c:"need--pills"}[(location.search.match(/[?&]hero=([abc])/)||[])[1]];if(look)box.classList.add(look);
  tiles.forEach(function(b,i){b.style.setProperty("--i",i);b.addEventListener("click",function(){pick(b)})});
  function pick(b){var k=b.dataset.k,a=A[k];if(!a)return;last=b;
-  var ic=b.querySelector(".need__ic").innerHTML;
-  out.innerHTML='<div class="need__top"><span class="need__ic">'+ic+'</span><h2 tabindex="-1">'+a[1]+'</h2></div><p>'+a[2]+'</p><div class="need__acts">'+CALL+'<a class="btn btn--ghost" href="'+a[3]+'">'+a[4]+'</a></div><button type="button" class="need__back">Something else</button>';
+  var ic=b.querySelector(".ni").outerHTML;
+  out.innerHTML='<div class="need__top">'+ic+'<h2 tabindex="-1">'+a[1]+'</h2></div><p>'+a[2]+'</p><div class="need__acts">'+CALL+'<a class="btn btn--ghost" href="'+a[3]+'">'+a[4]+'</a></div><button type="button" class="need__back">Something else</button>';
   out.hidden=false;box.classList.add("is-out");tiles.forEach(function(t){t.setAttribute("aria-expanded",t===b?"true":"false")});
   out.querySelector("h2").focus({preventScroll:true});
   out.querySelector(".need__back").addEventListener("click",back);
