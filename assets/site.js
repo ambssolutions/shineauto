@@ -305,7 +305,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  function setIcon(k){ICONS.forEach(function(c){box.classList.remove("ic-"+c)});if(k!=="navy")box.classList.add("ic-"+k);ic=k;
   [].forEach.call(box.querySelectorAll(".need__look [data-c]"),function(x){x.setAttribute("aria-pressed",x.dataset.c===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("icon",k);history.replaceState(null,"",u)}catch(e){}}
- var PILLS=["navy","red","blue","black","white"],pc=(location.search.match(/[?&]pill=([a-z]+)/)||[])[1];if(PILLS.indexOf(pc)<0)pc="navy";
+ var PILLS=["navy","red","blue","black","white","clear"],pc=(location.search.match(/[?&]pill=([a-z]+)/)||[])[1];if(PILLS.indexOf(pc)<0)pc="navy";
  function setPill(k){PILLS.forEach(function(c){box.classList.remove("pc-"+c)});if(k!=="navy")box.classList.add("pc-"+k);pc=k;
   [].forEach.call(box.querySelectorAll(".need__look [data-p]"),function(x){x.setAttribute("aria-pressed",x.dataset.p===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("pill",k);history.replaceState(null,"",u)}catch(e){}}
@@ -314,16 +314,31 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
   var bar2=document.createElement("div");bar2.className="need__look need__look--i";bar2.setAttribute("role","group");bar2.setAttribute("aria-label","Icon colour");
   bar2.innerHTML='<span>Icon colour:</span><button type="button" data-c="navy">Navy</button><button type="button" data-c="red">Red</button><button type="button" data-c="black">Black</button><button type="button" data-c="glass">Glass</button><button type="button" data-c="clear">Clear</button>';
   var bar4=document.createElement("div");bar4.className="need__look need__look--i need__look--p";bar4.setAttribute("role","group");bar4.setAttribute("aria-label","Pill colour");
-  bar4.innerHTML='<span>Pill colour:</span><button type="button" data-p="navy">Navy</button><button type="button" data-p="red">Red</button><button type="button" data-p="blue">Blue</button><button type="button" data-p="black">Black</button><button type="button" data-p="white">White</button>';
+  bar4.innerHTML='<span>Pill colour:</span><button type="button" data-p="navy">Navy</button><button type="button" data-p="red">Red</button><button type="button" data-p="blue">Blue</button><button type="button" data-p="black">Black</button><button type="button" data-p="white">White</button><button type="button" data-p="clear">Clear</button>';
   bar4.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setPill(t.dataset.p)});
   box.appendChild(bar);box.appendChild(bar4);box.appendChild(bar2);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)});bar2.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setIcon(t.dataset.c)})}
  setLook(cur);setIcon(ic);setPill(pc);
  /* Other hero features to compare (?feature=icons|slip|board|reviews) */
  var CALLB=CALL,MAPS="https://www.google.com/maps/search/?api=1&query=Shine+Auto+Repairs+Warwick+Farm&query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI";
- var FEATS=["icons","slip","board","reviews"],ft=(location.search.match(/[?&]feature=([a-z]+)/)||[])[1],panels={};if(FEATS.indexOf(ft)<0)ft="icons";
+ var FEATS=["icons","services","slip","board","reviews"],ft=(location.search.match(/[?&]feature=([a-z]+)/)||[])[1],panels={};if(FEATS.indexOf(ft)<0)ft="icons";
  function el(c,html){var d=document.createElement("div");d.className="hf "+c;d.innerHTML=html;return d}
  function chips(list,g){return list.map(function(c){return '<button type="button" data-'+g+'="'+c[0]+'">'+c[1]+'</button>'}).join("")}
  var build={
+  services:function(){
+   var NI={"s-repairs":"repair","s-defect":"defect","s-pink":"pink","s-blue":"blue","s-logbook":"service","s-aircon":"aircon","s-tyres":"tyres","s-battery":"battery"},SC={"s-repairs":3,"s-defect":1,"s-pink":2,"s-blue":2,"s-logbook":1,"s-aircon":3,"s-tyres":1,"s-battery":3};
+   var L=[].map.call(document.querySelectorAll(".scar .sc[id]"),function(c){var im=c.querySelector(".sc__img img");return {id:c.id,h:c.querySelector("h3").textContent,p:c.querySelector(".sc__body p:not(.sc__top)").textContent,src:im.getAttribute("src"),set:im.getAttribute("srcset")||"",alt:im.getAttribute("alt")}});
+   var d=el("hf--svc",'<div class="hs__slide" aria-live="polite"></div>');
+   var sl=d.querySelector(".hs__slide"),i=0,paused=still,hold=false;
+   function show(k){i=(k+L.length)%L.length;var x=L[i];
+    sl.innerHTML='<figure class="hs__fig"><img src="'+x.src+'" srcset="'+x.set+'" sizes="(max-width:760px) 92vw, 340px" alt="'+x.alt.replace(/"/g,"&quot;")+'" width="1200" height="800" decoding="async"><figcaption class="ai">AI illustration</figcaption></figure>'+
+     '<div class="hs__b"><p class="hs__top"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-'+(NI[x.id]||"repair")+'"/></svg><span>'+String(i+1).padStart(2,"0")+' / '+String(L.length).padStart(2,"0")+'</span></p><h2 class="hf__h">'+x.h+'</h2><p>'+x.p+'</p></div>'+
+     '<div class="hs__nav"><button type="button" data-v="-1" aria-label="Previous service">&#8249;</button><button type="button" data-v="p" aria-label="'+(paused?"Play services":"Pause services")+'">'+(paused?"&#9654;":"&#10074;&#10074;")+'</button><button type="button" data-v="1" aria-label="Next service">&#8250;</button><a class="btn btn--ghost" href="#services">See all services</a></div>';
+    sl.classList.remove("in");void sl.offsetWidth;sl.classList.add("in");
+    if(window.heroScene&&!d.hidden)window.heroScene(SC[x.id]||null)}
+   function setP(v){paused=v;var pb=d.querySelector('[data-v="p"]');if(pb){pb.innerHTML=v?"&#9654;":"&#10074;&#10074;";pb.setAttribute("aria-label",v?"Play services":"Pause services")}}
+   d.addEventListener("click",function(e){var t=e.target.closest("[data-v]");if(!t)return;if(t.dataset.v==="p")setP(!paused);else{show(i+(+t.dataset.v));var f=d.querySelector('[data-v="'+t.dataset.v+'"]');if(f)f.focus({preventScroll:true})}});
+   d.addEventListener("mouseenter",function(){hold=true});d.addEventListener("mouseleave",function(){hold=false});d.addEventListener("focusin",function(){hold=true});d.addEventListener("focusout",function(){hold=false});
+   setInterval(function(){if(!paused&&!hold&&!d.hidden&&!document.hidden)show(i+1)},7000);if(L.length)show(0);return d},
   slip:function(){
    var d=el("hf--slip",'<h2 class="hf__h">Which slip does my car need?</h2>'+
     '<div class="hf__step" data-s="1"><p class="hf__q">Where is the rego at?</p><div class="hf__chips" role="group" aria-label="Rego">'+chips([["cur","Current NSW rego"],["u3","Ran out under 3 months ago"],["o3","Ran out over 3 months ago"],["int","From interstate or overseas"],["wo","No plates or written-off"]],"r")+'</div></div>'+
@@ -372,7 +387,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
   [].forEach.call(box.querySelectorAll(".need__look [data-f]"),function(x){x.setAttribute("aria-pressed",x.dataset.f===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("feature",k);history.replaceState(null,"",u)}catch(e){}}
  if(/[?&]options/.test(location.search)){var bar3=document.createElement("div");bar3.className="need__look need__look--f";bar3.setAttribute("role","group");bar3.setAttribute("aria-label","Hero feature");
-  bar3.innerHTML='<span>Hero feature:</span><button type="button" data-f="icons">Service icons</button><button type="button" data-f="slip">Slip checker</button><button type="button" data-f="board">Workshop board</button><button type="button" data-f="reviews">Reviews</button>';
+  bar3.innerHTML='<span>Hero feature:</span><button type="button" data-f="icons">Service icons</button><button type="button" data-f="services">Services showcase</button><button type="button" data-f="slip">Slip checker</button><button type="button" data-f="board">Workshop board</button><button type="button" data-f="reviews">Reviews</button>';
   box.insertBefore(bar3,box.querySelector(".need__look"));bar3.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setFeat(t.dataset.f)})}
  if(ft!=="icons"||box.querySelector(".need__look--f"))setFeat(ft);
  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;

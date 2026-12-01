@@ -287,6 +287,35 @@ html[data-theme="dark"] .svx-list button[aria-selected="true"]{background:#2b3f9
  .svx-tabs{grid-template-columns:1fr;gap:12px}.svx-list{display:flex;overflow-x:auto;gap:6px;padding:2px 2px 6px;scrollbar-width:none}.svx-list::-webkit-scrollbar{display:none}.svx-list button{flex:none;width:auto;padding:6px 14px 6px 6px;font-size:.88rem;border-radius:999px}.svx-list .ni{width:32px;height:32px}.svx-pb{padding:16px 14px 18px}
  .svx .svx-st{top:calc(78px + var(--i) * 32px)}}
 @media (prefers-reduced-motion:reduce){.svx-panel.in{animation:none}}
+.need.need--pills.pc-clear .need__b{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 48%,rgba(255,255,255,0) 52%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1.5px rgba(255,255,255,.4),0 10px 24px -18px rgba(0,0,0,.8);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+/* hero feature: services showcase */
+.hf--svc{width:min(780px,100%);padding:14px}
+.hs__slide{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 20px;align-items:center;width:100%;text-align:left}
+.hs__slide.in .hs__fig,.hs__slide.in .hs__b{animation:need-open .9s var(--slow) both}
+.hs__fig{grid-row:1/3;position:relative;margin:0;height:200px;border-radius:16px;overflow:hidden;background:#15171c}
+.hs__fig img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .hs__fig .ai{position:absolute;top:8px;right:8px;z-index:2}
+.hs__b{display:grid;gap:6px;justify-items:start;align-self:end}
+.hs__b p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.5}
+.hs__top{display:flex;align-items:center;gap:10px;font:600 .8rem/1 var(--sans);letter-spacing:.08em}
+.hs__top .ni{width:38px;height:38px}
+.hs__nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;align-self:start}
+.hs__nav button{width:38px;height:38px;border:0;border-radius:50%;background:#eef1fa;color:#0f2167;font-size:1.05rem;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(15,33,103,.14)}
+.hs__nav .btn{min-height:40px;margin-left:4px}
+html[data-theme="dark"] .hs__b p{color:#d6d9e2}
+html[data-theme="dark"] .hs__nav button{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+@media (max-width:760px){.hf--svc{padding:6px}
+ .hs__slide{display:block;position:relative;height:250px;border-radius:17px;overflow:hidden;text-align:center}
+ .hs__fig{position:absolute;inset:0;height:auto;border-radius:0}
+ .hs__fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,51,.15) 0,rgba(11,20,51,.35) 30%,rgba(11,20,51,.88) 62%,rgba(11,20,51,.97))}
+ .hs__b{position:absolute;left:0;right:0;bottom:0;z-index:1;justify-items:center;padding:0 14px 14px;gap:4px}
+ .hs__b .hf__h,html[data-theme="dark"] .hs__b .hf__h{color:#fff;font-size:1.15rem}
+ .hs__b p,html[data-theme="dark"] .hs__b p{color:rgba(255,255,255,.92);font-size:.84rem;line-height:1.42}
+ .hs__top{color:rgba(255,255,255,.85)}.hs__top .ni{width:30px;height:30px}
+ .hs__nav{position:absolute;top:8px;left:8px;z-index:2;gap:6px}
+ .hs__nav button,html[data-theme="dark"] .hs__nav button{width:34px;height:34px;background:rgba(11,20,51,.72);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+ .hs__nav .btn{display:none}}
+@media (prefers-reduced-motion:reduce){.hs__slide.in{animation:none}}
 /* b: dock, one navy bar with the icons standing on it */
 .need--dock .need__grid{gap:4px;padding:10px;border-radius:28px;background:#0b1433;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -24px rgba(0,0,0,.95)}
 .need--dock .need__b{min-height:118px;background:transparent;color:#fff;box-shadow:none;border-radius:20px}
@@ -2555,7 +2584,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=340bd4e9"></script>
+<script src="assets/site.js?v=aab7537c"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=27659212" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>
