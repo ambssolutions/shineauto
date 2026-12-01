@@ -285,7 +285,9 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
 })();
 
 /* Hero: what does your car need? A tap swaps the tiles for the answer and the next step; the scene behind changes to match */
+window.niInline=function(root){[].forEach.call((root||document).querySelectorAll("svg.ni"),function(sv){var u=sv.querySelector("use");if(!u)return;var id=(u.getAttribute("href")||"").slice(1),sy=document.getElementById(id);if(!sy)return;sv.setAttribute("viewBox",sy.getAttribute("viewBox"));sv.innerHTML=sy.innerHTML;sv.classList.add(id.replace("ni-","ni--"))})};
 (function(){var box=document.getElementById("need");if(!box)return;
+ window.niInline(box);
  var out=document.getElementById("need-out"),tiles=[].slice.call(box.querySelectorAll(".need__b")),last=null;
  var CALL='<a class="btn btn--ink" href="tel:+61287985715"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="lg">Call (02) 8798 5715</span><span class="sm">Call us</span></a>';
  var A={
@@ -333,6 +335,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
     sl.innerHTML='<figure class="hs__fig"><img src="'+x.src+'" srcset="'+x.set+'" sizes="(max-width:760px) 92vw, 340px" alt="'+x.alt.replace(/"/g,"&quot;")+'" width="1200" height="800" decoding="async"><figcaption class="ai">AI illustration</figcaption></figure>'+
      '<div class="hs__b"><p class="hs__top"><svg class="ni" aria-hidden="true" focusable="false"><use href="#ni-'+(NI[x.id]||"repair")+'"/></svg><span>'+String(i+1).padStart(2,"0")+' / '+String(L.length).padStart(2,"0")+'</span></p><h2 class="hf__h">'+x.h+'</h2><p>'+x.p+'</p></div>'+
      '<div class="hs__nav"><button type="button" data-v="-1" aria-label="Previous service">&#8249;</button><button type="button" data-v="p" aria-label="'+(paused?"Play services":"Pause services")+'">'+(paused?"&#9654;":"&#10074;&#10074;")+'</button><button type="button" data-v="1" aria-label="Next service">&#8250;</button><a class="btn btn--ghost" href="#services">See all services</a></div>';
+    if(window.niInline)window.niInline(sl);
     sl.classList.remove("in");void sl.offsetWidth;sl.classList.add("in");
     if(window.heroScene&&!d.hidden)window.heroScene(SC[x.id]||null)}
    function setP(v){paused=v;var pb=d.querySelector('[data-v="p"]');if(pb){pb.innerHTML=v?"&#9654;":"&#10074;&#10074;";pb.setAttribute("aria-label",v?"Play services":"Pause services")}}
@@ -391,7 +394,8 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
   box.insertBefore(bar3,box.querySelector(".need__look"));bar3.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setFeat(t.dataset.f)})}
  if(ft!=="icons"||box.querySelector(".need__look--f"))setFeat(ft);
  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
- tiles.forEach(function(b,i){b.style.setProperty("--i",i);var l=document.createElement("span");l.className="liq";l.setAttribute("aria-hidden","true");l.innerHTML="<i></i>";b.insertBefore(l,b.firstChild);
+ tiles.forEach(function(b,i){["pointerenter","focus"].forEach(function(ev){b.addEventListener(ev,function(){b.classList.add("na-on")})});["pointerleave","blur"].forEach(function(ev){b.addEventListener(ev,function(){b.classList.remove("na-on")})});
+ b.style.setProperty("--i",i);var l=document.createElement("span");l.className="liq";l.setAttribute("aria-hidden","true");l.innerHTML="<i></i>";b.insertBefore(l,b.firstChild);
   b.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){var r=b.getBoundingClientRect();b.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%")}});
   b.addEventListener("click",function(){if(box.classList.contains("need--pills")&&!still){if(b.classList.contains("pour"))return;b.classList.add("pour");setTimeout(function(){pick(b);b.classList.remove("pour")},520)}else pick(b)})});
  function pick(b){var k=b.dataset.k,a=A[k];if(!a)return;last=b;
@@ -568,7 +572,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
    d.innerHTML=data.map(function(x,i){return '<li class="svx-st" style="--i:'+i+'"><p class="svx-sth" aria-hidden="true"><b>'+String(i+1).padStart(2,"0")+'</b>'+x.h+'</p><figure class="svx-sti">'+img(x,"(max-width:760px) 92vw, 980px")+'<figcaption class="ai">AI illustration</figcaption></figure><div class="svx-stb"><p class="svx-top">'+ni(x.ni)+'<span class="svx-no">'+String(i+1).padStart(2,"0")+' / 08</span></p><h3>'+x.h+'</h3><p>'+x.p+'</p></div></li>'}).join("");return d}
  };
  function set(k){cur=k;car.hidden=k!=="carousel";
-  if(k!=="carousel"&&!built[k]){built[k]=make[k]();car.parentNode.insertBefore(built[k],car)}
+  if(k!=="carousel"&&!built[k]){built[k]=make[k]();car.parentNode.insertBefore(built[k],car);if(window.niInline)window.niInline(built[k])}
   Object.keys(built).forEach(function(b){built[b].hidden=b!==k});
   [].forEach.call(sec.querySelectorAll(".svx-look [data-s]"),function(x){x.setAttribute("aria-pressed",x.dataset.s===k?"true":"false")});
   if(opt)try{var u=new URL(location.href);u.searchParams.set("svc",k);history.replaceState(null,"",u)}catch(e){}}
