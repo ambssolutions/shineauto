@@ -304,7 +304,10 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
   bar.innerHTML='<span>Choose a look:</span><button type="button" data-l="a">A Cards</button><button type="button" data-l="b">B Dock</button><button type="button" data-l="c">C Pills</button>';
   box.appendChild(bar);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)})}
  setLook(cur);
- tiles.forEach(function(b,i){b.style.setProperty("--i",i);b.addEventListener("click",function(){pick(b)})});
+ var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ tiles.forEach(function(b,i){b.style.setProperty("--i",i);var l=document.createElement("span");l.className="liq";l.setAttribute("aria-hidden","true");l.innerHTML="<i></i>";b.insertBefore(l,b.firstChild);
+  b.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){var r=b.getBoundingClientRect();b.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%")}});
+  b.addEventListener("click",function(){if(box.classList.contains("need--pills")&&!still){if(b.classList.contains("pour"))return;b.classList.add("pour");setTimeout(function(){pick(b);b.classList.remove("pour")},520)}else pick(b)})});
  function pick(b){var k=b.dataset.k,a=A[k];if(!a)return;last=b;
   var ic=b.querySelector(".ni").outerHTML;
   out.innerHTML='<div class="need__top">'+ic+'<h2 tabindex="-1">'+a[1]+'</h2></div><p>'+a[2]+'</p><div class="need__acts">'+CALL+'<a class="btn btn--ghost" href="'+a[3]+'">'+a[4]+'</a></div><button type="button" class="need__back">Something else</button>';
