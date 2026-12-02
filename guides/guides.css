@@ -498,3 +498,9 @@ html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s
 .head a.btn[href^="tel"]{background:#1d3a9e!important;color:#fff!important;border-color:#1d3a9e!important}
 .head a.btn[href^="tel"]:hover{background:#142c80!important}
 .qbar a[href^="tel"],.qbar a[href^="tel"]:visited{background:#fff!important;border-color:#fff!important;color:#15803d!important}
+
+/* Chat: logo blue instead of red; on phones the open chat sits above the keyboard */
+body .ac-panel{--ac-link:#1d3a9e!important;--ac-brand:#1d3a9e!important}
+html[data-theme="dark"] body .ac-panel{--ac-link:#9fb2ff!important}
+body .ac-chip:hover,body .ac-links a:hover,html[data-theme="dark"] body .ac-links a:hover,html[data-theme="dark"] body .ac-chip:hover{border-color:#1d3a9e!important}
+@media (max-width:640px){html.kb-open body .ac-panel{bottom:var(--kb,0px)!important;height:min(calc(var(--vvh,100vh) - 8px),560px)!important;border-radius:18px 18px 0 0}}
