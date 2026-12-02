@@ -29,7 +29,7 @@ The concept gallery (Roller Door, Number Plate, Job Card, Dashboard, Pressed Met
 
 ## Things to finish before launch
 - Everything in `CONTENT-NEEDED.md`: confirm hours, diesel pink slips, mobile pink slips, the makes list, inspection station number and prices; logo; an email for messages (the assistant's "Leave a message")
-- Domain, then add canonical, og:url and sitemap.xml; remove `noindex` (meta tag, `X-Robots-Tag` in `vercel.json`, `robots.txt`)
+- Done 2 Dec 2026: domain www.shineautos.com.au, canonical and og:url, sitemap.xml, llms.txt, robots.txt open to search and AI crawlers; noindex now only on the vercel.app hosts (vercel.json) and 404
 - Set up the form/message endpoint and send a real test enquiry
 - Share image and favicon from the real logo
 - Run the Lighthouse speed check on the live site

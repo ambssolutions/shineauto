@@ -27,10 +27,6 @@
           "value": "camera=(), microphone=(self), geolocation=()"
         },
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        },
-        {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors 'self'"
         }
@@ -42,6 +38,36 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "shineauto.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "shineauto-v2.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
