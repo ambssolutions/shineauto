@@ -450,12 +450,13 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  function wrap(){var w=setW();if(w<=0)return;while(pos>=w)pos-=w;while(pos<0)pos+=w}
  function paint(){wrap();track.style.transform="translate3d("+(-pos).toFixed(2)+"px,0,0)"}
  function speed(){return innerWidth<761?26:34}
- function frame(t){var dt=lastT?Math.min(t-lastT,64):16;lastT=t;
+ var raf=0;function kick(){if(!raf){lastT=0;raf=requestAnimationFrame(frame)}}
+ function frame(t){raf=0;var dt=lastT?Math.min(t-lastT,64):16;lastT=t;var moving=!!glide||!!drag;
   if(glide){var k=Math.min(1,(t-glide.t0)/glide.d),e=1-Math.pow(1-k,3);pos=glide.from+(glide.to-glide.from)*e;if(k>=1)glide=null}
   else if(!drag&&!hold&&!reduce&&vis&&!document.hidden&&Date.now()>pauseUntil)pos+=speed()*dt/1000;
-  paint();requestAnimationFrame(frame)}
+  paint();if(vis||moving)raf=requestAnimationFrame(frame)}
  function go(d){var s=stepW(),base=glide?glide.to:pos,to=(Math.round(base/s)+d)*s;
-  if(reduce){pos=to;paint();return}glide={from:pos,to:to,t0:performance.now(),d:700};pauseUntil=Date.now()+4000}
+  if(reduce){pos=to;paint();return}glide={from:pos,to:to,t0:performance.now(),d:700};pauseUntil=Date.now()+4000;kick()}
  [].forEach.call(document.querySelectorAll(".rv-b"),function(b){b.addEventListener("click",function(){go(+b.dataset.d)})});
  run.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}});
  run.addEventListener("focusin",function(){hold=true});run.addEventListener("focusout",function(e){if(!run.contains(e.relatedTarget))hold=false});
@@ -463,12 +464,12 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  run.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;glide=null;drag={x:e.clientX,y:e.clientY,p:pos,id:e.pointerId,on:false}});
  run.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.on){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.on=true;try{run.setPointerCapture(e.pointerId)}catch(x){}}
-  pos=drag.p-dx/z()});
- function end(){if(!drag)return;var was=drag.on;drag=null;if(was){pauseUntil=Date.now()+2500;var s=stepW();glide={from:pos,to:Math.round(pos/s)*s,t0:performance.now(),d:500}}}
+  pos=drag.p-dx/z();kick()});
+ function end(){if(!drag)return;var was=drag.on;drag=null;if(was){pauseUntil=Date.now()+2500;var s=stepW();glide={from:pos,to:Math.round(pos/s)*s,t0:performance.now(),d:500};kick()}}
  run.addEventListener("pointerup",end);run.addEventListener("pointercancel",end);
  run.addEventListener("click",function(e){if(Date.now()<pauseUntil-2000)e.preventDefault()},true);
- if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:0}).observe(run);else vis=true;
- paint();requestAnimationFrame(frame);
+ if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick()},{threshold:0}).observe(run);else vis=true;
+ paint();kick();
 })();
 
 
