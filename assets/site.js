@@ -299,15 +299,15 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
   aircon:[3,"Air con regas and repairs","Regas and repairs for air con that blows warm or doesn't cool like it used to. A slow gas leak or a faulty part such as the compressor are common causes.","#services","See all services"],
   tyres:[1,"Tyres","Worn or damaged? Have your tyre size handy when you call. It's printed on the side of the tyre.","#services","See all services"],
   battery:[3,"Batteries","Slow to start, or the battery light is on? We look at the battery and the charging system, and replace the battery if it needs it.","#services","See all services"]};
- var LOOKS={a:"",b:"need--dock",c:"need--pills"},cur=(location.search.match(/[?&]hero=([abc])/)||[])[1]||"a";
+ var LOOKS={a:"",b:"need--dock",c:"need--pills"},cur=(location.search.match(/[?&]hero=([abc])/)||[])[1]||"c";
  function setLook(k){box.classList.remove("need--dock","need--pills");if(LOOKS[k])box.classList.add(LOOKS[k]);cur=k;
   [].forEach.call(box.querySelectorAll(".need__look button"),function(x){x.setAttribute("aria-pressed",x.dataset.l===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("hero",k);history.replaceState(null,"",u)}catch(e){}}
- var ICONS=["navy","red","black","glass","clear"],ic=(location.search.match(/[?&]icon=([a-z]+)/)||[])[1];if(ICONS.indexOf(ic)<0)ic="navy";
+ var ICONS=["navy","red","black","glass","clear"],ic=(location.search.match(/[?&]icon=([a-z]+)/)||[])[1];if(ICONS.indexOf(ic)<0)ic="clear";
  function setIcon(k){ICONS.forEach(function(c){box.classList.remove("ic-"+c)});if(k!=="navy")box.classList.add("ic-"+k);ic=k;
   [].forEach.call(box.querySelectorAll(".need__look [data-c]"),function(x){x.setAttribute("aria-pressed",x.dataset.c===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("icon",k);history.replaceState(null,"",u)}catch(e){}}
- var PILLS=["navy","red","blue","black","white","clear"],pc=(location.search.match(/[?&]pill=([a-z]+)/)||[])[1];if(PILLS.indexOf(pc)<0)pc="navy";
+ var PILLS=["navy","red","blue","black","white","clear"],pc=(location.search.match(/[?&]pill=([a-z]+)/)||[])[1];if(PILLS.indexOf(pc)<0)pc="clear";
  function setPill(k){PILLS.forEach(function(c){box.classList.remove("pc-"+c)});if(k!=="navy")box.classList.add("pc-"+k);pc=k;
   [].forEach.call(box.querySelectorAll(".need__look [data-p]"),function(x){x.setAttribute("aria-pressed",x.dataset.p===k?"true":"false")});
   if(box.querySelector(".need__look"))try{var u=new URL(location.href);u.searchParams.set("pill",k);history.replaceState(null,"",u)}catch(e){}}
