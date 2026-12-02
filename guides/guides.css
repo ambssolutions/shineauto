@@ -520,3 +520,5 @@ html.is-closed .qbar a[href^="tel:"],html.is-closed .qbar a[href^="tel:"]:hover{
 html[data-theme="dark"].is-closed .qbar a[href^="tel:"],html[data-theme="dark"].is-closed .qbar a[href^="tel:"]:hover{background:#22262d!important;box-shadow:inset 0 0 0 1px #363b45!important;color:#9aa0a8!important}
 html:not([data-theme="dark"]).is-closed .qbar a[href^="tel:"]:hover{background:#fff!important}
 html.is-closed a[href^="tel:"] .ic,html.is-closed a[href^="tel:"] svg{animation:none!important}
+
+html.is-closed .q-dir .ic,html.is-closed .qbar .ic{animation:none!important}
