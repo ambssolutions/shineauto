@@ -515,7 +515,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  function restart(){clearTimeout(timer);bay.classList.remove("auto");if(reduce||paused||!vis)return;void bay.offsetWidth;bay.classList.add("auto");tick()}
  function tick(){clearTimeout(timer);timer=setTimeout(function(){if(paused||!vis||document.hidden)return tick();var n=S[keys[cur].dataset.pt].length;
   if(step<n-1){step++;showStep();tick()}else if(Date.now()>hold)pick(cur+1);else tick()},STEP_MS)}
- keys.forEach(function(k,n){k.addEventListener("click",function(){hold=Date.now()+12000;pick(n)})});
+ keys.forEach(function(k,n){k.addEventListener("click",function(){hold=Date.now()+S[k.dataset.pt].length*STEP_MS+1200;pick(n)})});
  if(again)again.addEventListener("click",function(){lw.classList.remove("in");lastX=860;man.style.transform="translate(860px,332px)";paused=false;stage.classList.remove("is-paused");lw.classList.remove("paused");bay.classList.remove("hold");
   setTimeout(function(){go();setTimeout(function(){pick(0)},1500)},60)});
  var resumeT=0;function togglePause(){paused=!paused;clearTimeout(resumeT);stage.classList.toggle("is-paused",paused);lw.classList.toggle("paused",paused);bay.classList.toggle("hold",paused);if(!paused)tick();else resumeT=setTimeout(function(){if(paused)togglePause()},10000)}
@@ -523,7 +523,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  function go(){lw.classList.add("in");if(!reduce){lw.classList.add("driving");setTimeout(function(){lw.classList.remove("driving")},2300)}}
  var started=false;
  if(reduce||!("IntersectionObserver" in window)){lw.classList.add("in");vis=true;pick(0)}
- else new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!started){started=true;go();setTimeout(function(){pick(0)},1500)}else if(vis)restart()},{threshold:.35}).observe(stage);
+ else{new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;vis=true;go();setTimeout(function(){pick(0)},1500)}},{threshold:.35}).observe(stage);new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v===vis)return;vis=v;if(vis&&started)restart()},{threshold:0,rootMargin:"-12% 0px -12% 0px"}).observe(bay)}
 })();
 
 /* Chat: the address in the chat contact card links to Google Maps */
