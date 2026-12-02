@@ -537,7 +537,7 @@ html body .brand .brand__w.brand__w{display:grid!important;justify-items:center!
 html body .brand .brand__w.brand__w>b,html body .brand .brand__w.brand__w>small{font-family:"Stardos Stencil","Inter Tight",serif!important;font-weight:700!important;text-transform:uppercase;text-shadow:none!important;letter-spacing:.03em!important;margin:0!important;line-height:1!important;white-space:nowrap;-webkit-font-smoothing:antialiased}
 html body .head .brand .brand__w.brand__w>b,html body .head .brand .brand__w.brand__w>small{font-size:.98rem!important;color:#0f2167!important;-webkit-text-stroke:.25px currentColor}
 html[data-theme="dark"] body .head .brand .brand__w.brand__w>b,html[data-theme="dark"] body .head .brand .brand__w.brand__w>small{color:#ece8df!important}
-html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.brand__w>small,html body footer .brand .brand__w.brand__w>b,html body footer .brand .brand__w.brand__w>small{font-size:1.25rem!important;color:#ece8df!important}
+html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.brand__w>small,html body footer .brand .brand__w.brand__w>b,html body footer .brand .brand__w.brand__w>small{font-size:1rem!important;color:#ece8df!important}html body footer .brand,html body .foot .brand{gap:10px!important;align-items:center!important}
 @media (max-width:480px){html body .head .brand .brand__w.brand__w>b,html body .head .brand .brand__w.brand__w>small{font-size:.86rem!important}}
 /* Header logo: light version on the white header, dark version only in dark mode */
 html:not([data-theme="dark"]) .head .brand .lm-l{display:inline-block!important}
