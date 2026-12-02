@@ -330,21 +330,21 @@ html[data-theme="dark"] .hs__nav button{background:rgba(255,255,255,.08);color:#
 @media (prefers-reduced-motion:reduce){.hs__slide.in{animation:none}}
 /* animated service icons: a wave across the tiles when the hero opens, again on hover or focus */
 .ni .na{transform-box:fill-box;transform-origin:center}
-.ni .na-wrench{animation:na-wrench 2.4s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-sign{transform-origin:50% 92%;animation:na-sign 2.6s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-bang{animation:na-bang 1.3s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-bob{animation:na-bob 2.6s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-pop{animation:na-pop 2.6s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-tick{stroke-dasharray:1;animation:na-tick 2.6s ease-out var(--nd,.4s) infinite both}
-.ni .na-drop{transform-origin:50% 100%;animation:na-drop 1.8s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-snow{animation:na-spin 6s linear var(--nd,.4s) infinite both}
-.ni .na-wheel{animation:na-spin 2.6s linear var(--nd,.4s) infinite both}
-.ni .na-plus{animation:na-plus 1.6s ease-in-out var(--nd,.4s) infinite both}
-.ni .na-minus{animation:na-plus 1.6s ease-in-out calc(var(--nd,.4s) + .8s) infinite both}
+.ni .na-wrench{animation:na-wrench 3.84s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-sign{transform-origin:50% 92%;animation:na-sign 4.16s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-bang{animation:na-bang 2.08s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-bob{animation:na-bob 4.16s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-pop{animation:na-pop 4.16s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-tick{stroke-dasharray:1;animation:na-tick 4.16s ease-out var(--nd,.4s) infinite both}
+.ni .na-drop{transform-origin:50% 100%;animation:na-drop 2.88s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-snow{animation:na-spin 9.6s linear var(--nd,.4s) infinite both}
+.ni .na-wheel{animation:na-spin 4.16s linear var(--nd,.4s) infinite both}
+.ni .na-plus{animation:na-plus 2.56s ease-in-out var(--nd,.4s) infinite both}
+.ni .na-minus{animation:na-plus 2.56s ease-in-out calc(var(--nd,.4s) + 1.3s) infinite both}
 .need__b{--nd:calc(var(--i,0) * -.37s)}
-.na-on .ni .na{animation-duration:1.1s}
-.na-on .ni .na-snow{animation-duration:3s}
-.na-on .ni .na-wheel{animation-duration:1s}
+.na-on .ni .na{animation-duration:1.8s}
+.na-on .ni .na-snow{animation-duration:5s}
+.na-on .ni .na-wheel{animation-duration:1.6s}
 @keyframes na-wrench{0%,100%{transform:rotate(0)}25%{transform:rotate(-26deg)}55%{transform:rotate(14deg)}80%{transform:rotate(-4deg)}}
 @keyframes na-sign{0%,50%,100%{transform:rotate(0)}12%{transform:rotate(-7deg)}25%{transform:rotate(6deg)}38%{transform:rotate(-3deg)}}
 @keyframes na-bang{0%,100%{opacity:1}50%{opacity:.2}}
@@ -831,7 +831,7 @@ body{padding-bottom:var(--tk)}
 .ticker{position:fixed;left:0;right:0;bottom:0;z-index:38;height:calc(var(--tk) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;background:#15171c;color:#e9e6e0;border-top:1px solid rgba(255,255,255,.06)}
 .ticker__lbl{flex:none;height:100%;display:flex;align-items:center;margin:0;padding:0 16px 0 20px;font:700 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#e3262d;background:#15171c;position:relative;z-index:1;box-shadow:12px 0 14px -6px #15171c}
 .ticker__run{display:flex;overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
-.tk{display:flex;flex:none;list-style:none;margin:0;padding:0;animation:tk 40s linear infinite}
+.tk{display:flex;flex:none;list-style:none;margin:0;padding:0;animation:tk 64s linear infinite}
 .tk li{position:relative;display:flex;align-items:center;justify-content:center;padding:0 30px}
 .tk img{display:block;height:24px;width:auto;max-width:96px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
 .tk img.keep{filter:none;opacity:1}
@@ -2076,7 +2076,7 @@ html[data-theme="dark"] .trust .ic{background:#1d2a66}
 html:not(.drive) body .ac-launch{background:#1d3a9e!important;color:#fff!important}
 html:not(.drive) body .ac-launch:hover{background:#142c80!important}
 @keyframes ac-flash{0%,100%{box-shadow:0 0 0 2px #fff,0 8px 20px -10px rgba(10,20,60,.5)}50%{box-shadow:0 0 0 3px #ff4b45,0 8px 20px -10px rgba(10,20,60,.5)}}
-html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s ease-in-out 1s 14!important}
+html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s ease-in-out 1s 3!important}
 @media (prefers-reduced-motion:reduce){html:not(.drive) body .ac-launch{animation:none!important}}
 /* Phone number button: logo blue */
 .head a.btn[href^="tel"]{background:#1d3a9e!important;color:#fff!important;border-color:#1d3a9e!important}
@@ -2489,7 +2489,7 @@ html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.bra
             <!-- wheel wells -->
             <path d="M242 318 A44 44 0 1 1 322 318 Z M558 318 A44 44 0 1 1 638 318 Z" fill="#0d0f12"/>
             <!-- main body -->
-            <path d="M196 318 C184 318 177 312 177 302 L176 262 C176 251 180 245 190 243 C214 240 236 238 252 236 C276 214 304 196 340 189 C368 186 410 185 446 185 C462 185 472 188 480 193 C494 204 507 218 520 234 C560 235 620 236 664 238 C678 239 685 246 685 258 L685 304 C685 313 680 318 670 318 L638 318 A44 44 0 1 0 558 318 L322 318 A44 44 0 1 0 242 318 Z" fill="url(#cBody)" stroke="#58070c" stroke-width="1"/>
+            <path d="M196 318 C184 318 177 312 177 302 L176 262 C176 251 180 245 190 243 C212 240 230 238 244 236.5 C255 235 262 230 271 221 C291 203 312 193 340 189 C368 186 410 185 446 185 C462 185 472 188 480 193 C494 203 503 214 512 225 C518 232 526 234.5 542 235 C590 236 628 237 664 238.5 C678 239.5 685 246 685 258 L685 304 C685 313 680 318 670 318 L638 318 A44 44 0 1 0 558 318 L322 318 A44 44 0 1 0 242 318 Z" fill="url(#cBody)" stroke="#58070c" stroke-width="1"/>
             <!-- soft reflections: upper body sheen, rear haunch, front wing -->
             <path d="M182 248 C260 243 320 242 440 242 C540 242 620 243 683 249 L684 258 C620 253 540 252 440 252 C320 252 260 253 180 258 Z" fill="url(#cSheen)"/>
             <ellipse cx="300" cy="270" rx="66" ry="13" fill="url(#cHaunch)"/>
@@ -2508,17 +2508,17 @@ html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.bra
             <path d="M239.1 318 A46.5 46.5 0 1 1 324.9 318" fill="none" stroke="#111317" stroke-width="3.5"/>
             <path d="M555.1 318 A46.5 46.5 0 1 1 640.9 318" fill="none" stroke="#111317" stroke-width="3.5"/>
             <!-- greenhouse: trim, chrome surround, sloping rear pillar, quarter glass, rear door glass -->
-            <path d="M266 236 C288 216 310 200 342 193 C370 190 410 189 444 189 C458 189 467 191 474 196 C487 206 498 219 510 234 Z" fill="url(#cTrim)"/>
-            <path d="M266 236 C288 216 310 200 342 193 C370 190 410 189 444 189 C458 189 467 191 474 196 C487 206 498 219 510 234" fill="none" stroke="url(#cChrome)" stroke-width="1.8"/>
-            <path d="M314 233 C320 220 328 208 342 199 L348 198 L348 233 Z" fill="url(#cGlass)"/>
-            <path d="M356 233 L356 194 C376 192 392 192 406 192 L406 233 Z" fill="url(#cGlass)"/>
-            <path d="M321 229 C325 219 330 211 338 204 L341 204 C334 212 329 221 326 230 Z M364 229 L386 196 L394 196 L372 230 Z" fill="#fff" opacity=".17"/>
+            <path d="M266 236 C286 217 308 201 340 194.5 C368 190 410 189 444 189 C458 189 467 191 474 196 C487 206 498 219 510 234 Z" fill="url(#cTrim)"/>
+            <path d="M266 236 C286 217 308 201 340 194.5 C368 190 410 189 444 189 C458 189 467 191 474 196 C487 206 498 219 510 234" fill="none" stroke="url(#cChrome)" stroke-width="1.8"/>
+            <path d="M310 233 C316 221 324 210 336 201 L338 200 L338 233 Z" fill="url(#cGlass)"/>
+            <path d="M350 233 L350 195 C372 192 398 192 426 192 L426 233 Z" fill="url(#cGlass)"/>
+            <path d="M317 229 C321 219 326 211 333 205 L336 205 C330 212 325 221 322 230 Z M362 229 L388 196 L396 196 L370 230 Z" fill="#fff" opacity=".17"/>
             <!-- chrome window line -->
             <path d="M266 238 L516 238" stroke="url(#cChrome)" stroke-width="2"/>
             <!-- rear door: shut lines and handle -->
-            <path d="M352 240 L352 280 C350 298 338 311 326 318" fill="none" stroke="#52070b" stroke-width="1.3"/>
-            <path d="M412 240 L412 317" stroke="#52070b" stroke-width="1.3"/>
-            <rect x="376" y="262" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/>
+            <path d="M344 240 L344 318" fill="none" stroke="#52070b" stroke-width="1.3"/>
+            <path d="M432 240 L432 317" stroke="#52070b" stroke-width="1.3"/>
+            <rect x="404" y="261" width="20" height="6" rx="3" fill="#4a060a" opacity=".55"/><rect x="404" y="260" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/><path d="M407 261.2 L421 261.2" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".9"/>
             <!-- front: slim headlight, tall upright chrome grille face, lower trim -->
             <path d="M662 242 C672 242 681 244 685 248 L685 256 L666 256 C662 253 661 247 662 242 Z" fill="url(#cHead)" stroke="#5c6670" stroke-width=".8"/>
             <path d="M666 247 L683 249" stroke="#fff4c4" stroke-width="1.8" stroke-linecap="round"/>
@@ -2534,15 +2534,15 @@ html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.bra
             <path d="M184 307.5 L230 307.5" stroke="url(#cChromeH)" stroke-width="1.5" stroke-linecap="round"/>
             <rect x="190" y="316" width="22" height="5" rx="2.5" fill="url(#cChrome)"/>
             <!-- cabin seen through the open front door: frame, seat, seatbelt -->
-            <path d="M412 189 L444 189 C458 189 467 191 474 196 C487 206 498 219 510 234 L522 240 C520 262 518 290 518 318 L412 318 Z" fill="#1a1c21"/>
-            <path d="M412 240 L522 240 C520 262 518 290 518 318 L412 318 Z" fill="#24272d"/>
-            <path d="M422 214 Q420 200 432 198 L448 200 Q456 204 454 214 L450 270 L470 272 Q480 274 478 284 L476 296 L426 296 Q418 294 420 284 Z" fill="#6b4a36"/>
+            <path d="M432 189 L444 189 C458 189 467 191 474 196 C487 206 498 219 510 234 L522 240 C520 262 518 290 518 318 L432 318 Z" fill="#1a1c21"/>
+            <path d="M432 240 L522 240 C520 262 518 290 518 318 L432 318 Z" fill="#24272d"/>
+            <g transform="translate(14 0)"><path d="M422 214 Q420 200 432 198 L448 200 Q456 204 454 214 L450 270 L470 272 Q480 274 478 284 L476 296 L426 296 Q418 294 420 284 Z" fill="#6b4a36"/>
             <path d="M428 216 Q428 206 436 205 L446 206 Q450 208 449 216 L446 266 L430 266 Z" fill="#7d5940"/>
-            <path d="M440 200 L466 280" stroke="#3a3e46" stroke-width="3.4" stroke-linecap="round"/>
-            <rect x="412" y="310" width="106" height="8" fill="#111317"/>
+            <path d="M440 200 L466 280" stroke="#3a3e46" stroke-width="3.4" stroke-linecap="round"/></g>
+            <rect x="432" y="310" width="86" height="8" fill="#111317"/>
             <!-- front door (opens on its front hinge) with mirror, and boot lid -->
-            <g class="lw-door"><path d="M412 238 L522 238 C520 262 518 290 518 318 L412 318 Z" fill="url(#cBody)"/><path d="M412 189 L444 189 C458 189 467 191 474 196 C487 206 498 219 510 234 L522 238 L412 238 Z" fill="url(#cTrim)"/><path d="M418 233 L418 193 L442 193 C454 193 462 195 468 199 C480 209 490 221 500 233 Z" fill="url(#cGlass)"/><path d="M430 229 L456 196 L464 198 L438 230 Z" fill="#fff" opacity=".17"/><path d="M412 189 L444 189 C458 189 467 191 474 196 C487 206 498 219 510 234" fill="none" stroke="url(#cChrome)" stroke-width="1.8"/><path d="M412 238 L522 238" stroke="url(#cChrome)" stroke-width="2"/><path d="M412 251.6 L521 252" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1.4"/><path d="M412 255.6 L521 256" fill="none" stroke="#f0dca4" stroke-opacity=".75" stroke-width="1"/><path d="M518 299 C482 298 446 296 414 294" fill="none" stroke="#5a070c" stroke-opacity=".55" stroke-width="1.3"/><path d="M414 310 L516 310" stroke="url(#cChromeH)" stroke-width="2.2" stroke-linecap="round"/><path d="M412 240 L412 317 M522 240 C520 262 518 290 518 318" fill="none" stroke="#52070b" stroke-width="1.3"/><rect x="472" y="262" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/><path d="M496 222 C504 216 516 215 523 219 C527 223 525 229 521 230 L504 231 C498 230 495 226 496 222 Z" fill="url(#cBody)" stroke="#52070b" stroke-width="1"/><path d="M501 223 C510 219 518 219 522 222" fill="none" stroke="#ff9ea2" stroke-opacity=".7" stroke-width="1.2"/><path d="M504 231 L510 237" stroke="#111317" stroke-width="3"/></g>
-            <g class="lw-boot"><path d="M190 243 C214 240 236 238 252 236 L258 239 C236 241 214 243 192 247 Z" fill="#c4131b" stroke="#58070c" stroke-width="1"/><path d="M194 245 C216 242 238 240 254 238" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1"/></g>
+            <g class="lw-door"><path d="M432 238 L520 238 C519 262 518 290 518 318 L432 318 Z" fill="url(#cBody)"/><path d="M432 189 L444 189 C458 189 467 191 474 196 C487 206 498 219 510 234 L520 238 L432 238 Z" fill="url(#cTrim)"/><path d="M438 233 L438 193 L442 193 C454 193 462 195 468 199 C480 209 490 221 500 233 Z" fill="url(#cGlass)"/><path d="M450 229 L474 197 L482 199 L458 230 Z" fill="#fff" opacity=".17"/><path d="M432 189 L444 189 C458 189 467 191 474 196 C487 206 498 219 510 234" fill="none" stroke="url(#cChrome)" stroke-width="1.8"/><path d="M432 238 L520 238" stroke="url(#cChrome)" stroke-width="2"/><path d="M432 251.7 L519 252" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1.4"/><path d="M432 255.7 L519 256" fill="none" stroke="#f0dca4" stroke-opacity=".75" stroke-width="1"/><path d="M518 299 C492 298 462 297 434 296" fill="none" stroke="#5a070c" stroke-opacity=".55" stroke-width="1.3"/><path d="M434 310 L516 310" stroke="url(#cChromeH)" stroke-width="2.2" stroke-linecap="round"/><path d="M432 240 L432 317 M520 240 C519 262 518 290 518 318" fill="none" stroke="#52070b" stroke-width="1.3"/><rect x="440" y="261" width="20" height="6" rx="3" fill="#4a060a" opacity=".55"/><rect x="440" y="260" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/><path d="M443 261.2 L457 261.2" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".9"/><path d="M503 238 L505 229.5 L513 229.5 L515 238 Z" fill="url(#cTrim)"/><path d="M499 225.5 C500.5 219.5 507 216.5 516 216.3 C523 216.2 527.5 218.5 528 222.5 C528.4 226.5 525 229.6 518 230.2 L505 230.6 C501 230.6 498.4 228.6 499 225.5 Z" fill="url(#cBody)" stroke="#52070b" stroke-width=".9"/><path d="M502.5 221.2 C506 218.6 511 217.6 516.5 217.6 C521 217.6 524.6 218.6 526.3 220.6" fill="none" stroke="#ffb3b6" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/><path d="M501 227.4 C507 228.6 517 228.4 526.6 225.6" fill="none" stroke="#52070b" stroke-opacity=".6" stroke-width=".8"/><path d="M519 226.6 L526.4 224.4" stroke="#f39a36" stroke-width="1.3" stroke-linecap="round" opacity=".85"/></g>
+            <g class="lw-boot"><path d="M190 243 C212 240 230 238 244 236.5 C252 235.5 258 233 263 229 L266 232 C258 238.5 236 241 192 247 Z" fill="#c4131b" stroke="#58070c" stroke-width="1"/><path d="M194 245 C214 242 232 240 246 238.5 C253 237.5 258 235 262 232" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1"/></g>
             <g class="lw-wf"><use href="#dWheel" x="598" y="300"/></g>
             <g class="lw-wr"><use href="#dWheel" x="282" y="300"/></g>
           </g></g>
@@ -2797,7 +2797,7 @@ html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.bra
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=c9de9feb"></script>
+<script src="assets/site.js?v=1762336f"></script>
 <script src="/assets/chat-fit.js?v=1" defer></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=33d7f206" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#1d3a9e" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=g3" defer></script>
