@@ -503,12 +503,15 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  function pose(c){CL.forEach(function(x){lw.classList.remove(x)});
   if(c.f<0)lw.classList.add("f-l");if(c.p==="c")lw.classList.add("p-c");if(c.t)lw.classList.add("t-"+c.t);lw.classList.add("a-"+c.a);if(c.lift)lw.classList.add("lift");if(c.o)lw.classList.add(c.o);
   hl.setAttribute("x",c.h[0]);hl.setAttribute("y",c.h[1]+(c.lift?-70:0));hl.setAttribute("width",c.h[2]);hl.setAttribute("height",c.h[3]);hl.setAttribute("rx",c.h[4]);
-  if(lastX!==c.x&&!reduce){lw.classList.add("walk");clearTimeout(walkT);walkT=setTimeout(function(){lw.classList.remove("walk")},1300)}
+  var ms=c.ms||1300;man.style.transitionDuration=ms+"ms";if(lastX!==c.x&&!reduce){lw.classList.add("walk");clearTimeout(walkT);walkT=setTimeout(function(){lw.classList.remove("walk")},ms)}
   man.style.transform="translate("+c.x+"px,332px) scale(1.25)";lastX=c.x}
  function showStep(){var id=keys[cur].dataset.pt,list=bay.querySelectorAll('.pt-info[data-pt="'+id+'"] .pt-steps li');
   [].forEach.call(list,function(li,n){li.classList.toggle("on",n===step);li.classList.toggle("done",n<step)});pose(S[id][step]);CUN.forEach(function(n){lw.classList.remove("cu-"+n)});lw.classList.remove("cu-go");void lw.getBoundingClientRect();lw.classList.add("cu-"+CU[id][step],"cu-go");
   var li=list[step];lw.setAttribute("aria-label","Animated drawing: the mechanic doing step "+(step+1)+" of the "+keys[cur].getAttribute("aria-label").replace(/^Check \d+: /,"").toLowerCase()+" check: "+(li?li.textContent:""))}
- function pick(i){cur=(i+keys.length)%keys.length;step=0;var id=keys[cur].dataset.pt;
+ var TT=[];function untour(){TT.forEach(clearTimeout);TT=[];lw.classList.remove("tour")}
+ function tour(done){untour();lw.classList.add("tour");lw.setAttribute("aria-label","Animated drawing: the mechanic walks around the car before starting the checks");
+  [[0,{x:700,f:-1,t:"clip",a:"clip",ms:1600}],[3000,{x:132,f:-1,a:"low",ms:3800}],[7600,{x:132,f:1,t:"torch",a:"low",ms:400}],[8900,{x:640,f:1,t:"clip",a:"clip",ms:3400}],[13300,0]].forEach(function(s){TT.push(setTimeout(function(){if(!s[1]){untour();done();return}var c=s[1];c.h=[0,0,0,0,0];pose(c)},s[0]))})}
+ function pick(i){untour();cur=(i+keys.length)%keys.length;step=0;var id=keys[cur].dataset.pt;
   keys.forEach(function(k,n){k.setAttribute("aria-pressed",String(n===cur))});
   [].forEach.call(bay.querySelectorAll(".pt-info"),function(d){d.hidden=d.dataset.pt!==id});
   bay.style.setProperty("--chk",(S[id].length*STEP_MS/1000)+"s");showStep();restart()}
@@ -517,13 +520,13 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
   if(step<n-1){step++;showStep();tick()}else if(Date.now()>hold)pick(cur+1);else tick()},STEP_MS)}
  keys.forEach(function(k,n){k.addEventListener("click",function(){hold=Date.now()+S[k.dataset.pt].length*STEP_MS+1200;pick(n)})});
  if(again)again.addEventListener("click",function(){lw.classList.remove("in");lastX=860;man.style.transform="translate(860px,332px)";paused=false;stage.classList.remove("is-paused");lw.classList.remove("paused");bay.classList.remove("hold");
-  setTimeout(function(){go();setTimeout(function(){pick(0)},1500)},60)});
+  setTimeout(function(){go();setTimeout(function(){tour(function(){pick(0)})},2300)},60)});
  var resumeT=0;function togglePause(){paused=!paused;clearTimeout(resumeT);stage.classList.toggle("is-paused",paused);lw.classList.toggle("paused",paused);bay.classList.toggle("hold",paused);if(!paused)tick();else resumeT=setTimeout(function(){if(paused)togglePause()},10000)}
  stage.addEventListener("click",function(e){if(e.target.closest(".pt-again"))return;togglePause()});stage.addEventListener("keydown",function(e){if(e.target.closest(".pt-again"))return;if(e.key===" "||e.key==="Enter"){e.preventDefault();togglePause()}});
- function go(){lw.classList.add("in");if(!reduce){lw.classList.add("driving");setTimeout(function(){lw.classList.remove("driving")},2300)}}
+ function go(){lw.classList.add("in");if(!reduce)lw.classList.add("tour");if(!reduce){lw.classList.add("driving");setTimeout(function(){lw.classList.remove("driving")},2300)}}
  var started=false;
  if(reduce||!("IntersectionObserver" in window)){lw.classList.add("in");vis=true;pick(0)}
- else{new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;vis=true;go();setTimeout(function(){pick(0)},1500)}},{threshold:.35}).observe(stage);new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v===vis)return;vis=v;if(vis&&started)restart()},{threshold:0,rootMargin:"-12% 0px -12% 0px"}).observe(bay)}
+ else{new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;vis=true;go();setTimeout(function(){tour(function(){pick(0)})},2300)}},{threshold:.35}).observe(stage);new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v===vis)return;vis=v;if(vis&&started)restart()},{threshold:0,rootMargin:"-12% 0px -12% 0px"}).observe(bay)}
 })();
 
 /* Chat: the address in the chat contact card links to Google Maps */
