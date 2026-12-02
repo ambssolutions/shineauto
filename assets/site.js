@@ -1,3 +1,4 @@
+window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x){return false}};
 /* Shine Auto Repairs: page behaviour (moved out of index.html to keep the page light) */
 (function(){
   var root=document.documentElement;
@@ -340,7 +341,7 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
     if(window.heroScene&&!d.hidden)window.heroScene(SC[x.id]||null)}
    function setP(v){paused=v;var pb=d.querySelector('[data-v="p"]');if(pb){pb.innerHTML=v?"&#9654;":"&#10074;&#10074;";pb.setAttribute("aria-label",v?"Play services":"Pause services")}}
    d.addEventListener("click",function(e){var t=e.target.closest("[data-v]");if(!t)return;if(t.dataset.v==="p")setP(!paused);else{show(i+(+t.dataset.v));var f=d.querySelector('[data-v="'+t.dataset.v+'"]');if(f)f.focus({preventScroll:true})}});
-   d.addEventListener("mouseenter",function(){hold=true});d.addEventListener("mouseleave",function(){hold=false});d.addEventListener("focusin",function(){hold=true});d.addEventListener("focusout",function(){hold=false});
+   d.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")hold=true});d.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")hold=false});d.addEventListener("focusin",function(e){if(kbFocus(e))hold=true});d.addEventListener("focusout",function(){hold=false});
    setInterval(function(){if(!paused&&!hold&&!d.hidden&&!document.hidden)show(i+1)},7000);if(L.length)show(0);return d},
   slip:function(){
    var d=el("hf--slip",'<h2 class="hf__h">Which slip does my car need?</h2>'+
@@ -380,7 +381,7 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
    function show(k){i=(k+rs.length)%rs.length;q.classList.remove("in");void q.offsetWidth;q.querySelector("p").textContent=rs[i][0];q.querySelector("figcaption").textContent=rs[i][1]+", Google review";q.classList.add("in")}
    var pb=d.querySelector('[data-v="p"]');function setP(v){paused=v;pb.innerHTML=v?"&#9654;":"&#10074;&#10074;";pb.setAttribute("aria-label",v?"Play reviews":"Pause reviews")}setP(paused);
    d.addEventListener("click",function(e){var t=e.target.closest("[data-v]");if(!t)return;if(t.dataset.v==="p")setP(!paused);else show(i+(+t.dataset.v))});
-   d.addEventListener("mouseenter",function(){hold=true});d.addEventListener("mouseleave",function(){hold=false});d.addEventListener("focusin",function(){hold=true});d.addEventListener("focusout",function(){hold=false});
+   d.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")hold=true});d.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")hold=false});d.addEventListener("focusin",function(e){if(kbFocus(e))hold=true});d.addEventListener("focusout",function(){hold=false});
    setInterval(function(){if(!paused&&!hold&&!d.hidden&&!document.hidden)show(i+1)},6500);if(rs.length)show(0);return d}
  };
  function setFeat(k){ft=k;if(box.classList.contains("is-out")){box.classList.remove("is-out");out.hidden=true;out.innerHTML="";tiles.forEach(function(t){t.setAttribute("aria-expanded","false")})}
@@ -460,8 +461,8 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  setInterval(function(){if(vis&&!hold&&!drag&&!glide&&!reduce&&!document.hidden&&Date.now()>pauseUntil)go(1,true)},4500);
  [].forEach.call(document.querySelectorAll(".rv-b"),function(b){b.addEventListener("click",function(){go(+b.dataset.d)})});
  run.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();go(e.key==="ArrowRight"?1:-1)}});
- run.addEventListener("focusin",function(){hold=true});run.addEventListener("focusout",function(e){if(!run.contains(e.relatedTarget))hold=false});
- run.addEventListener("mouseenter",function(){hold=true});run.addEventListener("mouseleave",function(){hold=false});
+ run.addEventListener("focusin",function(e){if(kbFocus(e))hold=true});run.addEventListener("focusout",function(e){if(!run.contains(e.relatedTarget))hold=false});
+ run.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")hold=true});run.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")hold=false});
  run.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;glide=null;drag={x:e.clientX,y:e.clientY,p:pos,id:e.pointerId,on:false}});
  run.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.on){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.on=true;try{run.setPointerCapture(e.pointerId)}catch(x){}}
@@ -517,7 +518,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  keys.forEach(function(k,n){k.addEventListener("click",function(){hold=Date.now()+12000;pick(n)})});
  if(again)again.addEventListener("click",function(){lw.classList.remove("in");lastX=860;man.style.transform="translate(860px,332px)";paused=false;stage.classList.remove("is-paused");lw.classList.remove("paused");bay.classList.remove("hold");
   setTimeout(function(){go();setTimeout(function(){pick(0)},1500)},60)});
- function togglePause(){paused=!paused;stage.classList.toggle("is-paused",paused);lw.classList.toggle("paused",paused);bay.classList.toggle("hold",paused);if(!paused)tick()}
+ var resumeT=0;function togglePause(){paused=!paused;clearTimeout(resumeT);stage.classList.toggle("is-paused",paused);lw.classList.toggle("paused",paused);bay.classList.toggle("hold",paused);if(!paused)tick();else resumeT=setTimeout(function(){if(paused)togglePause()},10000)}
  stage.addEventListener("click",function(e){if(e.target.closest(".pt-again"))return;togglePause()});stage.addEventListener("keydown",function(e){if(e.target.closest(".pt-again"))return;if(e.key===" "||e.key==="Enter"){e.preventDefault();togglePause()}});
  function go(){lw.classList.add("in");if(!reduce){lw.classList.add("driving");setTimeout(function(){lw.classList.remove("driving")},2300)}}
  var started=false;
@@ -559,8 +560,8 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(step)},{passive:true});set()})();
 (function(){var sec=document.querySelector(".lights");if(!sec)return;var on=false;
  function set(v){on=v;sec.classList.toggle("hold",v);sec.dataset.paused=v?"1":""}
- sec.addEventListener("focusin",function(){set(true)});sec.addEventListener("focusout",function(e){if(!sec.contains(e.relatedTarget))set(false)});
- sec.addEventListener("mouseenter",function(){set(true)});sec.addEventListener("mouseleave",function(){set(false)})})();
+ sec.addEventListener("focusin",function(e){if(kbFocus(e))set(true)});sec.addEventListener("focusout",function(e){if(!sec.contains(e.relatedTarget))set(false)});
+ sec.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")set(true)});sec.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")set(false)})})();
 (function(){var t=document.querySelector(".ticker");if(!t)return;var b=document.createElement("button");b.type="button";b.className="tk-pause";b.setAttribute("aria-pressed","false");b.textContent="Pause the moving brand logos";
  function flip(){var p=!t.classList.contains("paused");t.classList.toggle("paused",p);b.setAttribute("aria-pressed",String(p));b.textContent=p?"Play the moving brand logos":"Pause the moving brand logos"}
  b.addEventListener("click",function(e){e.stopPropagation();flip()});t.addEventListener("click",flip);t.insertBefore(b,t.firstChild)})();
