@@ -504,3 +504,11 @@ body .ac-panel{--ac-link:#1d3a9e!important;--ac-brand:#1d3a9e!important}
 html[data-theme="dark"] body .ac-panel{--ac-link:#9fb2ff!important}
 body .ac-chip:hover,body .ac-links a:hover,html[data-theme="dark"] body .ac-links a:hover,html[data-theme="dark"] body .ac-chip:hover{border-color:#1d3a9e!important}
 @media (max-width:640px){html.kb-open body .ac-panel{bottom:var(--kb,0px)!important;height:min(calc(var(--vvh,100vh) - 8px),560px)!important;border-radius:18px 18px 0 0}}
+
+/* Outside opening hours the phone buttons go grey (they still work) to encourage calls while we're open */
+html.is-closed a[href^="tel:"] .ic,html.is-closed a[href^="tel:"] svg{color:#9aa0a8!important;stroke:#9aa0a8!important;opacity:.85}
+html.is-closed .head a.btn[href^="tel:"]{background:#5f6672!important;border-color:#5f6672!important}
+html.is-closed .head a.btn[href^="tel:"]:hover{background:#4f5560!important}
+html.is-closed .qbar a[href^="tel:"]{color:#6b7280!important}
+html.is-closed .need__out a.btn[href^="tel:"]{color:#4b5563!important}
+html[data-theme="dark"].is-closed .qbar a[href^="tel:"]{color:#9aa0a8!important}
