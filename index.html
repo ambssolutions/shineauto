@@ -2472,72 +2472,78 @@ html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.bra
             <ellipse cx="424" cy="334" rx="256" ry="7" fill="#000" opacity=".18" class="lw-shadow"/>
             <g fill="#f2c230"><rect x="250" y="312" width="70" height="6" rx="2"/><rect x="520" y="312" width="70" height="6" rx="2"/></g>
             <g class="lw-tank"><rect x="214" y="222" width="70" height="26" rx="13" fill="#a7adb5"/><rect x="232" y="216" width="10" height="8" rx="2" fill="#6b7078"/><rect x="238" y="214" width="16" height="4" rx="2" fill="#d33"/></g>
-            <!-- body: luxury saloon, front on the right (long flat bonnet, upright nose, high shoulder, thick rear pillar, short boot) -->
+            <!-- body: luxury saloon, front on the right (arched roof, raked screen, fastback rear pillar, rounded nose and tail) -->
             <defs>
-              <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3363c"/><stop offset=".22" stop-color="#c8141c"/><stop offset=".6" stop-color="#a3101a"/><stop offset="1" stop-color="#6a080e"/></linearGradient>
-              <linearGradient id="cSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".62" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              <linearGradient id="cGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76808f"/><stop offset=".5" stop-color="#363c46"/><stop offset="1" stop-color="#181b20"/></linearGradient>
-              <linearGradient id="cTrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34373e"/><stop offset="1" stop-color="#101215"/></linearGradient>
+              <linearGradient id="cBody" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="302"><stop offset="0" stop-color="#e83a40"/><stop offset=".2" stop-color="#cc141c"/><stop offset=".55" stop-color="#a8101a"/><stop offset="1" stop-color="#62070d"/></linearGradient>
+              <linearGradient id="cSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <radialGradient id="cHaunch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8c90" stop-opacity=".45"/><stop offset="1" stop-color="#ff8c90" stop-opacity="0"/></radialGradient>
+              <linearGradient id="cGlass" gradientUnits="userSpaceOnUse" x1="0" y1="186" x2="0" y2="236"><stop offset="0" stop-color="#7b8696"/><stop offset=".5" stop-color="#353b45"/><stop offset="1" stop-color="#16191e"/></linearGradient>
+              <linearGradient id="cTrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33363d"/><stop offset="1" stop-color="#0f1114"/></linearGradient>
               <linearGradient id="cHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3e9f0"/><stop offset="1" stop-color="#9ea9b6"/></linearGradient>
-              <linearGradient id="cTail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5848"/><stop offset="1" stop-color="#9a130e"/></linearGradient>
-              <linearGradient id="cChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ced5"/><stop offset="1" stop-color="#868d96"/></linearGradient>
+              <linearGradient id="cTail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#981310"/></linearGradient>
+              <linearGradient id="cChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c8cdd4"/><stop offset="1" stop-color="#848b94"/></linearGradient>
               <linearGradient id="cChromeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a9199"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa1aa"/></linearGradient>
             </defs>
             <!-- tyre contact shadows -->
             <ellipse cx="278" cy="334" rx="38" ry="4" fill="#000" opacity=".3"/><ellipse cx="562" cy="334" rx="38" ry="4" fill="#000" opacity=".3"/>
             <!-- wheel wells -->
-            <path d="M234 300 A44 44 0 0 1 322 300 Z M518 300 A44 44 0 0 1 606 300 Z" fill="#0d0f12"/>
+            <path d="M236 300 A42 42 0 0 1 320 300 Z M520 300 A42 42 0 0 1 604 300 Z" fill="#0d0f12"/>
             <!-- main body -->
-            <path d="M190 300 Q177 299 177 286 L176 250 Q177 240 189 238 L262 234 C276 214 298 194 332 186 Q346 183 362 183 L468 182 Q486 182 498 191 L556 235 L664 234 Q681 234 683 244 L683 289 Q683 300 671 300 L606 300 A44 44 0 0 0 518 300 L322 300 A44 44 0 0 0 234 300 Z" fill="url(#cBody)" stroke="#5c070c" stroke-width="1"/>
-            <!-- long flat bonnet highlight and shoulder sheen -->
-            <path d="M558 236.5 L664 235.5 Q678 235.5 681 242" fill="none" stroke="#ff9ea2" stroke-opacity=".7" stroke-width="1.6"/>
-            <path d="M180 246 L262 240 L556 240 L664 239 Q678 239 682 246 L682 256 Q560 250 420 251 Q280 252 178 258 Z" fill="url(#cSheen)"/>
-            <!-- coachline along the shoulder -->
-            <path d="M184 251 Q420 247 680 251" fill="none" stroke="#f1dfa8" stroke-opacity=".8" stroke-width="1.1"/>
-            <!-- lower body shade and chrome sill strip -->
-            <path d="M177 280 Q420 274 683 280 L683 289 Q683 300 671 300 L606 300 A44 44 0 0 0 518 300 L322 300 A44 44 0 0 0 234 300 L190 300 Q177 299 177 288 Z" fill="#4a050a" opacity=".35"/>
-            <path d="M324 291 L516 291" stroke="url(#cChromeH)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M324 294 L516 294 L516 300 L324 300 Z" fill="url(#cTrim)"/>
+            <path d="M200 300 C186 300 178 295 177 285 L176 262 C176 250 179 243 189 240 C214 237 240 234 258 232 C282 214 304 196 338 188 C372 181 420 179 452 180 C474 181 486 184 498 191 C520 205 540 222 558 234 C598 236 638 238 664 241 C678 243 684 250 684 262 L684 280 C684 292 678 298 664 300 L606 300 A44 44 0 0 0 518 300 L322 300 A44 44 0 0 0 234 300 Z" fill="url(#cBody)" stroke="#58070c" stroke-width="1"/>
+            <!-- soft reflections: upper body sheen, rear haunch, front wing -->
+            <path d="M182 246 C240 241 300 240 440 240 C540 240 620 242 680 250 L682 258 C620 252 540 250 440 250 C320 250 250 251 180 256 Z" fill="url(#cSheen)"/>
+            <ellipse cx="292" cy="258" rx="60" ry="12" fill="url(#cHaunch)"/>
+            <ellipse cx="608" cy="256" rx="46" ry="10" fill="url(#cHaunch)" opacity=".7"/>
+            <!-- shoulder crease and coachline -->
+            <path d="M186 249 C300 245 460 245 560 247 C610 248 650 250 680 255" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1.4"/>
+            <path d="M188 253 C300 249 460 249 560 251 C610 252 650 254 678 259" fill="none" stroke="#f0dca4" stroke-opacity=".75" stroke-width="1"/>
+            <!-- rising line along the lower doors -->
+            <path d="M518 279 C450 277 380 273 324 266" fill="none" stroke="#5a070c" stroke-opacity=".55" stroke-width="1.3"/>
+            <path d="M518 281 C450 279 380 275 324 268" fill="none" stroke="#ff8a8e" stroke-opacity=".22" stroke-width="1"/>
+            <!-- lower body shade, sill and chrome strip -->
+            <path d="M177 282 C300 278 520 278 684 283 L684 284 C684 293 678 298 664 300 L606 300 A44 44 0 0 0 518 300 L322 300 A44 44 0 0 0 234 300 L200 300 C186 300 178 295 177 287 Z" fill="#45050a" opacity=".32"/>
+            <path d="M326 292 L514 292" stroke="url(#cChromeH)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M326 295 L514 295 L514 300 L326 300 Z" fill="url(#cTrim)"/>
             <!-- arch lips -->
-            <path d="M231 300 A47 47 0 0 1 325 300" fill="none" stroke="#121418" stroke-width="3.5"/>
-            <path d="M515 300 A47 47 0 0 1 609 300" fill="none" stroke="#121418" stroke-width="3.5"/>
-            <!-- greenhouse: chrome surround, thick rear pillar, quarter glass, rear door glass -->
-            <path d="M270 236 C284 216 304 197 334 190 Q348 187 362 187 L468 186 Q482 186 492 194 L550 236 Z" fill="url(#cTrim)"/>
-            <path d="M270 236 C284 216 304 197 334 190 Q348 187 362 187 L468 186 Q482 186 492 194 L550 236" fill="none" stroke="url(#cChrome)" stroke-width="2"/>
-            <path d="M318 233 L330 198 Q338 194 346 193 L346 233 Z" fill="url(#cGlass)"/>
-            <path d="M354 233 L354 192 L434 191 L434 233 Z" fill="url(#cGlass)"/>
-            <path d="M324 228 L334 202 L339 202 L330 229 Z M364 229 L392 194 L401 194 L373 230 Z" fill="#fff" opacity=".17"/>
-            <path d="M382 229 L410 194 L414 194 L387 230 Z" fill="#fff" opacity=".07"/>
-            <!-- chrome beltline -->
-            <path d="M270 238 L556 238" stroke="url(#cChrome)" stroke-width="2.2"/>
+            <path d="M233.5 300 A44.5 44.5 0 0 1 322.5 300" fill="none" stroke="#111317" stroke-width="3.5"/>
+            <path d="M517.5 300 A44.5 44.5 0 0 1 606.5 300" fill="none" stroke="#111317" stroke-width="3.5"/>
+            <!-- greenhouse: trim, chrome surround, thick rear pillar, quarter glass, rear door glass -->
+            <path d="M272 236 C290 216 308 200 340 193 C372 186 420 184 452 185 C472 186 482 189 492 195 C512 208 530 222 550 236 Z" fill="url(#cTrim)"/>
+            <path d="M272 236 C290 216 308 200 340 193 C372 186 420 184 452 185 C472 186 482 189 492 195 C512 208 530 222 550 236" fill="none" stroke="url(#cChrome)" stroke-width="1.8"/>
+            <path d="M316 233 C322 218 330 206 346 197 L351 196 L351 233 Z" fill="url(#cGlass)"/>
+            <path d="M358 233 L358 191 C382 188 410 187 436 187 L436 233 Z" fill="url(#cGlass)"/>
+            <path d="M323 229 C327 218 332 210 340 203 L344 203 C337 211 331 220 328 230 Z M366 229 L394 193 L403 193 L375 230 Z" fill="#fff" opacity=".17"/>
+            <path d="M384 229 L412 193 L416 193 L389 230 Z" fill="#fff" opacity=".07"/>
+            <!-- chrome window line -->
+            <path d="M272 238 L556 238" stroke="url(#cChrome)" stroke-width="2"/>
             <!-- rear door: shut lines and handle -->
-            <path d="M348 240 L348 270 Q344 286 330 298" fill="none" stroke="#56070c" stroke-width="1.3"/>
-            <path d="M440 240 L440 298" stroke="#56070c" stroke-width="1.3"/>
-            <rect x="404" y="256" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/>
-            <!-- front: slim headlight, tall upright chrome grille, lower intake -->
-            <path d="M640 244 L678 246 Q682 248 682 253 L681 257 L650 257 Q641 253 640 244 Z" fill="url(#cHead)" stroke="#5c6670" stroke-width=".8"/>
-            <path d="M646 250 L678 251" stroke="#fff4c4" stroke-width="2" stroke-linecap="round"/>
-            <rect x="676" y="240" width="8" height="46" rx="2" fill="url(#cChromeH)"/>
-            <path d="M678 244 L678 284 M681 244 L681 284" stroke="#6f7680" stroke-width=".8"/>
-            <path d="M632 286 L683 286 L683 290 Q683 300 671 300 L636 300 Z" fill="url(#cTrim)"/>
-            <path d="M640 291 L676 291" stroke="url(#cChromeH)" stroke-width="1.6"/>
-            <!-- back: upright tail light, plate, bumper with chrome, exhaust -->
-            <path d="M176 248 Q177 241 186 240 L198 239.5 L198 266 L176 268 Z" fill="url(#cTail)" class="lw-tail"/>
-            <path d="M180 246 L180 264" stroke="#ffd0c8" stroke-width="1.2" opacity=".75"/>
-            <rect x="180" y="272" width="28" height="11" rx="2" fill="#fff" stroke="#121418" stroke-width="1.1"/><rect x="184" y="275.5" width="20" height="4" rx="1" fill="#121418"/>
-            <path d="M176 287 L230 287 L230 300 L190 300 Q177 299 177 292 Z" fill="url(#cTrim)"/>
-            <path d="M182 289.5 L226 289.5" stroke="url(#cChromeH)" stroke-width="1.6"/>
-            <rect x="188" y="298" width="22" height="5" rx="2.5" fill="url(#cChrome)"/>
+            <path d="M352 240 L352 266 C350 282 342 293 334 300" fill="none" stroke="#52070b" stroke-width="1.3"/>
+            <path d="M440 240 L440 299" stroke="#52070b" stroke-width="1.3"/>
+            <rect x="404" y="257" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/>
+            <!-- front: sweeping headlight, upright chrome grille, chrome lower intake -->
+            <path d="M640 244 C656 245 672 247 682 251 L682 258 C668 258 652 257 646 256 C641 253 639 249 640 244 Z" fill="url(#cHead)" stroke="#5c6670" stroke-width=".8"/>
+            <path d="M646 249 C660 250 672 251 680 253" fill="none" stroke="#fff4c4" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M677 260 L684 260 L684 284 L677 284 Q675 272 677 260 Z" fill="url(#cChromeH)"/>
+            <path d="M679 262 L679 282 M682 262 L682 282" stroke="#6f7680" stroke-width=".7"/>
+            <path d="M634 287 C660 287 676 287 683 287 C682 293 676 298 664 300 L640 300 Z" fill="url(#cTrim)"/>
+            <path d="M642 292 L674 292" stroke="url(#cChromeH)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- back: tail light, plate, bumper with chrome, exhaust -->
+            <path d="M177 250 C178 244 182 241 189 240 L203 239 L201 262 L177 264 Z" fill="url(#cTail)" class="lw-tail"/>
+            <path d="M181 247 L181 261" stroke="#ffd0c8" stroke-width="1.1" opacity=".75"/>
+            <rect x="181" y="271" width="28" height="11" rx="2" fill="#fff" stroke="#111317" stroke-width="1.1"/><rect x="185" y="274.5" width="20" height="4" rx="1" fill="#111317"/>
+            <path d="M177 287 L230 287 L230 300 L200 300 C186 300 178 296 177 290 Z" fill="url(#cTrim)"/>
+            <path d="M184 290 L226 290" stroke="url(#cChromeH)" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="190" y="298" width="22" height="5" rx="2.5" fill="url(#cChrome)"/>
             <!-- cabin seen through the open front door: frame, seat, seatbelt -->
-            <path d="M440 186 L468 186 Q482 186 492 194 L550 236 L554 240 Q548 262 534 298 L440 298 Z" fill="#1b1d22"/>
-            <path d="M440 240 L554 240 Q548 262 534 298 L440 298 Z" fill="#25282e"/>
+            <path d="M440 185 L452 185 C472 186 482 189 492 195 C512 208 530 222 550 236 L556 240 C552 262 544 284 536 300 L440 300 Z" fill="#1a1c21"/>
+            <path d="M440 240 L556 240 C552 262 544 284 536 300 L440 300 Z" fill="#24272d"/>
             <path d="M452 214 Q450 200 462 198 L478 200 Q486 204 484 214 L480 262 L500 264 Q510 266 508 276 L506 286 L456 286 Q448 284 450 274 Z" fill="#6b4a36"/>
             <path d="M458 216 Q458 206 466 205 L476 206 Q480 208 479 216 L476 258 L460 258 Z" fill="#7d5940"/>
             <path d="M470 200 L494 270" stroke="#3a3e46" stroke-width="3.4" stroke-linecap="round"/>
-            <rect x="440" y="290" width="94" height="8" fill="#121418"/>
+            <rect x="440" y="292" width="96" height="8" fill="#111317"/>
             <!-- front door (opens on its front hinge) with mirror, and boot lid -->
-            <g class="lw-door"><path d="M440 238 L554 238 Q548 262 534 298 L440 298 Z" fill="url(#cBody)"/><path d="M440 186 L468 186 Q482 186 492 194 L550 236 L554 238 L440 238 Z" fill="url(#cTrim)"/><path d="M446 233 L446 191 L466 191 Q478 191 487 197 L539 233 Z" fill="url(#cGlass)"/><path d="M458 229 L486 197 L495 199 L467 230 Z" fill="#fff" opacity=".17"/><path d="M440 186 L468 186 Q482 186 492 194 L550 236" fill="none" stroke="url(#cChrome)" stroke-width="2"/><path d="M440 238 L556 238" stroke="url(#cChrome)" stroke-width="2.2"/><path d="M440 241 Q500 240 553 241" fill="none" stroke="#e3363c" stroke-width="2"/><path d="M180 246 L262 240 L556 240" fill="none"/><path d="M442 251 Q500 249 552 250" fill="none" stroke="#f1dfa8" stroke-opacity=".8" stroke-width="1.1"/><path d="M442 291 L516 291" stroke="url(#cChromeH)" stroke-width="2.4" stroke-linecap="round"/><path d="M516 294 L530 294 L534 298 L516 300 Z" fill="none"/><path d="M440 240 L440 298 M554 240 Q548 262 534 298" fill="none" stroke="#56070c" stroke-width="1.3"/><rect x="500" y="256" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/><path d="M538 222 Q550 216 564 219 Q569 224 565 230 L546 231 Q538 229 538 222 Z" fill="url(#cBody)" stroke="#56070c" stroke-width="1"/><path d="M544 224 Q554 220 563 222" fill="none" stroke="#ff9ea2" stroke-opacity=".7" stroke-width="1.2"/><path d="M546 231 L552 237" stroke="#121418" stroke-width="3"/></g>
-            <g class="lw-boot"><path d="M188 240 L262 235 L268 239 L192 245 Z" fill="#c4131b" stroke="#5c070c" stroke-width="1"/><path d="M192 241 L262 237" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1"/></g>
+            <g class="lw-door"><path d="M440 238 L556 238 C552 262 544 284 536 300 L440 300 Z" fill="url(#cBody)"/><path d="M440 185 L452 185 C472 186 482 189 492 195 C512 208 530 222 550 236 L556 238 L440 238 Z" fill="url(#cTrim)"/><path d="M446 233 L446 189 C462 189 474 191 484 196 C502 208 520 221 538 233 Z" fill="url(#cGlass)"/><path d="M458 229 L486 196 L495 198 L467 230 Z" fill="#fff" opacity=".17"/><path d="M440 185 L452 185 C472 186 482 189 492 195 C512 208 530 222 550 236" fill="none" stroke="url(#cChrome)" stroke-width="1.8"/><path d="M440 238 L556 238" stroke="url(#cChrome)" stroke-width="2"/><path d="M440 240 C480 240 520 240 555 241" fill="none" stroke="#e83a40" stroke-width="2"/><path d="M442 246 C480 246 520 246 554 247" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1.4"/><path d="M442 250 C480 250 520 250 553 251" fill="none" stroke="#f0dca4" stroke-opacity=".75" stroke-width="1"/><path d="M518 279 C490 278 465 276 442 275" fill="none" stroke="#5a070c" stroke-opacity=".55" stroke-width="1.3"/><path d="M442 292 L514 292" stroke="url(#cChromeH)" stroke-width="2.2" stroke-linecap="round"/><path d="M440 240 L440 299 M556 240 C552 262 544 284 536 300" fill="none" stroke="#52070b" stroke-width="1.3"/><rect x="500" y="257" width="20" height="4.5" rx="2.25" fill="url(#cChrome)"/><path d="M538 222 C546 216 558 215 565 219 C569 223 567 229 563 230 L546 231 C540 230 537 226 538 222 Z" fill="url(#cBody)" stroke="#52070b" stroke-width="1"/><path d="M543 223 C552 219 560 219 564 222" fill="none" stroke="#ff9ea2" stroke-opacity=".7" stroke-width="1.2"/><path d="M546 231 L552 237" stroke="#111317" stroke-width="3"/></g>
+            <g class="lw-boot"><path d="M190 240 C214 237 240 234 258 232 L264 236 C240 238 214 241 192 245 Z" fill="#c4131b" stroke="#58070c" stroke-width="1"/><path d="M194 242 C216 239 240 236 260 234" fill="none" stroke="#ff9ea2" stroke-opacity=".6" stroke-width="1"/></g>
             <g class="lw-wf"><use href="#dWheel" x="562" y="300"/></g>
             <g class="lw-wr"><use href="#dWheel" x="278" y="300"/></g>
           </g></g>
