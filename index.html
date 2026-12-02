@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash&&!(history.scrollRestoration&&performance.getEntriesByType&&(performance.getEntriesByType("navigation")[0]||{}).type==="back_forward")){document.documentElement.classList.add("drive");addEventListener("load",function(){if(scrollY>80)document.documentElement.classList.remove("drive")})}}catch(e){}</script>
-<script>(function(){try{localStorage.removeItem("shine-theme");var t=sessionStorage.getItem("shine-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<script>(function(){var t;try{localStorage.removeItem("shine-theme");sessionStorage.removeItem("shine-theme");var s=JSON.parse(sessionStorage.getItem("shine-pick")||"null"),r=document.referrer;if(s&&r&&r.indexOf(location.origin)===0&&Date.now()-s.t<1800000)t=s.v}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -2081,6 +2081,16 @@ html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s
 /* Phone number button: logo blue */
 .head a.btn[href^="tel"]{background:#1d3a9e!important;color:#fff!important;border-color:#1d3a9e!important}
 .head a.btn[href^="tel"]:hover{background:#142c80!important}
+
+/* Phones: if the hero runs into the bottom Call / Directions / Chat bar (short screens or large text), tighten it step by step */
+@media (max-width:760px){
+  .hero.h-t1 .hero__more{display:none!important}
+  .hero.h-t2 .hero__body{gap:8px!important}
+  .hero.h-t2 .need--pills .need__grid{gap:6px!important}
+  .hero.h-t2 .need--pills .need__b{min-height:46px!important;padding-top:4px!important;padding-bottom:4px!important}
+  .hero.h-t2 .need__q{display:none}
+  .hero.h-t3 .hero__lede{display:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if the car fails its inspection?", "acceptedAnswer": {"@type": "Answer", "text": "We tell you what failed. Have it fixed and checked again here within 14 days and there's no second inspection fee."}}, {"@type": "Question", "name": "How do I know if my car needs an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "Your rego renewal notice says whether you need one. You can check when your rego is due with Service NSW."}}, {"@type": "Question", "name": "How much is a pink or blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Call us on (02) 8798 5715 for the price."}}, {"@type": "Question", "name": "How long is a pink slip valid?", "acceptedAnswer": {"@type": "Answer", "text": "A pink slip report is valid for 6 months. A blue slip is valid for 42 days."}}, {"@type": "Question", "name": "Do you do pink slips for LPG and diesel cars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do pink slips for petrol, diesel and LPG vehicles."}}, {"@type": "Question", "name": "Do I need a pink slip or a blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Most light vehicles over five years old need a pink slip to renew rego. You need a blue slip if the rego expired more than three months ago, the car is from interstate or overseas, it has no plates, or it's a written-off vehicle approved for re-registration."}}, {"@type": "Question", "name": "What are your opening hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Friday 9am to 5pm, and Saturday 9am to 2pm. We're closed on Sunday."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Call the workshop on (02) 8798 5715, or our mobile 0433 597 181, and tell us the car and what it needs."}}, {"@type": "Question", "name": "Do you service all makes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service all makes. We're an independent workshop, not linked to any car maker."}}, {"@type": "Question", "name": "Will a logbook service here keep my new car warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Australian Consumer Law, a new car warranty can't be voided just because an independent workshop did the servicing, as long as it's done to the maker's specifications. Bring your logbook so the service can be recorded."}}, {"@type": "Question", "name": "Do you regas air con?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do air con regas and repairs, for air con that blows warm or doesn't cool like it used to."}}]}</script>
 </head>
@@ -2696,7 +2706,7 @@ html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=6ad1b332"></script>
+<script src="assets/site.js?v=9acc9ecc"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=82470b63" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>
