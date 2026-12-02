@@ -540,7 +540,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
    else if(c.nodeType===1){c.classList.add("tw");c.style.setProperty("--i",n++)}});
   el.classList.add("tx")}
  if(!reduce&&io){
-  var once=[].slice.call(document.querySelectorAll(".sec__head > p,.hero__lede,.slip h3,#visit h3,.callcard p,.need__q,.oc b,.foot h2,.rv-sum"));
+  var once=[].slice.call(document.querySelectorAll(".sec__head > p,.hero__lede,.slip h3,#visit h3,.callcard p,.need__q,.foot h2,.rv-sum"));
   once.forEach(words);
   var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
   once.forEach(function(el){ob.observe(el)});
