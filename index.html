@@ -2010,6 +2010,21 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   .bay-side>.outcome{margin-top:auto}
 }
 @media (min-width:761px) and (max-width:1180px){.pt-num{flex-wrap:nowrap;gap:4px!important}.pt-num button{width:34px!important;height:34px!important;min-height:34px!important;font-size:.86rem!important}}
+
+/* More text motion: titles that change rise word by word from behind a mask, lines slide in; transform and clip only, never faded text */
+.pt-info h3.tx-re .tw,.need__out h2.tx-re .tw{overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.pt-info:not([hidden]) h3.tx-re .tw>span,.need__out h2.tx-re .tw>span{animation:tw-up .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(.1s + var(--i) * 70ms)}
+html.js .need__q.tx .tw>span{transition-delay:calc(2.1s + var(--i) * 60ms)}
+@keyframes tx-line{from{transform:translateY(14px);clip-path:inset(-40px -40px 100% -40px)}to{transform:none;clip-path:inset(-40px)}}
+.need__out>p,.need__out .need__acts{animation:tx-line .9s cubic-bezier(.2,.75,.2,1) both}
+.need__out>p{animation-delay:.3s}.need__out .need__acts{animation-delay:.45s}
+.pt-info:not([hidden]) .pt-steps li{animation:tx-line .7s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(.2s + var(--n,0) * 90ms)}
+.pt-info:not([hidden]) .pt-steps li:nth-child(2){--n:1}.pt-info:not([hidden]) .pt-steps li:nth-child(3){--n:2}
+.pt-info:not([hidden]) .tip{animation:tx-line .8s .45s cubic-bezier(.2,.75,.2,1) both}
+.lp.on dd{animation:tx-line .8s .35s cubic-bezier(.2,.75,.2,1) both}
+.faq__a p{transform:translateY(10px);transition:transform 1.2s var(--slow)}
+.open-q .faq__a p{transform:none}
+@media (prefers-reduced-motion:reduce){.need__out>p,.need__out .need__acts,.pt-info .pt-steps li,.pt-info .tip,.lp.on dd,.pt-info h3.tx-re .tw>span,.need__out h2.tx-re .tw>span{animation:none!important}.faq__a p{transform:none;transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if the car fails its inspection?", "acceptedAnswer": {"@type": "Answer", "text": "We tell you what failed. Have it fixed and checked again here within 14 days and there's no second inspection fee."}}, {"@type": "Question", "name": "How do I know if my car needs an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "Your rego renewal notice says whether you need one. You can check when your rego is due with Service NSW."}}, {"@type": "Question", "name": "How much is a pink or blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Call us on (02) 8798 5715 for the price."}}, {"@type": "Question", "name": "How long is a pink slip valid?", "acceptedAnswer": {"@type": "Answer", "text": "A pink slip report is valid for 6 months. A blue slip is valid for 42 days."}}, {"@type": "Question", "name": "Do you do pink slips for LPG and diesel cars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do pink slips for petrol, diesel and LPG vehicles."}}, {"@type": "Question", "name": "Do I need a pink slip or a blue slip?", "acceptedAnswer": {"@type": "Answer", "text": "Most light vehicles over five years old need a pink slip to renew rego. You need a blue slip if the rego expired more than three months ago, the car is from interstate or overseas, it has no plates, or it's a written-off vehicle approved for re-registration."}}, {"@type": "Question", "name": "What are your opening hours?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Friday 9am to 5pm, and Saturday 9am to 2pm. We're closed on Sunday."}}, {"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Call the workshop on (02) 8798 5715, or our mobile 0433 597 181, and tell us the car and what it needs."}}, {"@type": "Question", "name": "Do you service all makes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We service all makes. We're an independent workshop, not linked to any car maker."}}, {"@type": "Question", "name": "Will a logbook service here keep my new car warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Australian Consumer Law, a new car warranty can't be voided just because an independent workshop did the servicing, as long as it's done to the maker's specifications. Bring your logbook so the service can be recorded."}}, {"@type": "Question", "name": "Do you regas air con?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We do air con regas and repairs, for air con that blows warm or doesn't cool like it used to."}}]}</script>
 </head>
@@ -2623,7 +2638,7 @@ html[data-theme="dark"] .slip dt{color:#9aa3b5!important}
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=ae0c4886"></script>
+<script src="assets/site.js?v=90e2b90f"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=27659212" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>

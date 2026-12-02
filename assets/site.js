@@ -401,7 +401,7 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
  function pick(b){var k=b.dataset.k,a=A[k];if(!a)return;last=b;
   var ic=b.querySelector(".ni").outerHTML;
   out.innerHTML='<div class="need__top">'+ic+'<h2 tabindex="-1">'+a[1]+'</h2></div><p>'+a[2]+'</p><div class="need__acts">'+CALL+'<a class="btn btn--ghost" href="'+a[3]+'">'+a[4]+'</a></div><button type="button" class="need__back">Something else</button>';
-  out.hidden=false;box.classList.add("is-out");tiles.forEach(function(t){t.setAttribute("aria-expanded",t===b?"true":"false")});
+  if(window.txWords)window.txWords(out.querySelector("h2"));out.hidden=false;box.classList.add("is-out");tiles.forEach(function(t){t.setAttribute("aria-expanded",t===b?"true":"false")});
   out.querySelector("h2").focus({preventScroll:true});
   out.querySelector(".need__back").addEventListener("click",back);
   if(window.heroScene)window.heroScene(a[0]);
@@ -524,11 +524,12 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
    else if(c.nodeType===1){c.classList.add("tw");c.style.setProperty("--i",n++)}});
   el.classList.add("tx")}
  if(!reduce&&io){
-  var once=[].slice.call(document.querySelectorAll(".sec__head > p,.hero__lede,.slip h3,#visit h3,.callcard p"));
+  var once=[].slice.call(document.querySelectorAll(".sec__head > p,.hero__lede,.slip h3,#visit h3,.callcard p,.need__q,.oc b,.foot h2,.rv-sum"));
   once.forEach(words);
   var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
   once.forEach(function(el){ob.observe(el)});
-  [].slice.call(document.querySelectorAll(".sc__body h3,.lp-dash h3")).forEach(function(h){words(h);h.classList.add("tx-re")});
+  [].slice.call(document.querySelectorAll(".sc__body h3,.lp-dash h3,.pt-info h3")).forEach(function(h){words(h);h.classList.add("tx-re")});
+  window.txWords=function(h){if(h){words(h);h.classList.add("tx-re")}};
  }
  if(!io)return;
  var off=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("zz",!e.isIntersecting)})},{rootMargin:"120px 0px"});
