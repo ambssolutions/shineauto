@@ -535,7 +535,7 @@ html.is-closed .qbar a[href*="google.com/maps"] .ic,html.is-closed .qbar a[href*
 /* Wordmark as on the Shine uniform: stencil lettering, SHINE centred over AUTO REPAIRS, both the same size and one colour */
 html body .brand .brand__w.brand__w{display:grid!important;justify-items:center!important;text-align:center!important;gap:3px!important;line-height:1!important}
 html body .brand .brand__w.brand__w>b,html body .brand .brand__w.brand__w>small{font-family:"Stardos Stencil","Inter Tight",serif!important;font-weight:700!important;text-transform:uppercase;text-shadow:none!important;letter-spacing:.03em!important;margin:0!important;line-height:1!important;white-space:nowrap;-webkit-font-smoothing:antialiased}
-html body .head .brand .brand__w.brand__w>b,html body .head .brand .brand__w.brand__w>small{font-size:1.06rem!important;color:#0f2167!important}
+html body .head .brand .brand__w.brand__w>b,html body .head .brand .brand__w.brand__w>small{font-size:1.12rem!important;color:#0f2167!important;-webkit-text-stroke:.25px currentColor}
 html[data-theme="dark"] body .head .brand .brand__w.brand__w>b,html[data-theme="dark"] body .head .brand .brand__w.brand__w>small{color:#ece8df!important}
 html body .foot .brand .brand__w.brand__w>b,html body .foot .brand .brand__w.brand__w>small,html body footer .brand .brand__w.brand__w>b,html body footer .brand .brand__w.brand__w>small{font-size:1.25rem!important;color:#ece8df!important}
 @media (max-width:480px){html body .head .brand .brand__w.brand__w>b,html body .head .brand .brand__w.brand__w>small{font-size:.98rem!important}}
