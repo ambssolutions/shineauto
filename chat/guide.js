@@ -69,7 +69,7 @@
     });
     log.appendChild(box); scroll(log);
   }
-  var ASK = ["How much is a pink slip?", "Are you open on Saturday?", "Where are you?", "Is your work guaranteed?"];
+  var ASK = ["Do I need a pink slip to renew my rego?", "How long is a pink slip valid?", "What happens if my car fails the pink slip?", "Do I need a blue slip for a car from another state?", "Do you do defect clearances?", "Can I drive with the check engine light on?", "Does a logbook service here keep my new car warranty?", "How long does a car battery last?", "Can you fix my air con?", "How much is a pink slip?", "Are you open on Saturday?", "Where are you?"];
   function ask(q) {
     var f = document.querySelector(".ac-panel.on .ac-in") || document.querySelector(".ac-in"); if (!f) return;
     var i = f.querySelector("input"); i.value = q;
@@ -196,7 +196,7 @@
     });
   }, true);
   var css = ".sg-typing{display:flex;gap:4px;align-items:center;width:max-content}.sg-typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;animation:sg-b 1s infinite}.sg-typing i:nth-child(2){animation-delay:.15s}.sg-typing i:nth-child(3){animation-delay:.3s}@keyframes sg-b{0%,100%{opacity:.25;transform:none}50%{opacity:.8;transform:translateY(-2px)}}" +
-    ".sg-chips .ac-chip[disabled]{opacity:.45;cursor:default}.sg-chips .ac-chip.sg-picked{opacity:1;border-color:#d4141c;background:#fdecec;color:#ffffff}html[data-theme=dark] .sg-chips .ac-chip.sg-picked{background:#2a1316;color:#fff}" +
+    ".sg-chips .ac-chip[disabled]{opacity:.45;cursor:default}.sg-chips .ac-chip.sg-picked{opacity:1;border-color:#1d3a9e;background:#1d3a9e;color:#ffffff}html[data-theme=dark] .sg-chips .ac-chip.sg-picked{background:#1d3a9e;color:#fff}" +
     ".sg-tag{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}.sg-book{background:#fbd5d6;color:#6a080d}.sg-none{background:#dcf2e3;color:#1d6b3a}.sg-expert{background:#e3e9f7;color:#2a4f9c}" +
     "@media (prefers-reduced-motion:reduce){.sg-typing i{animation:none}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
