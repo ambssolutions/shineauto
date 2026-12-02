@@ -481,3 +481,20 @@ html[data-theme="dark"] .foot .brand__w b,html[data-theme="dark"] footer .brand_
 .foot .brand .lm-d,footer .brand .lm-d,html:not([data-theme="dark"]) .foot .brand .lm-d,html:not([data-theme="dark"]) footer .brand .lm-d{display:block!important}
 html .foot .brand__w b,html footer .brand__w b,html:not([data-theme="dark"]) .foot .brand__w b,html:not([data-theme="dark"]) footer .brand__w b{color:#6074c9!important}
 html .foot .brand__w small,html footer .brand__w small,html:not([data-theme="dark"]) .foot .brand__w small,html:not([data-theme="dark"]) footer .brand__w small{color:#ff4b45!important}
+
+/* Back to top in the footer */
+.totop{display:inline-flex!important;align-items:center;gap:8px;margin:0 auto 8px;padding:0 16px;min-height:40px!important;border-radius:999px;background:rgba(255,255,255,.08);color:#fff!important;text-decoration:none!important;font:600 .86rem/1 var(--sans)}
+.totop:hover{background:rgba(255,255,255,.16)}
+.totop svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.foot__small .totop{justify-self:center}
+
+/* Chat button: logo blue on every page; its border flashes red for a while to catch the eye */
+html:not(.drive) body .ac-launch{background:#1d3a9e!important;color:#fff!important}
+html:not(.drive) body .ac-launch:hover{background:#142c80!important}
+@keyframes ac-flash{0%,100%{box-shadow:0 0 0 2px #fff,0 8px 20px -10px rgba(10,20,60,.5)}50%{box-shadow:0 0 0 3px #ff4b45,0 8px 20px -10px rgba(10,20,60,.5)}}
+html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s ease-in-out 1s 14!important}
+@media (prefers-reduced-motion:reduce){html:not(.drive) body .ac-launch{animation:none!important}}
+/* Phone number button: logo blue */
+.head a.btn[href^="tel"]{background:#1d3a9e!important;color:#fff!important;border-color:#1d3a9e!important}
+.head a.btn[href^="tel"]:hover{background:#142c80!important}
+.qbar a[href^="tel"],.qbar a[href^="tel"]:visited{background:#fff!important;border-color:#fff!important;color:#15803d!important}
