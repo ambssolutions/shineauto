@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-<script>(function(){try{var t=localStorage.getItem("shine-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<script>(function(){try{localStorage.removeItem("shine-theme");var t=sessionStorage.getItem("shine-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pink slip checklist NSW: what's checked | Shine Auto Repairs</title>
@@ -218,8 +218,8 @@
 </script>
 <script>(function(){var b=document.querySelector(".theme-btn");if(!b)return;var r=document.documentElement;
 function paint(){var d=r.getAttribute("data-theme")==="dark";b.setAttribute("aria-pressed",String(d));b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")}
-b.addEventListener("click",function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("shine-theme",t)}catch(e){}paint()});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var s;try{s=localStorage.getItem("shine-theme")}catch(x){}if(!s){r.setAttribute("data-theme",e.matches?"dark":"light");paint()}});paint()})();</script>
+b.addEventListener("click",function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{sessionStorage.setItem("shine-theme",t)}catch(e){}paint()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var s;try{s=sessionStorage.getItem("shine-theme")}catch(x){}if(!s){r.setAttribute("data-theme",e.matches?"dark":"light");paint()}});paint()})();</script>
 <script>(function(){var pr=document.querySelector(".prose");if(!pr)return;
 var hs=[].slice.call(pr.querySelectorAll("h2"));if(hs.length>2){var t=document.createElement("nav");t.className="toc";t.setAttribute("aria-label","In this guide");
 var ol=document.createElement("ol");hs.forEach(function(h,i){if(!h.id)h.id="s"+(i+1);var li=document.createElement("li"),a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent;li.appendChild(a);ol.appendChild(li)});

@@ -431,8 +431,8 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
 (function(){var b=document.querySelector(".theme-btn");if(!b)return;var root=document.documentElement;
  function paint(){var d=root.getAttribute("data-theme")==="dark";b.setAttribute("aria-pressed",String(d));b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");
   var m=document.querySelector('meta[name="theme-color"]');}
- b.addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",t);try{localStorage.setItem("shine-theme",t)}catch(e){}paint()});
- matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var saved;try{saved=localStorage.getItem("shine-theme")}catch(x){}if(!saved){root.setAttribute("data-theme",e.matches?"dark":"light");paint()}});
+ b.addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",t);try{sessionStorage.setItem("shine-theme",t)}catch(e){}paint()});
+ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var saved;try{saved=sessionStorage.getItem("shine-theme")}catch(x){}if(!saved){root.setAttribute("data-theme",e.matches?"dark":"light");paint()}});
  paint();
 })();
 

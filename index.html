@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash&&!(history.scrollRestoration&&performance.getEntriesByType&&(performance.getEntriesByType("navigation")[0]||{}).type==="back_forward")){document.documentElement.classList.add("drive");addEventListener("load",function(){if(scrollY>80)document.documentElement.classList.remove("drive")})}}catch(e){}</script>
-<script>(function(){try{var t=localStorage.getItem("shine-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<script>(function(){try{localStorage.removeItem("shine-theme");var t=sessionStorage.getItem("shine-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -2696,7 +2696,7 @@ html:not(.drive) body:not(.ac-on) .ac-launch:not(:hover){animation:ac-flash 1.6s
   <a class="btn btn--ghost q-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Shine+Auto+Repairs+Warwick+Farm&amp;query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI" rel="noopener" aria-label="Directions to the workshop"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="q-t">Directions</span></a>
 </nav>
 
-<script src="assets/site.js?v=ce4b47c3"></script>
+<script src="assets/site.js?v=6ad1b332"></script>
 <!--chat--><script src="/chat/chat.js?v=ea4d8a04" data-index="/chat/chat-index.json?v=82470b63" data-label="Chat with us" data-langs="en" data-key="shineauto-chat" data-color="#b0101a" data-avoid=".qbar" defer></script><!--/chat-->
 <script src="/chat/guide.js?v=9666ce60" defer></script>
 <script>(function(){if(matchMedia("(max-width:760px)").matches){var c=document.querySelector('script[src*="chat.js"]');if(c){c.removeAttribute("data-nudge");c.removeAttribute("data-nudge-open")}}})();</script>
