@@ -246,7 +246,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  function fitBlur(){if(!blur||!body)return;var hr=hero.getBoundingClientRect(),w=0,top=1e9,bot=0;
   [].forEach.call(body.children,function(c){var r=c.getBoundingClientRect();if(!r.height)return;w=Math.max(w,r.width);top=Math.min(top,r.top);bot=Math.max(bot,r.bottom)});
   if(!w)return;var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;w/=z;top/=z;bot/=z;hr={width:hr.width/z,top:hr.top/z};var h=bot-top;blur.style.setProperty("--bw",Math.round(Math.min(hr.width*.75,w*.62+120))+"px");blur.style.setProperty("--bh",Math.round(h*.62+70)+"px");blur.style.setProperty("--by",Math.round(top-hr.top+h/2)+"px");}
- fitBlur();addEventListener("resize",fitBlur);addEventListener("load",fitBlur);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBlur);
+ requestAnimationFrame(function(){setTimeout(fitBlur,0)});addEventListener("resize",fitBlur);addEventListener("load",fitBlur);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBlur);
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce||imgs.length<2)return;
  function load(im){if(im&&im.dataset.src){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;im.removeAttribute("data-src");}}
  function ready(im){return !im||(im.complete&&im.naturalWidth)}
@@ -410,7 +410,7 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
 
 document.addEventListener("animationend",function(e){if(e.animationName==="suv-in"||e.animationName==="suv-in-m"||e.animationName==="suv-lane"||e.animationName==="suv-lane-m"){var r=document.documentElement;r.classList.remove("drive");r.classList.add("parked");setTimeout(function(){r.classList.remove("parked")},900)}});
 
-(function(){var run=document.querySelector(".rv-run"),track=run&&run.querySelector(".rv-track");if(!track)return;
+(window.requestIdleCallback||function(f){return setTimeout(f,1200)})(function(){var run=document.querySelector(".rv-run"),track=run&&run.querySelector(".rv-track");if(!track)return;
  var orig=[].slice.call(track.children),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,hold=false,vis=false,drag=null,glide=null,pos=0,lastT=0,pauseUntil=0;
  orig.forEach(function(c){var k=c.cloneNode(true);k.classList.add("rv-clone");k.setAttribute("aria-hidden","true");k.setAttribute("inert","");track.appendChild(k)});
  run.classList.add("rv-loop");
@@ -441,12 +441,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  run.addEventListener("click",function(e){if(Date.now()<pauseUntil-2000)e.preventDefault()},true);
  if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick()},{threshold:0}).observe(run);else vis=true;
  paint();kick();
-})();
-
-
-
-
-
+},{timeout:2500});
 (function(){var r=document.documentElement;function stop(){if(scrollY>40&&r.classList.contains("drive"))r.classList.remove("drive")}addEventListener("scroll",stop,{passive:true})})();
 
 (function(){var CLIPS=[];var bay=document.getElementById("bay3d");if(!bay||!CLIPS.length)return;

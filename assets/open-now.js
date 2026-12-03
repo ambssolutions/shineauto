@@ -16,9 +16,9 @@ var mt=0;new MutationObserver(function(){if(!document.documentElement.classList.
 ".cn-go{background:#1d3a9e;color:#fff}.cn-x{background:transparent;color:#4f5560;box-shadow:inset 0 0 0 1px #d9d8d3}"+
 "html[data-theme=dark] .cn{background:#16191e;color:#eef0f3}html[data-theme=dark] .cn h2{color:#fff}html[data-theme=dark] .cn p,html[data-theme=dark] .cn-x{color:#a6adb8}html[data-theme=dark] .cn-x{box-shadow:inset 0 0 0 1px #363b45}"+
 "@media (min-width:700px){.cn-wrap{place-items:center}.cn{margin-bottom:0}}";
-var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var cssOn=0;function addCss(){if(cssOn)return;cssOn=1;var st=document.createElement("style");st.textContent=css;document.head.appendChild(st)}
 function msg(){var n=now();return n?"We open "+next(n)+".":""}
-function show(a){var tel=/^tel:/.test(a.getAttribute("href")),back=document.activeElement;
+function show(a){addCss();var tel=/^tel:/.test(a.getAttribute("href")),back=document.activeElement;
  var w=document.createElement("div");w.className="cn-wrap";
  w.innerHTML='<div class="cn" role="dialog" aria-modal="true" aria-labelledby="cn-h"><h2 id="cn-h">We\'re closed now</h2><p>'+msg()+(tel?" You can still call.":" You can still get directions.")+'</p><div class="cn-acts"><a class="cn-go"></a><button type="button" class="cn-x">Not now</button></div></div>';
  var go=w.querySelector(".cn-go");go.href=a.href;go.textContent=tel?"Call anyway":"Open map";if(!tel){go.target="_blank";go.rel="noopener"}
