@@ -1,5 +1,4 @@
 window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x){return false}};
-/* Shine Auto Repairs: page behaviour (moved out of index.html to keep the page light) */
 (function(){
   var root=document.documentElement;
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,22 +13,18 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   }
   function addIn(el){el.classList.add("in")}
 
-  // Reveals: CSS scroll-driven where supported, observer fallback otherwise
   var hasSDA=window.CSS&&CSS.supports&&CSS.supports("animation-timeline: view()");
   if(!reduce&&!hasSDA&&hasIO){root.classList.add("io");$$(".rv").forEach(function(el){seen(el,addIn,0)})}
   seen($("#ps"),addIn,.3);
 
-  // Section headings rise in word by word (transform only, text stays in the DOM)
   if(!reduce&&hasIO){$$(".sec__head h2,.callcard h2").forEach(function(h){
     var ws=h.textContent.trim().split(/\s+/);
     h.innerHTML=ws.map(function(w,i){return '<span class="w" style="--i:'+i+'"><span>'+w.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+'</span></span>'}).join(" ");
     h.classList.add("split");seen(h,addIn,0)})}
-  // Header: dark while over the hero, light over the page
   var hero=$(".hero"),tick=false;
   function hdr(){tick=false;root.classList.add("lit")}
   addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(hdr)}},{passive:true});hdr();
 
-  // Menu
   var nav=$("#nav"),mb=$(".menu-btn",nav);
   function setMenu(o){nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",String(o));mb.setAttribute("aria-label",o?"Close menu":"Open menu")}
   mb.addEventListener("click",function(){setMenu(mb.getAttribute("aria-expanded")!=="true")});
@@ -38,12 +33,10 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   $$(".nav__links a",nav).forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);mb.focus()}});
 
-  // FAQ: slow native fold
   $$(".faq button").forEach(function(b){
     b.addEventListener("click",function(){var it=b.closest(".faq__item"),o=!it.classList.contains("open-q");it.classList.toggle("open-q",o);b.setAttribute("aria-expanded",String(o))});
   });
 
-  // Warning lights: one selected at a time, the first shown to start
   var panel=$("#lpanel"),lb=$$(".lbtn");
   function light(b,user){
     lb.forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
@@ -54,7 +47,6 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   lb.forEach(function(b){b.addEventListener("click",function(){light(b,!b.dataset.auto)})});
   if(lb.length)light(lb[0]);
 
-  // A moving indicator behind the chosen item in a list
   function indicator(list,sel){
     var ind=document.createElement("span");ind.className="ind";ind.setAttribute("aria-hidden","true");list.prepend(ind);list.classList.add("has-ind");
     function place(){var it=$(sel,list);if(!it)return;ind.style.width=it.offsetWidth+"px";ind.style.height=it.offsetHeight+"px";ind.style.transform="translate("+it.offsetLeft+"px,"+it.offsetTop+"px)"}
@@ -68,8 +60,6 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
       if(j!==null){e.preventDefault();j=(j+lb.length)%lb.length;light(lb[j]);placeL();lb[j].focus()}});
   });
 
-  // Services: one at a time like a status. Bars fill, then the next service slides to the centre.
-  // Previous / next / pause; keeps moving until paused with the button, rests while off screen; native sideways scroll, no autoplay under reduced motion.
   (function(){
     var car=$(".scar");if(!car)return;
     var tr=$(".sc-track",car),cards=$$(".sc",car),cnt=$(".sc-count b",car),play=$(".sc-play",car),bars=[],cur=0,prog=0,user=reduce,why={};
@@ -90,11 +80,9 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
       bars.forEach(function(b,k){b.classList.toggle("done",k<cur);b.classList.remove("on");b.setAttribute("aria-current",String(k===cur))});
       requestAnimationFrame(function(){requestAnimationFrame(function(){if(c0!==cards[cur])return;c0.classList.add("on");b0.classList.add("on")})});
       cnt.textContent=cur+1}
-    /* a slow eased glide between services (snap is paused while it runs) */
     function glide(x,done){if(reduce){tr.scrollLeft=x;if(done)done();return}cancelAnimationFrame(glide.r);var s0=tr.scrollLeft,d=x-s0,t0=0;tr.style.scrollSnapType="none";
       function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/950),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;tr.scrollLeft=s0+d*e;if(k<1)glide.r=requestAnimationFrame(st);else{if(done)done();tr.style.scrollSnapType=""}}
       glide.r=requestAnimationFrame(st)}
-    /* endless loop: past the last service it carries on to a copy of the first, then quietly swaps to the real one */
     function show(i,byUser){var prev=cur,wrapF=prev===n-1&&i===n,wrapB=prev===0&&i===-1;cur=(i+n)%n;clearTimeout(prog);prog=setTimeout(function(){prog=0},1300);
       if(wrapF||wrapB){var c=wrapF?tail:head;c.classList.add("on");tr.classList.add("wrapping");glide(centreOf(c),function(){tr.style.scrollSnapType="none";tr.scrollLeft=centre(cur);c.classList.remove("on");tr.classList.remove("wrapping")});}
       else glide(centre(cur));paint()}
@@ -107,7 +95,6 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
       var mid=tr.scrollLeft+tr.clientWidth/2,best=0,d=1e9;cards.forEach(function(c,k){var x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(x<d){d=x;best=k}});
       if(best!==cur){cur=best;paint()}})},{passive:true});
     document.addEventListener("visibilitychange",hold);
-    /* finger swipes: when the scrolling stops, glide to the nearest card */
     var settleT=0,touching=false;tr.addEventListener("touchstart",function(){touching=true;cancelAnimationFrame(glide.r)},{passive:true});
     tr.addEventListener("touchend",function(){touching=false},{passive:true});
     tr.addEventListener("scroll",function(){if(prog||touching)return;clearTimeout(settleT);settleT=setTimeout(function(){if(prog||touching)return;var mid=tr.scrollLeft+tr.clientWidth/2;if(Math.abs(tail.offsetLeft+tail.offsetWidth/2-mid)<tail.offsetWidth/2){tr.style.scrollSnapType="none";tr.scrollLeft+=centre(0)-centreOf(tail);cur=0;paint();tr.style.scrollSnapType="";return}if(Math.abs(head.offsetLeft+head.offsetWidth/2-mid)<head.offsetWidth/2){tr.style.scrollSnapType="none";tr.scrollLeft+=centre(n-1)-centreOf(head);cur=n-1;paint();tr.style.scrollSnapType="";return}var x=centre(cur);if(Math.abs(tr.scrollLeft-x)>2){prog=setTimeout(function(){prog=0},1200);glide(x)}},140)},{passive:true});
@@ -118,25 +105,19 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   })();
 
 
-  // 3D bay: the drag cue goes once the car has been turned
   var stage=$(".bay-stage");stage.addEventListener("pointerdown",function(){stage.classList.add("dragged")});stage.addEventListener("keydown",function(e){if(/Arrow/.test(e.key))stage.classList.add("dragged")});
 
-  // Steps draw in, the rating needle sweeps once
   seen($(".steps"),addIn,.35);seen($(".b-rate"),addIn,.5);
 
-  // Soft pointer light on cards (laptops only)
   if(matchMedia("(hover:hover) and (pointer:fine)").matches)$$(".lift").forEach(function(c){var raf=0,ev;c.addEventListener("pointermove",function(e){ev=e;if(!raf)raf=requestAnimationFrame(function(){raf=0;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(ev.clientX-r.left)+"px");c.style.setProperty("--my",(ev.clientY-r.top)+"px")})})});
 
-  // Nav: mark the section in view
   if(hasIO){var links={};$$(".nav__links a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
     var navIO=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(a)a.classList.toggle("on",e.isIntersecting)})},{rootMargin:"-45% 0px -50% 0px"});
     Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)navIO.observe(el)})}
 
-  // Phone quick bar: hidden while the hero is on screen
   if(hasIO){new IntersectionObserver(function(es){root.classList.toggle("past-hero",es[0].intersectionRatio<0.2)},{threshold:[0,0.2,0.4]}).observe(hero)}
   else root.classList.add("past-hero");
 
-  // Rego lookup: plate and state in, the car and a slip guide out
   if($("#rego"))(function(){
   var form=$("#rego"),inp=$("#rego-plate"),st=$("#rego-state"),badge=$("#rego-badge"),go=$("#rego-go"),out=$("#rego-out");
   var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -152,7 +133,6 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   function say(html){out.innerHTML='<div class="rres rres--msg">'+html+'</div>'}
   function clearSlips(){["slip-pink","slip-blue"].forEach(function(id){$("#"+id).classList.remove("is-car")});$("#slip-verdict").hidden=true}
   st.addEventListener("change",function(){if(reduce){badge.textContent=st.value;return}badge.classList.remove("flip");void badge.offsetWidth;badge.classList.add("flip");setTimeout(function(){badge.textContent=st.value},180)});
-  // Placeholder types out example plates until the visitor starts
   if(!reduce){var EX=["ABC12D","SHINE1","YOUR REGO"],wi=0,ci=0,del=false,tw=null;
     var step=function(){if(document.activeElement===inp||inp.value||root.classList.contains("past-hero")){tw=setTimeout(step,800);return}
       var w=EX[wi];ci+=del?-1:1;inp.placeholder=w.slice(0,ci)||" ";
@@ -222,13 +202,11 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   });
 
   })();
-  // Open now, in Sydney time. Hours: Mon to Fri 9 to 5, Sat 9 to 2, Sun closed. Shared by the hero and the hours card.
   var H={0:null,1:[540,1020],2:[540,1020],3:[540,1020],4:[540,1020],5:[540,1020],6:[540,840]};
   var NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   window.SHINE_HOURS=function(){return {H:H,now:sydney(),fmt:fmt}};
   function fmt(m){var h=Math.floor(m/60),mm=m%60,s=h>=12?"pm":"am",h12=h%12||12;return h12+(mm?":"+String(mm).padStart(2,"0"):"")+s}
   function sydney(){
-    /* Sydney time without Intl (slow on phones): AEST +10, AEDT +11 from the first Sunday in October 2am to the first Sunday in April 3am */
     var now=Date.now(),y=new Date(now).getUTCFullYear();
     function firstSun(m){var d=new Date(Date.UTC(y,m,1));return 1+(7-d.getUTCDay())%7}
     var dstEnd=Date.UTC(y,3,firstSun(3)-1,16),dstStart=Date.UTC(y,9,firstSun(9)-1,16);
@@ -251,7 +229,6 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
   update();setInterval(function(){if(!document.hidden)update()},60000);
 })();
 
-/* Ask Shine: open the website assistant with the visitor's question */
 (function(){var f=document.getElementById("askbox");if(!f)return;
 f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim();
  if(!window.SITE_CHAT_OPEN){location.href="tel:+61287985715";return;}
@@ -264,10 +241,8 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
   f.q.value="";})();
 });})();
 
-/* Hero scenes: crossfade every 6s once the roller door has opened; pause off screen; none under reduced motion */
 (function(){var box=document.getElementById("heroShow");if(!box)return;var imgs=[].slice.call(box.querySelectorAll("img")),dots=[].slice.call(document.querySelectorAll(".hero__dots i"));
  var hero=box.parentNode,body=hero.querySelector(".hero__body"),blur=document.getElementById("heroBlur"),bl=blur?[].slice.call(blur.querySelectorAll("img")):[];
- /* fit the blurred area to the text block */
  function fitBlur(){if(!blur||!body)return;var hr=hero.getBoundingClientRect(),w=0,top=1e9,bot=0;
   [].forEach.call(body.children,function(c){var r=c.getBoundingClientRect();if(!r.height)return;w=Math.max(w,r.width);top=Math.min(top,r.top);bot=Math.max(bot,r.bottom)});
   if(!w)return;var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;w/=z;top/=z;bot/=z;hr={width:hr.width/z,top:hr.top/z};var h=bot-top;blur.style.setProperty("--bw",Math.round(Math.min(hr.width*.75,w*.62+120))+"px");blur.style.setProperty("--bh",Math.round(h*.62+70)+"px");blur.style.setProperty("--by",Math.round(top-hr.top+h/2)+"px");}
@@ -285,7 +260,6 @@ f.addEventListener("submit",function(e){e.preventDefault();var q=f.q.value.trim(
  if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;},{threshold:.15}).observe(box);
 })();
 
-/* Hero: what does your car need? A tap swaps the tiles for the answer and the next step; the scene behind changes to match */
 window.niInline=function(root){[].forEach.call((root||document).querySelectorAll("svg.ni"),function(sv){var u=sv.querySelector("use");if(!u)return;var id=(u.getAttribute("href")||"").slice(1),sy=document.getElementById(id);if(!sy)return;sv.setAttribute("viewBox",sy.getAttribute("viewBox"));sv.innerHTML=sy.innerHTML;sv.classList.add(id.replace("ni-","ni--"))})};
 (function(){var box=document.getElementById("need");if(!box)return;
  window.niInline(box);
@@ -321,7 +295,6 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
   bar4.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setPill(t.dataset.p)});
   box.appendChild(bar);box.appendChild(bar4);box.appendChild(bar2);bar.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setLook(t.dataset.l)});bar2.addEventListener("click",function(e){var t=e.target.closest("button");if(t)setIcon(t.dataset.c)})}
  setLook(cur);setIcon(ic);setPill(pc);
- /* Other hero features to compare (?feature=icons|slip|board|reviews) */
  var CALLB=CALL,MAPS="https://www.google.com/maps/search/?api=1&query=Shine+Auto+Repairs+Warwick+Farm&query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI";
  var FEATS=["icons","services","slip","board","reviews"],ft=(location.search.match(/[?&]feature=([a-z]+)/)||[])[1],panels={};if(FEATS.indexOf(ft)<0)ft="icons";
  function el(c,html){var d=document.createElement("div");d.className="hf "+c;d.innerHTML=html;return d}
@@ -411,7 +384,6 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
  box.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("is-out"))back()});
 })();
 
-/* Warning lights: step to the next light every 7s (phones and laptops) while the panel is on screen; a tap holds it for 15s */
 (function(){var sec=document.querySelector(".lights");if(!sec)return;var btns=[].slice.call(sec.querySelectorAll(".lbtn")),list=sec.querySelector(".list");
  if(!btns.length||!list||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  var mq=matchMedia("all"),bar=document.createElement("div");bar.className="lprog";bar.setAttribute("aria-hidden","true");bar.innerHTML="<i></i>";list.parentNode.insertBefore(bar,list.nextSibling);
@@ -428,7 +400,6 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
 
 
 
-/* Theme button */
 (function(){var b=document.querySelector(".theme-btn");if(!b)return;var root=document.documentElement;
  function paint(){var d=root.getAttribute("data-theme")==="dark";b.setAttribute("aria-pressed",String(d));b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");
   var m=document.querySelector('meta[name="theme-color"]');}
@@ -437,10 +408,8 @@ window.niInline=function(root){[].forEach.call((root||document).querySelectorAll
  paint();
 })();
 
-/* The SUV parks: once the drive-in ends, swap back to the still wheels */
 document.addEventListener("animationend",function(e){if(e.animationName==="suv-in"||e.animationName==="suv-in-m"||e.animationName==="suv-lane"||e.animationName==="suv-lane-m"){var r=document.documentElement;r.classList.remove("drive");r.classList.add("parked");setTimeout(function(){r.classList.remove("parked")},900)}});
 
-/* Reviews: move one review at a time every 4.5s while on screen; pause on hover or focus; previous / next always work */
 (function(){var run=document.querySelector(".rv-run"),track=run&&run.querySelector(".rv-track");if(!track)return;
  var orig=[].slice.call(track.children),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,hold=false,vis=false,drag=null,glide=null,pos=0,lastT=0,pauseUntil=0;
  orig.forEach(function(c){var k=c.cloneNode(true);k.classList.add("rv-clone");k.setAttribute("aria-hidden","true");k.setAttribute("inert","");track.appendChild(k)});
@@ -478,11 +447,8 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
 
 
 
-/* If the visitor scrolls during the drive-in, skip straight to the parked button */
 (function(){var r=document.documentElement;function stop(){if(scrollY>40&&r.classList.contains("drive"))r.classList.remove("drive")}addEventListener("scroll",stop,{passive:true})})();
 
-/* Pink slip clips: list the checks that have a real clip in assets/video/ps-<check>.mp4 (and .webm, optional poster from the photo).
-   Until a clip is listed here, that check shows its photo. Example: var CLIPS=["tyres","brakes"]; */
 (function(){var CLIPS=[];var bay=document.getElementById("bay3d");if(!bay||!CLIPS.length)return;
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,stage=bay.querySelector(".ps-scene");
  CLIPS.forEach(function(n){var im=stage.querySelector('img[data-pt="'+n+'"]');if(!im)return;var v=document.createElement("video");
@@ -493,7 +459,6 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  new MutationObserver(sync).observe(stage,{subtree:true,attributes:true,attributeFilter:["class"]});sync();
 })();
 
-/* Pink slip: Delta-style live diagram. Each check lists its steps; the mechanic does them in order, the current step is highlighted. */
 (function(){var bay=document.getElementById("bay3d"),lw=document.getElementById("lw");if(!bay||!lw)return;
  var stage=bay.querySelector(".lw-stage"),keys=[].slice.call(bay.querySelectorAll(".pt-num [data-pt]")),again=bay.querySelector(".pt-again"),man=lw.querySelector(".lw-man"),hl=lw.querySelector(".lw-hl");
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,cur=0,step=0,vis=false,paused=false,hold=0,timer=0,walkT=0,lastX=860,STEP_MS=2800;
@@ -529,7 +494,6 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  else{new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;vis=true;go();setTimeout(function(){if(!tapped)tour(function(){pick(0)})},2300)}},{threshold:.35}).observe(stage);new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v===vis)return;vis=v;if(vis&&started)restart()},{threshold:0,rootMargin:"-12% 0px -12% 0px"}).observe(bay)}
 })();
 
-/* Chat: the address in the chat contact card links to Google Maps */
 (function(){var M="https://www.google.com/maps/search/?api=1&query=Shine+Auto+Repairs+Warwick+Farm&query_place_id=ChIJ-YbkfgOVEmsRFlQ4039uDYI";
  function fix(n){if(!n.querySelectorAll)return;[].forEach.call(n.querySelectorAll(".ac-note"),function(d){if(d.dataset.map||d.textContent.indexOf("\uD83D\uDCCD")!==0)return;d.dataset.map=1;var t=d.textContent.replace(/^\uD83D\uDCCD\s*/,"");d.textContent="\uD83D\uDCCD ";var a=document.createElement("a");a.href=M;a.target="_blank";a.rel="noopener";a.textContent=t;a.style.color="inherit";a.style.textDecoration="underline";d.appendChild(a)})}
  new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,fix)})}).observe(document.body,{childList:true,subtree:true})})();
@@ -569,7 +533,6 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  function flip(){var p=!t.classList.contains("paused");t.classList.toggle("paused",p);b.setAttribute("aria-pressed",String(p));b.textContent=p?"Play the moving brand logos":"Pause the moving brand logos"}
  b.addEventListener("click",function(e){e.stopPropagation();flip()});t.addEventListener("click",flip);t.insertBefore(b,t.firstChild)})();
 
-/* Services: other layouts to compare (?svc=carousel|grid|tabs|stack); preview switcher with ?options */
 (function(){var sec=document.getElementById("services");if(!sec)return;var car=sec.querySelector(".scar");if(!car)return;
  var STY=["carousel","grid","tabs","stack"],cur=(location.search.match(/[?&]svc=([a-z]+)/)||[])[1],opt=/[?&]options/.test(location.search);if(STY.indexOf(cur)<0)cur="carousel";
  if(cur==="carousel"&&!opt)return;
@@ -605,7 +568,6 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  set(cur);
 })();
 
-/* Phones: keep the hero clear of the bottom bar */
 (function(){var h=document.querySelector(".hero"),need=document.getElementById("need");if(!h||!need)return;
  function top(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
  function bottom(){var b=0;[].forEach.call(h.querySelectorAll(".hero__body > *"),function(e){if(e.offsetParent===null)return;b=Math.max(b,top(e)+e.offsetHeight)});return b}

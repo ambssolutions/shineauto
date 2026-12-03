@@ -1,5 +1,3 @@
-/* Phone buttons look muted outside opening hours (Sydney time) to encourage calls while the workshop is open.
-   They still work. Hours: Mon to Fri 9am to 5pm, Sat 9am to 2pm, Sun closed (same as the hours card, FAQ and JSON-LD). */
 (function(){var H={0:null,1:[540,1020],2:[540,1020],3:[540,1020],4:[540,1020],5:[540,1020],6:[540,840]};
 var D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function now(){try{var p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
@@ -11,7 +9,6 @@ function set(){var n=now();if(!n||n.d<0)return;var h=H[n.d],open=!!(h&&n.m>=h[0]
 set();setInterval(set,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)set()});
 var mt=0;new MutationObserver(function(){if(!document.documentElement.classList.contains("is-closed"))return;clearTimeout(mt);mt=setTimeout(set,300)}).observe(document.body||document.documentElement,{childList:true,subtree:true});
 
-/* Outside hours: a tap on Call or Directions first says we're closed, then lets the visitor carry on */
 (function(){var css=".cn-wrap{position:fixed;inset:0;z-index:600;display:grid;place-items:end center;padding:16px;background:rgba(8,12,28,.45)}"+
 ".cn{width:min(380px,100%);margin-bottom:calc(16px + env(safe-area-inset-bottom));padding:20px 18px 16px;border-radius:22px;background:#fff;color:#15171c;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);text-align:center;font:400 1rem/1.5 Inter,system-ui,sans-serif}"+
 ".cn h2{margin:0 0 4px;font:800 1.15rem/1.25 'Inter Tight',Inter,system-ui,sans-serif;color:#0f2167}.cn p{margin:0 0 14px;color:#4f5560}"+

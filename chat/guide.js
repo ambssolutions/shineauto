@@ -1,6 +1,3 @@
-/* Shine chat: a guided "Help me choose" flow, added on top of the shared chat engine (chat.js stays untouched).
-   It asks what the visitor needs, one follow-up question, then suggests: book it, not needed yet, or check with our expert.
-   Facts only from the website. Booking is by phone. */
 (function () {
   var TEL = "tel:+61287985715", MOBILE = "tel:+61433597181";
   var BOOK = { t: "Call to book (02) 8798 5715", h: TEL };
@@ -114,7 +111,6 @@
     setTimeout(function () { if (!log.querySelector(".ac-me")) step(log, "start"); }, 500);
   }
 
-  /* Day-aware opening hours: "open tomorrow?", "open now?", "closing time today?", "open Saturday?" */
   var DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   var HRS = [null, [9, 17], [9, 17], [9, 17], [9, 17], [9, 17], [9, 14]];
   function fmt(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? "pm" : "am"); }
@@ -156,7 +152,6 @@
     });
   }, true);
 
-  /* Voice: say what went wrong instead of failing silently (the shared engine only reports a blocked mic) */
   (function () {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || !SR.prototype || SR.prototype.__sg) return;
     var MSG = {
@@ -180,7 +175,6 @@
     SR.prototype.__sg = 1;
   })();
 
-  /* Voice: ask for the microphone first, so the browser always shows its Allow prompt */
   var micOK = false;
   function botSay(m) { var log = document.querySelector(".ac-panel.on .ac-log") || document.querySelector(".ac-log"); if (!log) return; log.dataset.sg = "1"; log.appendChild(el("div", "ac-m ac-bot", m)); scroll(log); }
   document.addEventListener("click", function (e) {
