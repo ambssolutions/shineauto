@@ -471,18 +471,18 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
   var ms=c.ms||1300;man.style.transitionDuration=ms+"ms";if(lastX!==c.x&&!reduce){lw.classList.add("walk");clearTimeout(walkT);walkT=setTimeout(function(){lw.classList.remove("walk")},ms)}
   man.style.transform="translate("+c.x+"px,332px) scale(1.25)";lastX=c.x}
  function showStep(){var id=keys[cur].dataset.pt,list=bay.querySelectorAll('.pt-info[data-pt="'+id+'"] .pt-steps li');
-  [].forEach.call(list,function(li,n){li.classList.toggle("on",n===step);li.classList.toggle("done",n<step)});pose(S[id][step]);CUN.forEach(function(n){lw.classList.remove("cu-"+n)});lw.classList.remove("cu-go");void lw.getBoundingClientRect();lw.classList.add("cu-"+CU[id][step],"cu-go");
+  [].forEach.call(list,function(li,n){li.classList.toggle("on",n===step);li.classList.toggle("done",n<step)});var c=S[id][step],wk=(lastX!==c.x&&!reduce)?1300:0;extra=wk;pose(c);CUN.forEach(function(n){lw.classList.remove("cu-"+n)});lw.classList.remove("cu-go");clearTimeout(cuT);var cn="cu-"+CU[id][step];cuT=setTimeout(function(){void lw.getBoundingClientRect();lw.classList.add(cn,"cu-go")},wk);
   var li=list[step];lw.setAttribute("aria-label","Animated drawing: the mechanic doing step "+(step+1)+" of the "+keys[cur].getAttribute("aria-label").replace(/^Check \d+: /,"").toLowerCase()+" check: "+(li?li.textContent:""))}
- var TT=[],tapped=0;function untour(){TT.forEach(clearTimeout);TT=[];lw.classList.remove("tour")}
+ var TT=[],tapped=0,extra=0,cuT=0;function untour(){TT.forEach(clearTimeout);TT=[];lw.classList.remove("tour")}
  function tour(done){untour();lw.classList.add("tour");lw.setAttribute("aria-label","Animated drawing: the mechanic walks around the car before starting the checks");
   [[0,{x:700,f:-1,t:"clip",a:"clip",ms:1600}],[3000,{x:132,f:-1,a:"low",ms:3800}],[7600,{x:132,f:1,t:"torch",a:"low",ms:400}],[8900,{x:640,f:1,t:"clip",a:"clip",ms:3400}],[13300,0]].forEach(function(s){TT.push(setTimeout(function(){if(!s[1]){untour();done();return}var c=s[1];c.h=[0,0,0,0,0];pose(c)},s[0]))})}
  function pick(i){untour();cur=(i+keys.length)%keys.length;step=0;var id=keys[cur].dataset.pt;
   keys.forEach(function(k,n){k.setAttribute("aria-pressed",String(n===cur))});
   [].forEach.call(bay.querySelectorAll(".pt-info"),function(d){d.hidden=d.dataset.pt!==id});
-  bay.style.setProperty("--chk",(S[id].length*STEP_MS/1000)+"s");showStep();restart()}
+  var lx=lastX,wt=0;S[id].forEach(function(s){if(s.x!==lx)wt+=1300;lx=s.x});bay.style.setProperty("--chk",((S[id].length*STEP_MS+(reduce?0:wt))/1000)+"s");showStep();restart()}
  function restart(){clearTimeout(timer);bay.classList.remove("auto");if(reduce||paused||!vis)return;void bay.offsetWidth;bay.classList.add("auto");tick()}
  function tick(){clearTimeout(timer);timer=setTimeout(function(){if(paused||!vis||document.hidden)return tick();var n=S[keys[cur].dataset.pt].length;
-  if(step<n-1){step++;showStep();tick()}else if(Date.now()>hold)pick(cur+1);else tick()},STEP_MS)}
+  if(step<n-1){step++;showStep();tick()}else if(Date.now()>hold)pick(cur+1);else tick()},STEP_MS+extra)}
  keys.forEach(function(k,n){k.addEventListener("click",function(){tapped=1;hold=Date.now()+S[k.dataset.pt].length*STEP_MS+1200;pick(n)})});
  if(again)again.addEventListener("click",function(){tapped=0;lw.classList.remove("in");lastX=860;man.style.transform="translate(860px,332px)";paused=false;stage.classList.remove("is-paused");lw.classList.remove("paused");bay.classList.remove("hold");
   setTimeout(function(){go();setTimeout(function(){if(!tapped)tour(function(){pick(0)})},2300)},60)});
