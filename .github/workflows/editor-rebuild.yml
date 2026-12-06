@@ -1,0 +1,35 @@
+name: Rebuild after editor changes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editor-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.event_name != 'push' || startsWith(github.event.head_commit.message, 'Editor source:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build the pages from the editor's content
+        run: python3 site-src/build.py
+      - name: Commit and push
+        run: |
+          git config user.name "Shine website editor"
+          git config user.email "326922634+ambssolutions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then git commit --allow-empty -m "Website editor: publish"; else git commit -m "Website editor: publish"; fi
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main || exit 1
+          done
+          exit 1

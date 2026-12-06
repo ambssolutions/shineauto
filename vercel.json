@@ -128,5 +128,6 @@
       "destination": "/",
       "permanent": false
     }
-  ]
+  ],
+  "ignoreCommand": "git log -1 --pretty=%s | grep -q '^Editor source:' && exit 0 || exit 1"
 }

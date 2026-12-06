@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Shine Editor</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stardos-stencil-700.woff2" crossorigin>
+<style>
+@font-face{font-family:"Stardos Stencil";font-weight:700;font-display:swap;src:url(/assets/fonts/stardos-stencil-700.woff2) format("woff2")}
+:root{--navy:#0f2167;--red:#d4141c;--redt:#b0101a;--ink:#15192a;--mut:#5b6272;--bg:#eef1f6;--card:#fff;--line:#dfe3ec;--soft:#f6f8fb;--ok:#1d7a3a;--warn:#9a5b00;--bad:#b0101a;--emb-bg:linear-gradient(#fff,#f5f7fb);--emb-line:#e2e6ee;--emb-sh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(15,33,103,.07);--btn:#1d3a9e}
+@media (prefers-color-scheme:dark){:root{--ink:#e9ecf3;--mut:#a4abbb;--bg:#0b1020;--card:#141a2e;--line:#273050;--soft:#11172a;--emb-bg:linear-gradient(#182038,#131a2f);--emb-line:#28314f;--emb-sh:0 1px 0 rgba(255,255,255,.05) inset,0 2px 6px rgba(0,0,0,.35);--ok:#5fcf86;--warn:#f0b35a;--bad:#ff7a7f}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--btn)}
+@media (prefers-color-scheme:dark){a{color:#9db2ff}}
+.hide{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand img{height:28px;width:auto}
+.brand b{font:700 15px/1 "Stardos Stencil",serif;letter-spacing:.03em;display:block;text-align:center}
+.brand small{font:700 11px/1.2 "Stardos Stencil",serif;letter-spacing:.03em;display:block;text-align:center}
+@media (prefers-color-scheme:dark){.brand{color:#ece8df}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--emb-bg);box-shadow:var(--emb-sh);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:#b9c3dc}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff;box-shadow:0 2px 8px rgba(29,58,158,.25)}
+.btn.primary:hover{background:#16307f}
+.btn.danger{color:var(--bad)}
+.btn.small{min-height:32px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #6a86ff;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.emb{background:var(--emb-bg);border:1px solid var(--emb-line);box-shadow:var(--emb-sh);border-radius:14px}
+#login,#invite{min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{width:min(420px,100%);display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 10px 30px rgba(15,33,103,.08)}
+.box h1{margin:0;font-size:20px;text-align:center}
+.box p{margin:0;color:var(--mut);text-align:center}
+label{display:grid;gap:5px;font-weight:600;font-size:13px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=time],select,textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-weight:400;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.msg{min-height:20px;font-size:14px;text-align:center}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.pw{position:relative}.pw input{padding-right:44px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--mut);padding:6px}
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+#side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+#side .brand{padding:6px 8px 14px}
+.grp{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:10px;background:none;cursor:pointer;text-align:left;font-weight:600;color:var(--ink)}
+.nav:hover{background:var(--soft)}
+.nav.on{background:var(--emb-bg);border-color:var(--emb-line);box-shadow:var(--emb-sh);color:var(--navy)}
+@media (prefers-color-scheme:dark){.nav.on{color:#fff}}
+a.nav{text-decoration:none}
+.nav svg{width:18px;height:18px;flex:none;opacity:.8}
+.side-foot{margin-top:auto;padding:10px 8px;font-size:13px;color:var(--mut);display:grid;gap:8px}
+main{min-width:0;padding:22px 26px 120px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{margin:0;font-size:22px;flex:1;min-width:200px}
+.sub{color:var(--mut);margin:-10px 0 18px}
+#mob{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:grid;gap:6px;padding:16px;cursor:pointer;text-align:left;border:1px solid var(--emb-line);background:var(--emb-bg);box-shadow:var(--emb-sh);border-radius:14px}
+.tile:hover{border-color:#b9c3dc}
+.tile b{display:flex;align-items:center;gap:8px;font-size:15px}
+.tile b svg{width:20px;height:20px;color:var(--navy)}
+@media (prefers-color-scheme:dark){.tile b svg{color:#9db2ff}}
+.tile span{color:var(--mut);font-size:13px}
+.hello{margin:0 0 18px;font-size:15px;color:var(--mut)}
+.search{display:flex;gap:8px;margin-bottom:14px}
+.search input{max-width:420px}
+.sec{margin:0 0 22px}
+.sec>h3{margin:0 0 10px;font-size:16px}
+.item{display:grid;gap:6px;padding:12px 14px;margin-bottom:8px}
+.item .lab{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.item .lab i{font-style:normal;color:var(--warn);text-transform:none;letter-spacing:0}
+.ce{min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);outline:none;white-space:pre-wrap}
+.ce:focus{border-color:#6a86ff;background:var(--card)}
+.ce.h{font-weight:700;font-size:16px}
+.item.changed{border-color:#e8c35a;box-shadow:0 0 0 2px rgba(232,195,90,.25)}
+.pair{display:grid;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hours{display:grid;gap:8px}
+.hrow{display:grid;grid-template-columns:120px 110px 1fr 1fr;gap:10px;align-items:center}
+.hrow label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.note{padding:12px 14px;border-radius:12px;background:var(--emb-bg);border:1px solid var(--emb-line);box-shadow:var(--emb-sh);color:var(--mut);font-size:14px;margin-bottom:14px}
+.note b{color:var(--ink)}
+.note.warn b{color:var(--warn)}
+#bar{position:fixed;left:240px;right:0;bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 26px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,33,103,.08);z-index:20}
+#bar .cnt{flex:1;font-weight:600}
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px}
+.row .w{flex:1;min-width:200px}
+.row .w b{display:block}
+.row .w span{color:var(--mut);font-size:13px}
+.row select{width:auto;min-width:130px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
+.diff{display:grid;gap:6px;margin-top:8px}
+.diff .k{font-size:12px;font-weight:700;color:var(--mut)}
+del{background:rgba(212,20,28,.12);color:var(--bad);text-decoration:line-through}
+ins{background:rgba(232,195,90,.35);text-decoration:none}
+table.lv{border-collapse:collapse;width:100%;font-size:14px}
+table.lv th,table.lv td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+table.lv td.c,table.lv th.c{text-align:center}
+.qa{display:grid;gap:8px;padding:14px;margin-bottom:10px}
+.qa .acts{display:flex;gap:8px;justify-content:flex-end}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(980px,96vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,12,28,.55)}
+.dlg{display:grid;gap:12px;padding:18px}
+.dlg h3{margin:0}
+.pv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pv-frame{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pv-wrap{display:flex;justify-content:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media (max-width:1023px){#app{grid-template-columns:1fr}#side{display:none}#mob{display:flex;position:sticky;top:0;z-index:15;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}#bar{left:0;padding:10px 14px}main{padding:16px 14px 130px}.grid2{grid-template-columns:1fr}.hrow{grid-template-columns:1fr 1fr}.hrow>label:first-child{grid-column:1/-1}}
+#goSheet .list .nav{border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="login" class="hide">
+  <form class="box" id="loginForm">
+    <div style="display:flex;justify-content:center"><span class="brand"><img src="/assets/logo-mark.svg" alt=""><span><b>SHINE</b><small>AUTO REPAIRS</small></span></span></div>
+    <h1>Website editor</h1>
+    <p>Sign in to change your website.</p>
+    <label>Email<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<span class="pw"><input type="password" name="password" autocomplete="current-password" required><button type="button" aria-label="Show password" data-eye>👁</button></span></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </form>
+</div>
+<div id="invite" class="hide">
+  <form class="box" id="inviteForm">
+    <div style="display:flex;justify-content:center"><span class="brand"><img src="/assets/logo-mark.svg" alt=""><span><b>SHINE</b><small>AUTO REPAIRS</small></span></span></div>
+    <h1 id="invH">Welcome</h1>
+    <p id="invP">Choose a password to finish setting up your sign-in.</p>
+    <label>Password (at least 10 characters)<span class="pw"><input type="password" name="password" minlength="10" autocomplete="new-password" required><button type="button" aria-label="Show password" data-eye>👁</button></span></label>
+    <button class="btn primary" type="submit">Save password and sign in</button>
+    <div class="msg" id="invMsg" role="status"></div>
+  </form>
+</div>
+<div id="app" class="hide">
+  <aside id="side"></aside>
+  <div>
+    <div id="mob"><span class="brand"><img src="/assets/logo-mark.svg" alt=""><span><b>SHINE</b><small>AUTO REPAIRS</small></span></span><button class="btn small" id="goBtn">Go to ▾</button></div>
+    <main id="main"></main>
+  </div>
+  <div id="bar" class="hide"><span class="cnt" id="barCnt"></span><button class="btn" id="btnPreview">Preview</button><button class="btn" id="btnDiscard">Discard</button><button class="btn primary" id="btnPublish">Review &amp; publish</button></div>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<script>
+(function(){
+var SB="https://buotlsnwzhrueloonove.supabase.co",KEY="sb_publishable_BfyS30Mw6Oz7bClvp6uA2A_Qq3YC3cB",SK="shine-ed-session";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var ICO={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',wording:'<path d="M4 6h16M4 12h10M4 18h13"/>',services:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',business:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',editors:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',site:'<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'};
+var ico=function(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICO[k]||"")+'</svg>'};
+var MENU=[["Your website",[["home","Home","home",""],["wording","Homepage wording","wording","wording"],["services","Services","services","services"],["faq","Common questions","faq","faq"]]],["Business",[["business","Hours and contact","business","business"],["chat","Chat answers","chat","chat"]]],["Settings",[["history","History and undo","history","history"],["editors","People and levels","editors","owner"]]]];
+var SECN={top:"Top of the page",lights:"Warning lights",services:"Services",inspect:"Pink slip checks",slips:"Pink slip or blue slip",reviews:"Reviews",visit:"Hours and address",faq:"Common questions",footer:"Footer"};
+var TAGN={h1:"Main heading",h2:"Section heading",h3:"Heading",h4:"Small heading",p:"Text",li:"List item",dt:"Label",dd:"Text",figcaption:"Caption"};
+var PARTN={wording:"Homepage wording",business:"Hours and contact",faq:"Common questions",services:"Services",chat:"Chat answers",photos:"Photos",guides:"Guides",design:"Colours and look",history:"History and undo",leads:"Leads",visitors:"Visitors",seo:"Google search",health:"Site health"};
+var READY=["wording","business","faq","services","chat","history"];
+var S={sess:null,me:null,data:null,head:"",edits:{},site:null,chat:null,view:"home"};
+function sess(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
+function keep(s){S.sess=s;try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch(e){}}
+async function auth(path,body){var r=await fetch(SB+"/auth/v1/"+path,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});var j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(j.error_description||j.msg||"Sign-in failed");return j}
+async function token(){var s=S.sess||sess();if(!s)return null;if(Date.now()/1000>s.expires_at-60){try{var j=await auth("token?grant_type=refresh_token",{refresh_token:s.refresh_token});keep({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+j.expires_in});s=S.sess}catch(e){keep(null);return null}}return s.access_token}
+async function api(action,body){var t=await token();var r=await fetch("/api/ed",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},t?{Authorization:"Bearer "+t}:{}),body:JSON.stringify(Object.assign({action:action},body||{}))});var j=await r.json().catch(function(){return{error:"The server didn't answer properly."}});if(r.status===401){keep(null);show("login");}if(!r.ok||j.error)throw new Error(j.error||("Error "+r.status));return j}
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
+function show(w){["login","invite","app"].forEach(function(id){$("#"+id).classList.toggle("hide",id!==w)})}
+$$("[data-eye]").forEach(function(b){b.addEventListener("click",function(){var i=b.parentNode.querySelector("input");i.type=i.type==="password"?"text":"password";b.setAttribute("aria-label",i.type==="password"?"Show password":"Hide password")})});
+$("#loginForm").addEventListener("submit",async function(e){e.preventDefault();var f=e.target,m=$("#loginMsg");m.className="msg";m.textContent="Signing in…";try{var j=await auth("token?grant_type=password",{email:f.email.value.trim(),password:f.password.value});keep({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+j.expires_in});f.password.value="";await start()}catch(err){m.className="msg bad";m.textContent=/invalid/i.test(err.message)?"That email and password don't match.":err.message}});
+function can(p){return S.me&&(S.me.role==="owner"||S.me.areas.indexOf(p)>=0)}
+function side(){var h='<span class="brand"><img src="/assets/logo-mark.svg" alt=""><span><b>SHINE</b><small>AUTO REPAIRS</small></span></span>';MENU.forEach(function(g){var items=g[1].filter(function(it){return !it[3]||(it[3]==="owner"?S.me.role==="owner":can(it[3]))});if(!items.length)return;h+='<div class="grp">'+g[0]+'</div>';items.forEach(function(it){h+='<button class="nav'+(S.view===it[0]?" on":"")+'" data-go="'+it[0]+'">'+ico(it[2])+esc(it[1])+'</button>'})});h+='<a class="nav" href="/" target="_blank" rel="noopener">'+ico("site")+'View website</a><div class="side-foot"><span>'+esc(S.me.name||S.me.email)+' · '+esc({owner:"Owner",editor:"Staff",writer:"Writer"}[S.me.role]||S.me.role)+'</span><button class="btn small" id="signOut">Sign out</button></div>';$("#side").innerHTML=h}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){e.preventDefault();if($("#dlg").open)$("#dlg").close();go(g.getAttribute("data-go"))}if(e.target.id==="signOut"){keep(null);location.reload()}});
+$("#goBtn").addEventListener("click",function(){var h='<h3>Go to</h3><div class="list" id="goSheet">';MENU.forEach(function(g){g[1].forEach(function(it){if(!it[3]||(it[3]==="owner"?S.me.role==="owner":can(it[3])))h+='<button class="nav'+(S.view===it[0]?" on":"")+'" data-go="'+it[0]+'">'+ico(it[2])+esc(it[1])+'</button>'})});h+='<a class="nav" href="/" target="_blank" rel="noopener">'+ico("site")+'View website</a><button class="btn" id="signOut">Sign out</button></div>';dlg(h)});
+function dlg(h){$("#dlgBody").innerHTML=h+'<div style="display:flex;justify-content:flex-end"><button class="btn" data-close>Close</button></div>';var d=$("#dlg");if(!d.open)d.showModal()}
+$("#dlg").addEventListener("click",function(e){if(e.target.closest("[data-close]")||e.target.id==="dlg")$("#dlg").close()});
+function go(v){S.view=v;side();var f={home:vHome,wording:vWording,services:vServices,faq:vFaq,business:vBusiness,chat:vChat,history:vHistory,editors:vEditors}[v]||vHome;f();window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
+function head(t,sub,extra){return '<div class="top"><h2>'+esc(t)+'</h2>'+(extra||"")+'</div>'+(sub?'<p class="sub">'+sub+'</p>':"")}
+function vHome(){var hr=new Date().getHours(),g=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";var h=head(g+(S.me.name?", "+S.me.name.split(" ")[0]:""),"")+'<p class="hello">What would you like to change today?</p><div class="tiles">';var T={wording:["Homepage wording","Headings and text on every section of the homepage."],services:["Services","The eight service cards: name and description."],faq:["Common questions","Questions and answers near the bottom of the homepage."],business:["Hours and contact","Opening hours, phone numbers, address and Google rating. Changes everywhere at once."],chat:["Chat answers","What the website's chat helper says when customers ask."],history:["History and undo","Every change, who made it, and undo."],editors:["People and levels","Invite staff, choose what each level can change."]};MENU.forEach(function(gr){gr[1].forEach(function(it){if(it[0]==="home")return;if(it[3]&&!(it[3]==="owner"?S.me.role==="owner":can(it[3])))return;var x=T[it[0]];h+='<button class="tile" data-go="'+it[0]+'"><b>'+ico(it[2])+esc(x[0])+'</b><span>'+esc(x[1])+'</span></button>'})});h+='</div>';var later=["photos","guides","design","leads","visitors","seo","health"].filter(can);if(later.length)h+='<div class="note" style="margin-top:18px"><b>Coming next:</b> '+later.map(function(p){return PARTN[p]}).join(", ")+'.</div>';$("#main").innerHTML=h}
+function orig(k){return S.data.home[k]}
+function cur(k){return k in S.edits?S.edits[k]:orig(k)}
+function itemHtml(k,lab){var t=tagOf(k);var isH=/^h\d/.test(t);var v=cur(k);return '<div class="item emb'+(k in S.edits?" changed":"")+'" data-k="'+esc(k)+'"><div class="lab"><span>'+esc(lab||TAGN[t]||t)+'</span>'+(k in S.edits?'<i>Changed · <button class="btn small" data-revert="'+esc(k)+'">Undo</button></i>':"")+'</div>'+(k==="top.h1"?'<input type="text" class="h1in" value="'+esc(v)+'"><span style="font-size:12px;color:var(--mut)">Words in {curly brackets} stay together on one line.</span>':'<div class="ce'+(isH?" h":"")+'" contenteditable="true" spellcheck="true">'+v+'</div>')+'</div>'}
+function bindItems(root){$$(".item[data-k]",root).forEach(function(el){var k=el.getAttribute("data-k");var ce=$(".ce",el)||$(".h1in",el);ce.addEventListener("input",function(){var v=ce.tagName==="INPUT"?ce.value:ce.innerHTML;if(v===orig(k))delete S.edits[k];else S.edits[k]=v;el.classList.toggle("changed",k in S.edits);bar()});ce.addEventListener("paste",function(e){e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t)})})}
+document.addEventListener("click",function(e){var r=e.target.closest("[data-revert]");if(!r)return;var k=r.getAttribute("data-revert");delete S.edits[k];bar();go(S.view)});
+function keysOf(f){return Object.keys(S.data.home).filter(f)}
+function vWording(){var q=(S.q||"").toLowerCase();var h=head("Homepage wording","Click any text to change it. Changes are kept here until you press Review &amp; publish.")+'<div class="search"><input type="text" id="q" placeholder="Search the wording" value="'+esc(S.q||"")+'"></div>';var groups={};keysOf(function(k){var s=k.split(".")[0];return s!=="faq"&&s!=="services"}).forEach(function(k){var s=k==="top.h1"?"top":k.split(".")[0];if(q&&String(cur(k)).replace(/<[^>]+>/g,"").toLowerCase().indexOf(q)<0)return;(groups[s]=groups[s]||[]).push(k)});var order=["top","lights","inspect","slips","reviews","visit","footer"];if(S.data.home["top.h1"])groups.top=(groups.top||[]).filter(function(k){return k!=="top.h1"}),(!q||S.data.home["top.h1"].toLowerCase().indexOf(q)>=0)&&groups.top.unshift("top.h1");order.forEach(function(s){if(!groups[s]||!groups[s].length)return;h+='<div class="sec"><h3>'+esc(SECN[s]||s)+'</h3>'+groups[s].map(function(k){return itemHtml(k,k==="top.h1"?"Main heading":null)}).join("")+'</div>'});$("#main").innerHTML=h;bindItems($("#main"));$("#q").addEventListener("input",function(e){S.q=e.target.value;var p=e.target.selectionStart;vWording();var i=$("#q");i.focus();i.setSelectionRange(p,p)})}
+function vServices(){var ks=keysOf(function(k){return k.indexOf("services.")===0});var h=head("Services","The service cards on the homepage. Each card has a name and a short description.");var hs=ks.filter(function(k){return /\.h2/.test(k)||/services\.p1$/.test(k)});h+='<div class="sec"><h3>Section heading</h3>'+hs.map(function(k){return itemHtml(k,/\.h2/.test(k)?"Section heading":"Intro")}).join("")+'</div>';var h3=ks.filter(function(k){return /\.h3\d+$/.test(k)});var ps=ks.filter(function(k){return /\.p\d+$/.test(k)&&!/services\.p1$/.test(k)});h3.forEach(function(k,i){h+='<div class="sec"><h3>Card '+(i+1)+'</h3><div class="pair">'+itemHtml(k,"Service name")+(ps[i]?itemHtml(ps[i],"Description"):"")+'</div></div>'});$("#main").innerHTML=h;bindItems($("#main"))}
+function vFaq(){var ks=keysOf(function(k){return k.indexOf("faq.")===0});var h=head("Common questions","The questions and answers near the bottom of the homepage. Google also reads these, and they update together.");var h2=ks.filter(function(k){return /\.h2/.test(k)});h+=h2.map(function(k){return itemHtml(k,"Section heading")}).join("");var ns=ks.filter(function(k){return /^faq\.q\d+$/.test(k)}).map(function(k){return +k.slice(5)}).sort(function(a,b){return a-b});ns.forEach(function(n,i){h+='<div class="sec"><h3>Question '+(i+1)+'</h3><div class="pair">'+itemHtml("faq.q"+n,"Question")+(S.data.home["faq.a"+n]!=null?itemHtml("faq.a"+n,"Answer"):"")+'</div></div>'});$("#main").innerHTML=h;bindItems($("#main"))}
+var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function m2t(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+function t2m(t){var p=String(t).split(":");return +p[0]*60+(+p[1]||0)}
+function siteNow(){return S.site||S.data.site}
+function vBusiness(){var s=siteNow();var h=head("Hours and contact","These details appear in many places: the top of the page, the hours card, the footer, the questions, the guides, the chat and Google's data. Change them here and they change everywhere.");h+='<div class="grid2"><div class="card"><h3 style="margin-top:0">Phone and address</h3><div style="display:grid;gap:12px"><label>Workshop phone<input type="tel" data-f="phone" value="'+esc(s.phone)+'"></label><label>Mobile<input type="tel" data-f="mobile" value="'+esc(s.mobile)+'"></label><label>Street<input type="text" data-f="street" value="'+esc(s.street)+'"></label><label>Suburb, state and postcode<input type="text" data-f="suburb" value="'+esc(s.suburb)+'"></label></div></div><div class="card"><h3 style="margin-top:0">Google rating</h3><div style="display:grid;gap:12px"><label>Stars (for example 4.7)<input type="text" data-r="value" value="'+esc(s.rating.value)+'"></label><label>Number of reviews<input type="text" data-r="count" value="'+esc(s.rating.count)+'"></label><label>How many are five stars<input type="text" data-r="five" value="'+esc(s.rating.five)+'"></label><label>As at (date)<input type="text" data-r="asat" value="'+esc(s.rating.asat)+'"></label></div></div></div><div class="card" style="margin-top:14px"><h3 style="margin-top:0">Opening hours</h3><div class="hours">';[1,2,3,4,5,6,0].forEach(function(d){var v=s.hours[String(d)];h+='<div class="hrow" data-d="'+d+'"><label>'+DN[d]+'</label><label><input type="checkbox" data-open'+(v?" checked":"")+'> Open</label><label>Opens<input type="time" data-o value="'+(v?m2t(v[0]):"09:00")+'"'+(v?"":" disabled")+'></label><label>Closes<input type="time" data-c value="'+(v?m2t(v[1]):"17:00")+'"'+(v?"":" disabled")+'></label></div>'});h+='</div></div><div class="note warn" style="margin-top:14px"><b>After changing hours:</b> also check the chat answers that talk about days or times (Chat answers, search "Saturday" or "Sunday"), as some are written in everyday words.</div>';$("#main").innerHTML=h;var upd=function(){var n=JSON.parse(JSON.stringify(siteNow()));$$("[data-f]").forEach(function(i){n[i.getAttribute("data-f")]=i.value.trim()});$$("[data-r]").forEach(function(i){n.rating[i.getAttribute("data-r")]=i.value.trim()});$$(".hrow").forEach(function(r){var d=r.getAttribute("data-d"),op=$("[data-open]",r).checked;$("[data-o]",r).disabled=!op;$("[data-c]",r).disabled=!op;n.hours[d]=op?[t2m($("[data-o]",r).value),t2m($("[data-c]",r).value)]:null});S.site=JSON.stringify(n)===JSON.stringify(S.data.site)?null:n;bar()};$$("#main input").forEach(function(i){i.addEventListener("input",upd);i.addEventListener("change",upd)})}
+function chatNow(){return S.chat||S.data.chat}
+function vChat(){var c=chatNow(),qa=c.qa||[];var q=(S.cq||"").toLowerCase();var h=head("Chat answers","Your own answers for the chat helper. When a customer's question matches, it replies with your answer word for word.",'<button class="btn" id="qaAdd">+ Add an answer</button>')+'<div class="search"><input type="text" id="cq" placeholder="Search the answers" value="'+esc(S.cq||"")+'"></div>';qa.forEach(function(x,i){var txt=(x.q+" "+x.a+" "+(x.also||[]).join(" ")).toLowerCase();if(q&&txt.indexOf(q)<0)return;h+='<div class="qa emb" data-i="'+i+'"><label>Question<input type="text" data-q value="'+esc(x.q)+'"></label><label>Answer<textarea data-a>'+esc(x.a)+'</textarea></label><label>Other ways people ask (one per line)<textarea data-also style="min-height:60px">'+esc((x.also||[]).join("\n"))+'</textarea></label><div class="acts"><button class="btn small danger" data-del="'+i+'">Delete</button></div></div>'});$("#main").innerHTML=h;var put=function(){var n=JSON.parse(JSON.stringify(chatNow()));$$(".qa[data-i]").forEach(function(el){var i=+el.getAttribute("data-i");n.qa[i].q=$("[data-q]",el).value;n.qa[i].a=$("[data-a]",el).value;n.qa[i].also=$("[data-also]",el).value.split("\n").map(function(s){return s.trim()}).filter(Boolean)});S.chat=JSON.stringify(n)===JSON.stringify(S.data.chat)?null:n;bar()};$$(".qa input,.qa textarea").forEach(function(i){i.addEventListener("input",put)});$$("[data-del]").forEach(function(b){b.addEventListener("click",function(){if(!confirm("Delete this answer?"))return;var n=JSON.parse(JSON.stringify(chatNow()));n.qa.splice(+b.getAttribute("data-del"),1);S.chat=n;bar();vChat()})});$("#qaAdd").addEventListener("click",function(){var n=JSON.parse(JSON.stringify(chatNow()));n.qa.unshift({id:"own_"+Date.now().toString(36),q:"",a:"",also:[]});S.chat=n;S.cq="";bar();vChat();var f=$(".qa [data-q]");if(f)f.focus()});$("#cq").addEventListener("input",function(e){S.cq=e.target.value;var p=e.target.selectionStart;vChat();var i=$("#cq");i.focus();i.setSelectionRange(p,p)})}
+function count(){return Object.keys(S.edits).length+(S.site?1:0)+(S.chat?1:0)}
+function bar(){var n=count();$("#bar").classList.toggle("hide",!n);$("#barCnt").textContent=n+(n===1?" change not published yet":" changes not published yet")}
+$("#btnDiscard").addEventListener("click",function(){if(!confirm("Throw away all changes you haven't published?"))return;S.edits={};S.site=null;S.chat=null;bar();go(S.view)});
+function plain(s){return String(s==null?"":s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&nbsp;/g," ")}
+function wdiff(a,b){a=plain(a).split(/(\s+)/);b=plain(b).split(/(\s+)/);var n=a.length,m=b.length,L=[];for(var i=0;i<=n;i++){L[i]=[];for(var j=0;j<=m;j++)L[i][j]=0}for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);var o="";i=0;j=0;while(i<n&&j<m){if(a[i]===b[j]){o+=esc(a[i]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){o+="<del>"+esc(a[i])+"</del>";i++}else{o+="<ins>"+esc(b[j])+"</ins>";j++}}while(i<n)o+="<del>"+esc(a[i++])+"</del>";while(j<m)o+="<ins>"+esc(b[j++])+"</ins>";return o}
+function tagOf(k){var m=(k.split(".")[1]||"").match(/^(h\d|[a-z]+)\d*$/);return m?m[1]:""}
+function keyName(k){if(k==="top.h1")return"Top of the page · Main heading";var m=k.match(/^faq\.([qa])(\d+)$/);if(m)return"Common questions · "+(m[1]==="q"?"Question":"Answer");var s=k.split(".")[0];return (SECN[s]||s)+" · "+(TAGN[tagOf(k)]||tagOf(k))}
+function hoursText(hh){return [1,2,3,4,5,6,0].map(function(d){var v=hh[String(d)];return DN[d].slice(0,3)+" "+(v?m2t(v[0])+"–"+m2t(v[1]):"closed")}).join(", ")}
+function siteDiff(a,b){var o=[];["phone","mobile","street","suburb"].forEach(function(k){if(a[k]!==b[k])o.push('<div class="k">'+{phone:"Workshop phone",mobile:"Mobile",street:"Street",suburb:"Suburb"}[k]+'</div><div>'+wdiff(a[k],b[k])+'</div>')});if(JSON.stringify(a.hours)!==JSON.stringify(b.hours))o.push('<div class="k">Opening hours</div><div>'+wdiff(hoursText(a.hours),hoursText(b.hours))+'</div>');if(JSON.stringify(a.rating)!==JSON.stringify(b.rating))o.push('<div class="k">Google rating</div><div>'+wdiff(a.rating.value+" from "+a.rating.count+" reviews, "+a.rating.five+" five stars, as at "+a.rating.asat,b.rating.value+" from "+b.rating.count+" reviews, "+b.rating.five+" five stars, as at "+b.rating.asat)+'</div>');return o.join("")}
+function chatDiff(a,b){var o=[],ma={};(a.qa||[]).forEach(function(x){ma[x.id]=x});(b.qa||[]).forEach(function(x){var y=ma[x.id];if(!y)o.push('<div class="k">New answer</div><div><ins>'+esc(x.q)+" · "+esc(x.a)+'</ins></div>');else if(JSON.stringify(x)!==JSON.stringify(y))o.push('<div class="k">'+esc(y.q)+'</div><div>'+wdiff(y.q+" · "+y.a+" · "+(y.also||[]).join(", "),x.q+" · "+x.a+" · "+(x.also||[]).join(", "))+'</div>');delete ma[x.id]});Object.keys(ma).forEach(function(id){o.push('<div class="k">Deleted answer</div><div><del>'+esc(ma[id].q)+'</del></div>')});return o.join("")}
+$("#btnPublish").addEventListener("click",function(){var h='<h3>Review and publish</h3><p style="margin:0;color:var(--mut)">Struck-through red is removed, yellow is new.</p><div class="diff">';Object.keys(S.edits).forEach(function(k){h+='<div class="k">'+esc(keyName(k))+'</div><div>'+wdiff(orig(k),S.edits[k])+'</div>'});if(S.site)h+=siteDiff(S.data.site,S.site);if(S.chat)h+=chatDiff(S.data.chat,S.chat);h+='</div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="pvFromReview">Preview</button><button class="btn primary" id="doPublish">Publish now</button></div><div class="msg" id="pubMsg"></div>';dlg(h);$("#doPublish").addEventListener("click",publish);$("#pvFromReview").addEventListener("click",preview)});
+async function publish(){var b=$("#doPublish"),m=$("#pubMsg");b.disabled=true;m.className="msg";m.textContent="Publishing…";var body={};if(Object.keys(S.edits).length){body.home={};Object.keys(S.edits).forEach(function(k){body.home[k]={was:orig(k),now:S.edits[k]}})}if(S.site)body.site={was:S.data.site,now:S.site};if(S.chat)body.chat={was:S.data.chat,now:S.chat};try{var r=await api("save",body);if(r.clash){m.className="msg bad";m.textContent="Someone else changed the same part a moment ago. Reload to see their change, then make yours again.";b.disabled=false;return}S.edits={};S.site=null;S.chat=null;await loadData();bar();$("#dlg").close();toast("Published. The website updates in about 2 minutes.");go(S.view)}catch(e){m.className="msg bad";m.textContent=e.message;b.disabled=false}}
+async function preview(){var h='<div class="pv-bar"><h3 style="flex:1">Preview (not published yet)</h3><button class="btn small" data-w="390">Phone</button><button class="btn small" data-w="820">Tablet</button><button class="btn small" data-w="100%">Laptop</button></div><div class="pv-wrap"><iframe class="pv-frame" id="pvF" title="Preview"></iframe></div><p style="margin:0;color:var(--mut);font-size:13px">Shows your wording changes on the homepage. Hours and contact changes show after publishing.</p>';dlg(h);try{var r=await api("master");var t=r.html;Object.keys(S.edits).forEach(function(k){if(k==="top.h1")return;var fq=k.match(/^faq\.q(\d+)$/);if(fq){t=t.replace(new RegExp('(<button type="button" id="q'+fq[1]+'"[^>]*>)([\\s\\S]*?)(<span class="pm")'),function(a,b,c,d){return b+S.edits[k]+d});return}var re=new RegExp('(<(\\w+)\\b[^>]*\\sdata-ed="'+k.replace(/\./g,"\\.")+'"[^>]*>)');var mm=t.match(re);if(!mm)return;var a=mm.index+mm[1].length,tag=mm[2],depth=1,pat=new RegExp("<(/?)"+tag+"\\b[^>]*?(/?)>","gi"),x;pat.lastIndex=a;while((x=pat.exec(t))){if(x[2])continue;depth+=x[1]?-1:1;if(!depth){t=t.slice(0,a)+S.edits[k]+t.slice(x.index);break}}});t=t.replace("<head>",'<head><base href="'+location.origin+'/">');$("#pvF").srcdoc=t}catch(e){toast(e.message)}$$("[data-w]").forEach(function(b){b.addEventListener("click",function(){var w=b.getAttribute("data-w");$("#pvF").style.width=w==="100%"?"100%":w+"px"})})}
+$("#btnPreview").addEventListener("click",preview);
+async function vHistory(){$("#main").innerHTML=head("History and undo","Every change made in the editor. Open one to see what changed, or undo it.")+'<div class="list" id="hl">Loading…</div>';try{var r=await api("history");$("#hl").innerHTML=r.items.length?r.items.map(function(x){var by=(x.msg.match(/\(by ([^)]+)\)$/)||[])[1]||"";return '<div class="row emb"><div class="w"><b>'+esc(x.msg.replace(/^Editor source: /,"").replace(/\s*\(by [^)]+\)$/,""))+'</b><span>'+esc(new Date(x.at).toLocaleString("en-AU",{dateStyle:"medium",timeStyle:"short"}))+(by?" · "+esc(by):"")+'</span></div><button class="btn small" data-hx="'+x.sha+'">What changed</button>'+(/^Editor source:/.test(x.msg)?'<button class="btn small" data-undo="'+x.sha+'">Undo</button>':"")+'</div>'}).join(""):"No changes yet."}catch(e){$("#hl").textContent=e.message}}
+document.addEventListener("click",async function(e){var b=e.target.closest("[data-hx]");if(b){dlg("<h3>Loading…</h3>");try{var d=await api("detail",{sha:b.getAttribute("data-hx")});var h='<h3>'+esc(d.msg.replace(/^Editor source: /,""))+'</h3><div class="diff">';d.items.forEach(function(it){if(it.file==="home")h+='<div class="k">'+esc(keyName(it.key))+'</div><div>'+wdiff(it.was||"",it.now||"")+'</div>';else if(it.file==="site")h+=siteDiff(it.was,it.now);else if(it.file==="chat")h+=chatDiff(it.was,it.now)});h+=(d.items.length?"":"<p>No content changes in this one.</p>")+'</div>';dlg(h)}catch(err){dlg("<h3>"+esc(err.message)+"</h3>")}}var u=e.target.closest("[data-undo]");if(u){if(!confirm("Undo this change? The website goes back to how those parts were before it."))return;u.disabled=true;try{var r=await api("undo",{sha:u.getAttribute("data-undo")});toast(r.ok?"Undone. The website updates in about 2 minutes.":r.error);await loadData();vHistory()}catch(err){toast(err.message);u.disabled=false}}});
+async function vEditors(){var h=head("People and levels","Invite people to the editor and choose what each level can change.")+'<div class="card"><h3 style="margin-top:0">Invite someone</h3><form id="invF" class="grid2" style="align-items:end"><label>Name<input type="text" name="name" required></label><label>Email<input type="email" name="email" required></label><label>Level<select name="role"><option value="editor">Staff</option><option value="writer">Writer</option><option value="owner">Owner (everything)</option></select></label><button class="btn primary" type="submit">Make invite link</button></form><div id="invOut"></div></div><h3>Who can edit</h3><div class="list" id="ppl">Loading…</div><h3 style="margin-top:22px">Levels: what each one can change</h3><div class="card" id="lvl">Loading…</div>';$("#main").innerHTML=h;$("#invF").addEventListener("submit",async function(e){e.preventDefault();var f=e.target;try{var r=await api("invite",{name:f.name.value.trim(),email:f.email.value.trim(),role:f.role.value});var link=location.origin+"/admin#invite="+r.token;$("#invOut").innerHTML='<div class="note" style="margin-top:12px"><b>Send this private link to '+esc(f.name.value)+'.</b> It works once and lasts 7 days.<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input type="text" readonly value="'+esc(link)+'" style="flex:1;min-width:220px"><button class="btn small" type="button" id="cpLink">Copy link</button><a class="btn small" href="mailto:'+esc(f.email.value)+'?subject='+encodeURIComponent("Your sign-in for the Shine website editor")+'&body='+encodeURIComponent("Hi "+f.name.value+",\n\nHere's your link to set up your sign-in for the Shine Auto Repairs website editor. It works once and lasts 7 days:\n\n"+link+"\n")+'">Email it</a></div></div>';$("#cpLink").addEventListener("click",function(){navigator.clipboard.writeText(link).then(function(){toast("Link copied")})});f.reset();loadPeople()}catch(err){toast(err.message)}});loadPeople()}
+async function loadPeople(){try{var r=await api("editors");var RN={owner:"Owner",editor:"Staff",writer:"Writer"};$("#ppl").innerHTML=r.people.map(function(p){var st=p.accepted_at?'<span class="tag ok">Joined</span>':(p.link_expires&&new Date(p.link_expires)>new Date()?'<span class="tag warn">Invited</span>':'<span class="tag">Link expired</span>');var me=p.email===S.me.email;return '<div class="row emb"><div class="w"><b>'+esc(p.name||p.email)+(me?" (you)":"")+'</b><span>'+esc(p.email)+'</span></div>'+st+(me?'<span class="tag">'+RN[p.role]+'</span>':'<select data-role="'+esc(p.email)+'">'+["owner","editor","writer"].map(function(x){return '<option value="'+x+'"'+(p.role===x?" selected":"")+'>'+RN[x]+'</option>'}).join("")+'</select><button class="btn small danger" data-rm="'+esc(p.email)+'">Remove</button>')+'</div>'}).join("");$$("[data-role]").forEach(function(s){s.addEventListener("change",async function(){try{await api("role",{email:s.getAttribute("data-role"),role:s.value});toast("Level changed")}catch(e){toast(e.message)}})});$$("[data-rm]").forEach(function(b){b.addEventListener("click",async function(){if(!confirm("Remove "+b.getAttribute("data-rm")+"? Their sign-in stops working."))return;try{await api("remove",{email:b.getAttribute("data-rm")});loadPeople()}catch(e){toast(e.message)}})});var L={};r.levels.forEach(function(l){L[l.role]=l.areas});var parts=Object.keys(PARTN);var t='<table class="lv"><thead><tr><th>Part of the editor</th><th class="c">Owner</th><th class="c">Staff</th><th class="c">Writer</th></tr></thead><tbody>';parts.forEach(function(p){t+='<tr><td>'+esc(PARTN[p])+(READY.indexOf(p)<0?' <span class="tag">coming</span>':"")+'</td><td class="c">✓</td>'+["editor","writer"].map(function(lv){return '<td class="c"><input type="checkbox" data-lv="'+lv+'" data-p="'+p+'"'+((L[lv]||[]).indexOf(p)>=0?" checked":"")+' aria-label="'+esc(PARTN[p])+' for '+(lv==="editor"?"Staff":"Writer")+'"></td>'}).join("")+'</tr>'});t+='<tr><td>People and levels</td><td class="c">✓</td><td class="c">Only owners</td><td class="c">Only owners</td></tr></tbody></table><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn primary" id="saveLv">Save levels</button></div>';$("#lvl").innerHTML=t;$("#saveLv").addEventListener("click",async function(){try{for(var lv of ["editor","writer"])await api("level",{role:lv,areas:$$('[data-lv="'+lv+'"]').filter(function(c){return c.checked}).map(function(c){return c.getAttribute("data-p")})});toast("Levels saved")}catch(e){toast(e.message)}})}catch(e){$("#ppl").textContent=e.message}}
+async function loadData(){var r=await api("load");S.data=r;S.head=r.head}
+async function start(){show("app");$("#main").innerHTML="<p>Loading…</p>";try{S.me=await api("me");await loadData();side();var v=(location.hash||"").slice(1);go(["home","wording","services","faq","business","chat","history","editors"].indexOf(v)>=0?v:"home")}catch(e){if(!S.sess){show("login")}else $("#main").innerHTML='<div class="note warn"><b>Can\'t open the editor:</b> '+esc(e.message)+'</div><button class="btn" id="signOut">Sign out</button>'}}
+window.addEventListener("beforeunload",function(e){if(count()){e.preventDefault();e.returnValue=""}});
+var inv=(location.hash.match(/invite=([0-9a-f]+)/)||[])[1];
+if(inv){show("invite");api("invite-info",{token:inv}).then(function(r){var i=r.invite;if(!i){$("#invH").textContent="This link has been used";$("#invP").textContent="Sign in instead, or ask for a new link.";$("#inviteForm button[type=submit]").textContent="Go to sign in";$("#inviteForm input").closest("label").classList.add("hide");$("#inviteForm").onsubmit=function(e){e.preventDefault();location.href="/admin"};return}$("#invH").textContent="Welcome"+(i.name?", "+i.name.split(" ")[0]:"");$("#invP").textContent=(i.expired?"This link has expired. Ask for a new one.":"You've been invited to edit the Shine Auto Repairs website as "+({owner:"an owner",editor:"staff",writer:"a writer"}[i.role])+". Choose a password for "+i.email+".")}).catch(function(e){$("#invMsg").className="msg bad";$("#invMsg").textContent=e.message});$("#inviteForm").addEventListener("submit",async function(e){if(e.defaultPrevented)return;e.preventDefault();var m=$("#invMsg"),pw=e.target.password.value;m.className="msg";m.textContent="Saving…";try{var r=await api("invite-accept",{token:inv,password:pw});var j=await auth("token?grant_type=password",{email:r.email,password:pw});keep({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+j.expires_in});history.replaceState(null,"","/admin");start()}catch(err){m.className="msg bad";m.textContent=err.message}})}
+else if(sess()){S.sess=sess();start()}else show("login");
+})();
+</script>
+</body>
+
+</html>

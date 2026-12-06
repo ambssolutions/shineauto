@@ -217,6 +217,26 @@ def structured(t, b):
     return t
 
 
+def faq_apply(t, words):
+    for k, v in words.items():
+        m = re.match(r"faq\.q(\d+)$", k)
+        if not m:
+            continue
+        t = re.sub(r'(<button type="button" id="q%s"[^>]*>)(.*?)(<span class="pm")' % m.group(1), lambda mm: mm.group(1) + v + mm.group(3), t, count=1, flags=re.S)
+    qs = re.findall(r'<button type="button" id="q(\d+)"[^>]*>(.*?)<span class="pm"', t, re.S)
+    items = []
+    for n, q in qs:
+        a = re.search(r'id="a%s" role="region"[^>]*><div>(.*?)</div></div>' % n, t, re.S)
+        if not a:
+            continue
+        txt = H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", a.group(1)))).strip()
+        items.append({"@type": "Question", "name": H.unescape(re.sub(r"<[^>]+>", "", q)).strip(), "acceptedAnswer": {"@type": "Answer", "text": txt}})
+    m = re.search(r'("@type": ?"FAQPage".{0,40}"mainEntity": ?)(\[.*?\])(\})', t, re.S)
+    if m and items:
+        t = t[:m.start(2)] + json.dumps(items, ensure_ascii=False) + t[m.end(2):]
+    return t
+
+
 def clean(t):
     return re.sub(r'\sdata-ed="[^"]*"', "", t)
 
@@ -228,6 +248,7 @@ def main():
     applied = jload("site-applied.json", site)
     words = jload("home.json", {})
     t = apply_words(t, words)
+    t = faq_apply(t, words)
     if words.get("top.h1"):
         m = re.search(r'(<h1 id="hero-h"[^>]*>)(.*?)(</h1>)', t, re.S)
         if m and h1_text(m.group(2)) != words["top.h1"]:
