@@ -1,5 +1,6 @@
 import { KEY_NAMES, loadKeys, gaCheck, gscCheck, placesCheck, psiCheck, liveStatus, DEFAULT_PLACE } from "./_conn.mjs";
-import { send, readBody, whoIs, can, sbRpc, headSha, readFile, commitFiles, commits, commit, NO_ACCESS, PARTS } from "./_lib.mjs";
+import { send, readBody, whoIs, can, sbRpc, headSha, readFile, commitFiles, commits, commit, NO_ACCESS, PARTS, hasToken } from "./_lib.mjs";
+const NO_PUBLISH = "Publishing isn't connected yet. Add the GitHub key in Vercel (see Settings → Connections), then try again.";
 
 const F = { home: "site-src/content/home.json", site: "site-src/content/site.json", chat: "chat/chat-config.json" };
 
@@ -147,6 +148,7 @@ async function conns(who) {
 
 async function connSave(who, b) {
   if (b.svc === "web3forms") {
+    if (!hasToken()) return { error: NO_PUBLISH };
     const k = String((b.values || {}).key || "").trim();
     if (k && !/^[0-9a-f-]{36}$/i.test(k)) return { error: "A Web3Forms access key looks like 8-4-4-4-12 letters and numbers. Copy it from web3forms.com." };
     const head = await headSha();
@@ -231,18 +233,21 @@ export default async function handler(req, res) {
       }
       case "load": {
         const head = await headSha();
-        return send(res, 200, { head, ...(await loadAll(head)) });
+        return send(res, 200, { head, canPublish: hasToken(), ...(await loadAll(head)) });
       }
       case "save":
+        if (!hasToken()) return send(res, 200, { error: NO_PUBLISH });
         return send(res, 200, await save(who, b));
       case "history":
         need("history");
+        if (!hasToken()) return send(res, 200, { items: [], error: NO_PUBLISH });
         return send(res, 200, { items: await history() });
       case "detail":
         need("history");
         return send(res, 200, await detail(String(b.sha)));
       case "undo":
         need("history");
+        if (!hasToken()) return send(res, 200, { error: NO_PUBLISH });
         return send(res, 200, await undo(who, String(b.sha)));
       case "editors":
         owner();

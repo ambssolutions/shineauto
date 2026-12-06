@@ -72,9 +72,16 @@ async function gh(path, init = {}) {
   return r.json();
 }
 
-export const headSha = async () => (await gh("/git/ref/heads/" + BRANCH)).object.sha;
+export const hasToken = () => !!process.env.GITHUB_TOKEN;
+export const headSha = async () => (hasToken() ? (await gh("/git/ref/heads/" + BRANCH)).object.sha : BRANCH);
 
 export async function readFile(path, ref) {
+  if (!hasToken()) {
+    const r = await fetch("https://raw.githubusercontent.com/" + REPO + "/" + (ref || BRANCH) + "/" + path.split("/").map(encodeURIComponent).join("/"), { cache: "no-store" });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error("Couldn't read the website's files (" + r.status + ").");
+    return { text: await r.text(), sha: "" };
+  }
   try {
     const f = await gh("/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + ref);
     if (!f.content && f.sha) {
