@@ -1,0 +1,40 @@
+{
+ "name": "Shine Auto Repairs",
+ "phone": "(02) 8798 5715",
+ "mobile": "0433 597 181",
+ "street": "Unit 4B, 4 Homepride Avenue",
+ "suburb": "Warwick Farm NSW 2170",
+ "hours": {
+  "0": null,
+  "1": [
+   540,
+   1020
+  ],
+  "2": [
+   540,
+   1020
+  ],
+  "3": [
+   540,
+   1020
+  ],
+  "4": [
+   540,
+   1020
+  ],
+  "5": [
+   540,
+   1020
+  ],
+  "6": [
+   540,
+   840
+  ]
+ },
+ "rating": {
+  "value": "4.7",
+  "count": "64",
+  "five": "59",
+  "asat": "16 November 2026"
+ }
+}
