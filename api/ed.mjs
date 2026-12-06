@@ -1,3 +1,4 @@
+import { KEY_NAMES, loadKeys, gaCheck, gscCheck, placesCheck, psiCheck, liveStatus, DEFAULT_PLACE } from "./_conn.mjs";
 import { send, readBody, whoIs, can, sbRpc, headSha, readFile, commitFiles, commits, commit, NO_ACCESS, PARTS } from "./_lib.mjs";
 
 const F = { home: "site-src/content/home.json", site: "site-src/content/site.json", chat: "chat/chat-config.json" };
@@ -128,6 +129,82 @@ async function undo(who, sha) {
   return { ok: true, sha: s, blocked };
 }
 
+
+const SVC = { ga: ["GA_PROPERTY_ID", "GA_SERVICE_ACCOUNT", "GA_MEASUREMENT_ID"], gsc: ["GSC_SITE"], psi: ["PAGESPEED_KEY"], places: ["PLACES_KEY", "PLACE_ID"] };
+
+async function conns(who) {
+  let saved = [], vault = true;
+  try { saved = (await sbRpc(who.token, "site_secret_status", {})) || []; } catch (e) { vault = false; }
+  const by = Object.fromEntries(saved.map((r) => [r.name, r]));
+  const K = await loadKeys(who);
+  const keys = Object.fromEntries(KEY_NAMES.map((n) => [n, { set: !!K[n], from: by[n] ? "editor" : process.env[n] ? "vercel" : "", hint: by[n] ? by[n].hint : "", at: by[n] ? by[n].updated_at : "", by: by[n] ? String(by[n].note || "").replace(/^by\s*/, "") : "" }]));
+  const head = await headSha().catch(() => "");
+  let chat = {};
+  try { const c = JSON.parse((await readFile("chat/chat-config.json", head)).text); chat = { messages: !!(c.form && c.form.web3forms_key), log: !!c.log }; } catch (e) {}
+  const live = await liveStatus(K.GA_SERVICE_ACCOUNT);
+  return { vault, keys, chat, live, placeDefault: DEFAULT_PLACE };
+}
+
+async function connSave(who, b) {
+  if (b.svc === "web3forms") {
+    const k = String((b.values || {}).key || "").trim();
+    if (k && !/^[0-9a-f-]{36}$/i.test(k)) return { error: "A Web3Forms access key looks like 8-4-4-4-12 letters and numbers. Copy it from web3forms.com." };
+    const head = await headSha();
+    const c = JSON.parse((await readFile("chat/chat-config.json", head)).text);
+    c.form = { ...(c.form || {}), web3forms_key: k };
+    await commitFiles(head, { "chat/chat-config.json": JSON.stringify(c, null, 1) + "\n" }, "Editor source: chat messages by email " + (k ? "turned on" : "turned off") + " (by " + label(who) + ")");
+    return { ok: true, note: k ? "Saved. Chat messages will be emailed through Web3Forms after the website updates (about 2 minutes)." : "Turned off. Chat messages open the visitor's email app again." };
+  }
+  const names = SVC[b.svc];
+  if (!names) return { error: "Unknown connection." };
+  const put = (n, v) => sbRpc(who.token, "site_secret_set", { p_name: n, p_value: v });
+  const K = await loadKeys(who);
+  const v = (n) => String(((b.values || {})[n]) == null ? "" : (b.values || {})[n]).trim();
+  let note = "";
+  if (b.svc === "ga") {
+    const id = (v("GA_PROPERTY_ID") || K.GA_PROPERTY_ID || "").replace(/\D/g, "");
+    const raw = v("GA_SERVICE_ACCOUNT") || K.GA_SERVICE_ACCOUNT || "";
+    const tag = v("GA_MEASUREMENT_ID").toUpperCase();
+    if (tag && !/^G-[A-Z0-9]{6,12}$/.test(tag)) return { error: "The measurement ID starts with G- (Analytics → Admin → Data streams)." };
+    if (id || raw) {
+      if (!/^\d{6,12}$/.test(id)) return { error: "The property number is the long number in Analytics → Admin → Property details (not the G- ID)." };
+      if (!raw) return { error: "Paste the service account's JSON key." };
+      try { note = await gaCheck(id, raw); } catch (e) { return { error: e.message }; }
+      await put("GA_PROPERTY_ID", id);
+      if (v("GA_SERVICE_ACCOUNT")) await put("GA_SERVICE_ACCOUNT", JSON.stringify(JSON.parse(raw)));
+    }
+    if (tag) { await put("GA_MEASUREMENT_ID", tag); note = (note ? note + ". " : "") + "Measurement ID saved: AMBS adds the tag to the website with the privacy policy wording."; }
+  } else if (b.svc === "gsc") {
+    if (!K.GA_SERVICE_ACCOUNT) return { error: "Connect Google Analytics first: Search Console uses the same service account." };
+    let r; try { r = await gscCheck(v("GSC_SITE"), K.GA_SERVICE_ACCOUNT); } catch (e) { return { error: e.message }; }
+    await put("GSC_SITE", r.site); note = r.note;
+  } else if (b.svc === "psi") {
+    const k = v("PAGESPEED_KEY");
+    if (!/^AIza[0-9A-Za-z_-]{35}$/.test(k)) return { error: "A Google API key starts with AIza and is 39 characters long." };
+    await put("PAGESPEED_KEY", k); note = "Saved. Use Test to run a phone speed test with it (takes up to a minute).";
+  } else if (b.svc === "places") {
+    const k = v("PLACES_KEY") || K.PLACES_KEY || K.PAGESPEED_KEY;
+    const id = (v("PLACE_ID").match(/ChIJ[0-9A-Za-z_-]{10,}/) || [])[0] || K.PLACE_ID || DEFAULT_PLACE;
+    if (v("PLACES_KEY") && !/^AIza[0-9A-Za-z_-]{35}$/.test(v("PLACES_KEY"))) return { error: "A Google API key starts with AIza and is 39 characters long." };
+    if (!k) return { error: "Paste a Google API key with Places API (New) turned on." };
+    let r; try { r = await placesCheck(k, id); } catch (e) { return { error: e.message }; }
+    if (v("PLACES_KEY")) await put("PLACES_KEY", k);
+    await put("PLACE_ID", id); note = "Connected: " + r.note;
+  }
+  return { ok: true, note };
+}
+
+async function connTest(who, svc) {
+  const K = await loadKeys(who);
+  try {
+    if (svc === "ga") return { ok: true, note: await gaCheck(K.GA_PROPERTY_ID, K.GA_SERVICE_ACCOUNT) };
+    if (svc === "gsc") return { ok: true, note: (await gscCheck(K.GSC_SITE, K.GA_SERVICE_ACCOUNT)).note };
+    if (svc === "psi") return { ok: true, note: await psiCheck(K.PAGESPEED_KEY) };
+    if (svc === "places") return { ok: true, note: (await placesCheck(K.PLACES_KEY || K.PAGESPEED_KEY, K.PLACE_ID || DEFAULT_PLACE)).note };
+  } catch (e) { return { error: e.message }; }
+  return { error: "Nothing to test." };
+}
+
 export default async function handler(req, res) {
   try {
     if (req.method !== "POST") return send(res, 405, { error: "Use POST" });
@@ -187,6 +264,22 @@ export default async function handler(req, res) {
         owner();
         await sbRpc(who.token, "site_level_set", { p_role: b.role, p_areas: b.areas || [] });
         return send(res, 200, { ok: true });
+      case "conns":
+        owner();
+        return send(res, 200, await conns(who));
+      case "conn-save":
+        owner();
+        return send(res, 200, await connSave(who, b));
+      case "conn-remove": {
+        owner();
+        const names = SVC[b.svc];
+        if (!names) return send(res, 400, { error: "Unknown connection." });
+        for (const n of names) await sbRpc(who.token, "site_secret_set", { p_name: n, p_value: "" });
+        return send(res, 200, { ok: true });
+      }
+      case "conn-test":
+        owner();
+        return send(res, 200, await connTest(who, b.svc));
       default:
         return send(res, 400, { error: "Unknown action" });
     }

@@ -266,7 +266,11 @@ def main():
         jsave("site-applied.json", site)
     open(master, "w", encoding="utf-8").write(t)
     wr("index.html", clean(t))
-    if changed or "--chat" in sys.argv:
+    import hashlib
+    cfg_hash = hashlib.md5(rd("chat/chat-config.json").encode()).hexdigest()
+    hp = os.path.join(C, "chat-applied.txt")
+    old_hash = open(hp).read().strip() if os.path.exists(hp) else ""
+    if changed or cfg_hash != old_hash or "--chat" in sys.argv:
         keep = rd("chat/chat.js")
         subprocess.run([sys.executable, os.path.join(SRC, "tools", "build_chat_index.py"), "--site", ROOT, "--config", os.path.join(ROOT, "chat", "chat-config.json"), "--out", os.path.join(ROOT, "chat"), "--base", "/chat/"], check=False)
         wr("chat/chat.js", keep)
@@ -277,6 +281,7 @@ def main():
             n = re.sub(r"chat-index\.json\?v=[0-9a-f]+", "chat-index.json?v=" + v, s)
             if n != s:
                 wr(p, n)
+        open(hp, "w").write(cfg_hash + "\n")
         m2 = open(master, encoding="utf-8").read()
         m3 = re.sub(r"chat-index\.json\?v=[0-9a-f]+", "chat-index.json?v=" + v, m2)
         if m3 != m2:
