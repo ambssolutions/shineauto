@@ -70,6 +70,19 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/(admin|ambs-editor/.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -129,5 +142,15 @@
       "permanent": false
     }
   ],
-  "ignoreCommand": "git log -1 --pretty=%s | grep -q '^Editor source:' && exit 0 || exit 1"
+  "ignoreCommand": "git log -1 --pretty=%s | grep -q '^Editor source:' && exit 0 || exit 1",
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "https://ambs.co.nz/admin"
+    },
+    {
+      "source": "/ambs-editor/:path*",
+      "destination": "https://ambs.co.nz/:path*"
+    }
+  ]
 }
