@@ -15,7 +15,7 @@ Built by AMBS Solutions. Follow the **ambs-website-design** skill (and **website
 - Native motion only: CSS sticky stacking cards (opaque, heading pinned, each card's number and title showing), slow smooth opens (~1.4s), no scroll-jacking or JS pinning, no count-ups, tilt or zoom. Respect reduced motion.
 - Declutter: one headline and one main action in the hero; few cards, chips and arrows.
 - Doesn't look AI-generated: plain Australian English (this client is in NSW), no em dashes, no exclamation marks, no hype words, no "X. One Y." headings, no eyebrow on every section.
-- Real, sharp, uncropped photos (WebP with srcset). Smooth on phones: no live backdrop-blur, except the header (owner, 7 Dec 2026: clear frosted glass that takes the colour of the section behind it; site.js samples the background under the header and sets `html.hd-dk` over dark sections so the logo, wordmark and links turn light; measured no scroll cost at 4x CPU slowdown).
+- Real, sharp, uncropped photos (WebP with srcset). Smooth on phones: no live backdrop-blur.
 - Header stays visible while scrolling. On phones and tablets, Call / Directions and the Chat button sit together at the bottom; they appear as soon as the drive-in car parks (owner asked for this, overriding the old "hide while the hero shows").
 - Dark mode (if offered) built properly, including menus and overlays. It never switches by time of day.
 - Never show pink or blue slip prices (owner asked): say "Call us for the price". Never name staff (no "Balli"); the mobile 0433 597 181 is shown as "Mobile".
