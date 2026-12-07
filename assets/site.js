@@ -571,3 +571,9 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
  var t=0;function soon(){clearTimeout(t);t=setTimeout(fit,120)}
  fit();addEventListener("load",fit);addEventListener("resize",soon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,2600);
 })();
+(function(){var hi=document.querySelector(".head__in");if(!hi||!document.elementsFromPoint)return;var root=document.documentElement,busy=false,last=null;
+function lum(v){var f=function(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};return .2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2])}
+function bgAt(x,y){var els=document.elementsFromPoint(x,y);for(var i=0;i<els.length;i++){if(els[i].closest(".head"))continue;for(var n=els[i];n&&n.nodeType===1;n=n.parentElement){var c=getComputedStyle(n).backgroundColor,m=c.match(/rgba?\(([^)]+)\)/);if(m){var v=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);if(v.length<4||v[3]>.5)return v}}return [255,255,255]}return [255,255,255]}
+function check(){busy=false;var r=hi.getBoundingClientRect(),y=r.top+r.height/2,d=0;[.15,.5,.85].forEach(function(f){if(lum(bgAt(r.left+r.width*f,y))<.18)d++});var dk=d>=2;if(dk!==last){last=dk;root.classList.toggle("hd-dk",dk)}}
+function q(){if(!busy){busy=true;requestAnimationFrame(check)}}
+addEventListener("scroll",q,{passive:true});addEventListener("resize",q);addEventListener("load",q);setTimeout(q,300);setInterval(q,1500)})();
