@@ -211,7 +211,7 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
     function firstSun(m){var d=new Date(Date.UTC(y,m,1));return 1+(7-d.getUTCDay())%7}
     var dstEnd=Date.UTC(y,3,firstSun(3)-1,16),dstStart=Date.UTC(y,9,firstSun(9)-1,16);
     var off=(now<dstEnd||now>=dstStart)?11:10,t=new Date(now+off*3600000);
-    return {d:t.getUTCDay(),m:t.getUTCHours()*60+t.getUTCMinutes()};
+    return {d:t.getUTCDay(),m:window.__ambsShut?1230:t.getUTCHours()*60+t.getUTCMinutes()};
   }
   function update(){
     var n;try{n=sydney()}catch(e){return}
@@ -226,7 +226,7 @@ window.kbFocus=function(e){try{return e.target.matches(":focus-visible")}catch(x
       var nw=$(".tbar__now",tb);nw.style.transform="translateX("+pc(n.m)*100+"%)";nw.style.opacity=(n.m<S||n.m>E)?0:1;}
     $$(".hours li").forEach(function(li){li.classList.toggle("today",li.getAttribute("data-days").split(",").indexOf(String(n.d))>-1)});
   }
-  update();setInterval(function(){if(!document.hidden)update()},60000);
+  update();setInterval(function(){if(!document.hidden)update()},60000);addEventListener("ambs-shut",update);
 })();
 
 (function(){var f=document.getElementById("askbox");if(!f)return;
@@ -573,4 +573,4 @@ document.addEventListener("animationend",function(e){if(e.animationName==="suv-i
 })();
 (function(){var hi=document.querySelector(".head__in");if(!hi)return;var root=document.documentElement,busy=false,last=null;function check(){busy=false;var r=hi.getBoundingClientRect(),y=r.top+r.height/2,dk=false;[].forEach.call(document.querySelectorAll(".hero,.foot,[data-hd-dk]"),function(e){var b=e.getBoundingClientRect();if(b.top<=y&&b.bottom>=y)dk=true});if(dk!==last){last=dk;root.classList.toggle("hd-dk",dk)}}function q(){if(!busy){busy=true;requestAnimationFrame(check)}}check();addEventListener("scroll",q,{passive:true});addEventListener("resize",q);addEventListener("load",q);addEventListener("pageshow",q);setInterval(q,1500)})();
 
-(function(){if(window.parent===window)return;var run=0,left=[];function hit(s){var el=null;try{el=document.querySelector(s);}catch(x){return null;}if(!el||(el.tagName==="A"&&!/^#/.test(el.getAttribute("href")||"")))return null;return el;}addEventListener("message",function(e){if(!/^https:\/\/(www\.)?ambs\.co\.nz$/.test(e.origin))return;var d=e.data;if(!d||d.ambs!=="press"||typeof d.sel!=="string"||d.sel.length>300)return;run++;left.splice(0).forEach(function(s){if(!/^\d{1,5}$/.test(s)){var el=hit(s);if(el)el.click();}});if(!d.sel)return;var list=d.sel.split("|").slice(0,10).map(function(s){return s.trim();}),me=run;left=list;(function next(){if(me!==run||!left.length)return;var s=left.shift();if(/^\d{1,5}$/.test(s)){setTimeout(next,+s);return;}var el=hit(s);if(!el){next();return;}var r=el.getBoundingClientRect(),off=r.height&&(r.top<0||r.bottom>innerHeight);if(off)el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(function(){if(me!==run)return;el.click();setTimeout(next,500);},off?650:150);})();});})();
+(function(){if(window.parent===window)return;var run=0,left=[];function hit(s){var el=null;try{el=document.querySelector(s);}catch(x){return null;}if(!el||(el.tagName==="A"&&!/^#/.test(el.getAttribute("href")||"")))return null;return el;}addEventListener("message",function(e){if(!/^https:\/\/(www\.)?ambs\.co\.nz$/.test(e.origin))return;var d=e.data;if(!d||d.ambs!=="press"||typeof d.sel!=="string"||d.sel.length>300)return;run++;if(window.__ambsShut){window.__ambsShut=0;dispatchEvent(new Event("ambs-shut"));}left.splice(0).forEach(function(s){if(!/^\d{1,5}$/.test(s)){var el=hit(s);if(el)el.click();}});if(!d.sel)return;var list=d.sel.split("|").slice(0,10).map(function(s){return s.trim();}),me=run;left=list;(function next(){if(me!==run||!left.length)return;var s=left.shift();if(s==="@closed"){window.__ambsShut=1;dispatchEvent(new Event("ambs-shut"));next();return;}if(/^\d{1,5}$/.test(s)){setTimeout(next,+s);return;}var el=hit(s);if(!el){next();return;}var r=el.getBoundingClientRect(),off=r.height&&(r.top<0||r.bottom>innerHeight);if(off)el.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(function(){if(me!==run)return;el.click();setTimeout(next,500);},off?650:150);})();});})();
