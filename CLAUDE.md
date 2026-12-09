@@ -60,3 +60,7 @@ Built by AMBS Solutions. Follow the **ambs-website-design** skill (and **website
 - The build rebuilds the chat index whenever `chat/chat-config.json` changes (hash in `site-src/content/chat-applied.txt`).
 - Stage 1 parts: Homepage wording, Services, Common questions, Hours and contact, Chat answers, History and undo, People and levels. Coming: Photos, Guides, Colours and look, Leads, Visitors, Google search, Site health (listed as "coming" in Levels).
 - AMBS master editor (Dec 2026, owner chose one editor for all AMBS websites): `/admin` has no file; `vercel.json` rewrites `/admin` to `https://ambs.co.nz/admin` and `/ambs-editor/*` to `https://ambs.co.nz/*`, so people invited to Shine in the AMBS editor sign in at www.shineautos.com.au/admin and see only Shine. Shine's own editor (above) keeps working at /admin-old until everything in it is in the master editor. Never add an `admin.html` again: a file would win over the rewrite.
+
+## Pressed from ambs.co.nz/about (Dec 2026, owner approved)
+
+AMBS's About page shows this site live in a frame. The end of assets/site.js has a small listener: only when the page is inside a frame, and only for messages from `https://ambs.co.nz` or `https://www.ambs.co.nz`, it scrolls to and clicks the button the About page names (`{ambs:"press", sel:"<selector>|<ms wait>|..."}`), never a link that leaves the page. It presses `.need__b` (service tiles), `.theme-btn` (dark mode), `.ac-launch` (chat). Nothing changes for visitors. Keep those selectors, or update the About page's "Button to press" fields in the AMBS editor.
