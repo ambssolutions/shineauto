@@ -7,7 +7,7 @@ var q=new URLSearchParams(location.search);
 var w=+q.get("w")||390,h=+q.get("h")||844,n=+q.get("n")||1,cols=+q.get("cols")||n,dt=+q.get("dt")||66.667,start=+q.get("start")||0,sub=+q.get("sub")||33.333;
 var srcs=q.getAll("src");if(!srcs.length)srcs=["/"];
 var g=document.getElementById("g"),st=document.getElementById("st");g.style.gridTemplateColumns="repeat("+cols+","+w+"px)";
-var th=+q.get("th")||0,tk=0;if(th){g.style.height=th+"px";g.style.overflow="hidden"}
+g.inert=true;g.setAttribute("aria-hidden","true");var th=+q.get("th")||0,tk=0;if(th){g.style.height=th+"px";g.style.overflow="hidden"}
 var frames=[];for(var i=0;i<n;i++){var f=document.createElement("iframe");f.width=w;f.height=h;f.style.width=w+"px";f.style.height=h+"px";f.src=srcs[i%srcs.length];g.appendChild(f);frames.push(f)}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function loaded(){for(var f of frames){while(!(f.contentWindow&&f.contentWindow.__cap&&f.contentDocument.readyState==="complete"))await wait(100)}}
