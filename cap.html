@@ -12,7 +12,7 @@ var frames=[];for(var i=0;i<n;i++){var f=document.createElement("iframe");f.widt
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function loaded(){for(var f of frames){while(!(f.contentWindow&&f.contentWindow.__cap&&f.contentDocument.readyState==="complete"))await wait(100)}}
 function doScroll(f){var sel=q.get("sel"),off=+q.get("off")||0,y=+q.get("y")||0,d=f.contentDocument,win=f.contentWindow;if(sel){var el=d.querySelector(sel);if(el)y=el.getBoundingClientRect().top+win.scrollY-off}d.documentElement.style.scrollBehavior="auto";win.scrollTo({top:y,left:0,behavior:"instant"});win.__cap.check()}
-async function adv(f,ms){if(ms>0)await f.contentWindow.__cap.advance(ms,sub)}
+async function adv(f,ms){if(ms>0){var c=f.contentWindow.__cap;if(c.advance)await c.advance(ms,sub);else await wait(ms)}}
 var clicks=(q.get("click")||"").split("|").filter(Boolean).map(function(s){var p=s.split("@");return{sel:p[0],at:+p[1]}});
 async function advTo(f,target){var c=f.contentWindow.__cap;for(var k of clicks){if(k.at>c.vt()&&k.at<=target){await adv(f,k.at-c.vt());var el=f.contentDocument.querySelector(k.sel);if(el)el.click()}}await adv(f,target-c.vt())}
 var base=0;
