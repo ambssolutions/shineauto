@@ -2,6 +2,7 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
+      "cap-dark": true,
       "**": false
     }
   },

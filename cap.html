@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>cap</title>
+<style>html,body{margin:0;background:#000}#g{display:grid;gap:0;width:max-content}#g iframe{border:0;display:block}#bar{position:fixed;right:0;top:0;z-index:9;background:#fff;font:14px sans-serif;padding:6px}#bar button{font:inherit}</style></head><body>
+<div id="bar"><button id="prep">Prep</button> <button id="next">Next</button> <span id="st">idle</span></div>
+<div id="g"></div>
+<script>
+var q=new URLSearchParams(location.search);
+var w=+q.get("w")||390,h=+q.get("h")||844,n=+q.get("n")||1,cols=+q.get("cols")||n,dt=+q.get("dt")||66.667,start=+q.get("start")||0,sub=+q.get("sub")||33.333;
+var srcs=q.getAll("src");if(!srcs.length)srcs=["/"];
+var g=document.getElementById("g"),st=document.getElementById("st");g.style.gridTemplateColumns="repeat("+cols+","+w+"px)";
+var frames=[];for(var i=0;i<n;i++){var f=document.createElement("iframe");f.width=w;f.height=h;f.style.width=w+"px";f.style.height=h+"px";f.src=srcs[i%srcs.length];g.appendChild(f);frames.push(f)}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function loaded(){for(var f of frames){while(!(f.contentWindow&&f.contentWindow.__cap&&f.contentDocument.readyState==="complete"))await wait(100)}}
+function doScroll(f){var sel=q.get("sel"),off=+q.get("off")||0,y=+q.get("y")||0,d=f.contentDocument,win=f.contentWindow;if(sel){var el=d.querySelector(sel);if(el)y=el.getBoundingClientRect().top+win.scrollY-off}d.documentElement.style.scrollBehavior="auto";win.scrollTo({top:y,left:0,behavior:"instant"});win.__cap.check()}
+async function adv(f,ms){if(ms>0)await f.contentWindow.__cap.advance(ms,sub)}
+var clicks=(q.get("click")||"").split("|").filter(Boolean).map(function(s){var p=s.split("@");return{sel:p[0],at:+p[1]}});
+async function advTo(f,target){var c=f.contentWindow.__cap;for(var k of clicks){if(k.at>c.vt()&&k.at<=target){await adv(f,k.at-c.vt());var el=f.contentDocument.querySelector(k.sel);if(el)el.click()}}await adv(f,target-c.vt())}
+var base=0;
+document.getElementById("prep").onclick=async function(){st.textContent="loading";await loaded();await wait(+q.get("settle")||1500);frames.forEach(doScroll);var pre=+q.get("pre")||0;for(var i=0;i<n;i++){await advTo(frames[i],pre)}frames.forEach(doScroll);for(var i=0;i<n;i++){await advTo(frames[i],start+i*dt);st.textContent="prep "+i}base=start;await wait(300);st.textContent="ready t="+frames.map(function(f){return Math.round(f.contentWindow.__cap.vt())}).join(",")};
+document.getElementById("next").onclick=async function(){st.textContent="busy";base+=n*dt;for(var i=0;i<n;i++){await advTo(frames[i],base+i*dt)}await wait(300);st.textContent="ready t="+frames.map(function(f){return Math.round(f.contentWindow.__cap.vt())}).join(",")};
+</script></body></html>
