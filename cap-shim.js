@@ -1,7 +1,7 @@
 (function(){
 var q=new URLSearchParams(location.search);if(!q.has("cap"))return;
 var W=window,RD=Date,rST=setTimeout,rPN=performance.now.bind(performance),pn0=rPN();
-var sty=document.createElement("style");sty.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}";document.documentElement.appendChild(sty);
+var sty=document.createElement("style");sty.textContent="html{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}:focus,:focus-visible{outline:none!important}";document.documentElement.appendChild(sty);
 var th=q.get("theme");
 if(th){try{localStorage.setItem("delta-theme",th);sessionStorage.setItem("delta-theme",th);sessionStorage.setItem("shine-pick",JSON.stringify({v:th,t:RD.now()}))}catch(e){}document.documentElement.setAttribute("data-theme",th);
 var omm=W.matchMedia.bind(W);W.matchMedia=function(m){if(/prefers-color-scheme/.test(m)){var want=/dark/.test(m)?th==="dark":th==="light";var f=function(){};return{matches:want,media:m,addEventListener:f,removeEventListener:f,addListener:f,removeListener:f,onchange:null,dispatchEvent:function(){return false}}}return omm(m)}}
