@@ -10,7 +10,6 @@ Preview: `python3 -m http.server` in the repo root, then open http://localhost:8
 - `privacy.html`, `404.html`
 
 ## Files
-- `assets/inspect.js` + `assets/vendor/`: the 3D bay (three.js r160, loaded near the section only, photo fallback without WebGL)
 - `assets/logo-mark.svg`: the Spanner S logo (also the favicon); `assets/logo-lockup.svg` for documents
 - `assets/brands/`: official brand logo SVGs for the makes carousel (confirm logo use with Shine)
 - `assets/img/`: AI illustrations as WebP (labelled on the page). Replace with real photos when supplied.
