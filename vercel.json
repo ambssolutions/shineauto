@@ -2,6 +2,7 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
+      "perf-smooth": true,
       "**": false
     }
   },
